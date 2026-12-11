@@ -99,7 +99,7 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    /* Classes utilitaires sobres (remplacement des styles en ligne) */
+    /* Classes utilitaires sobres */
     .m-0 { margin: 0 !important; }
     .mb-0 { margin-bottom: 0 !important; }
     .mb-xs { margin-bottom: 0.4rem !important; }
@@ -939,13 +939,18 @@
       body.print-memo #print-sheet-memo,
       body.print-corpus #print-sheet-corpus { display: block !important; padding: 0; }
 
-      /* Correctif critique : cibler les enfants directs de .container dans #view-ressources */
-      body.print-article main { display: block !important; }
-      body.print-article .view { display: none !important; }
-      body.print-article #view-ressources { display: block !important; }
-      body.print-article #view-ressources > .container { max-width: none !important; padding: 0 !important; }
-      body.print-article #view-ressources > .container > *:not(#res-evolution) { display: none !important; }
-      body.print-article #res-evolution { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      body.print-article main,
+      body.print-sienna main { display: block !important; }
+      body.print-article .view,
+      body.print-sienna .view { display: none !important; }
+      body.print-article #view-ressources,
+      body.print-sienna #view-ressources { display: block !important; }
+      body.print-article #view-ressources > .container,
+      body.print-sienna #view-ressources > .container { max-width: none !important; padding: 0 !important; }
+      body.print-article #view-ressources > .container > *:not(#res-evolution),
+      body.print-sienna #view-ressources > .container > *:not(#res-sienna) { display: none !important; }
+      body.print-article #res-evolution,
+      body.print-sienna #res-sienna { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
 
       .print-sheet h1 { font-size: 16pt; margin-bottom: 0.4rem; color: #000000; }
       .print-sheet h2 { font-size: 12pt; margin: 0.9rem 0 0.4rem; color: #000000; }
@@ -968,7 +973,6 @@
       .levers-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .header-inner { padding: 0.6rem 0.9rem; }
       .nav-btn { font-size: 0.84rem; padding: 0.4rem 0.75rem; }
-      /* Compaction de la topbar TBI sur mobile (E2) */
       .seq-progress-dots { display: none; }
       .seq-bottom-hint { display: none; }
       .anchor-nav { position: static; }
@@ -1128,12 +1132,12 @@
 
           <div class="print-item">
             <div>
-              <strong>1. Feuille d’enquête coopérative (Étape&nbsp;7)</strong>
-              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par groupe</strong> (soit 4 à 6&nbsp;fiches par classe).</div>
+              <strong>1. Feuille d’enquête coopérative (Étape&nbsp;7 — fichier PDF original)</strong>
+              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par groupe</strong> (<code>docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf</code>).</div>
             </div>
             <div class="print-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="enquete">Ouvrir le PDF</button>
-              <a class="btn btn-outline btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf">Télécharger le PDF</a>
+              <a class="btn btn-primary btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="enquete">Imprimer une version sobre A4</button>
             </div>
           </div>
@@ -1147,6 +1151,18 @@
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="memo">Ouvrir le PDF</button>
               <button type="button" class="btn btn-outline btn-sm" data-download-pdf="memo">Télécharger le PDF</button>
               <button type="button" class="btn btn-navy btn-sm" data-print="memo">Imprimer une version sobre A4</button>
+            </div>
+          </div>
+
+          <div class="print-item">
+            <div>
+              <strong>3. Corpus PDF — Atelier Fake news (Séance bonus — fichier PDF original)</strong>
+              <div class="text-sm text-muted">Dossier complet photos &amp; articles (<code>docs/Atelier Fake news - Corpus.pdf</code>).</div>
+            </div>
+            <div class="print-item-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-preview-doc="corpus">Ouvrir le PDF</button>
+              <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf" data-download-direct-pdf>Télécharger le PDF</a>
+              <button type="button" class="btn btn-navy btn-sm" data-print="corpus">Imprimer une version sobre A4</button>
             </div>
           </div>
         </div>
@@ -1367,7 +1383,7 @@
               </span>
               Kit complet hors-ligne (clé USB)
             </h2>
-            <a class="btn btn-primary" href="telechargements/kit-ia-ou-ia-pas.zip" download="kit-ia-ou-ia-pas.zip">Télécharger le kit (.zip)</a>
+            <a class="btn btn-primary" href="telechargements/kit-ia-ou-ia-pas.zip" download="kit-ia-ou-ia-pas.zip" data-download-zip>Télécharger le kit (.zip)</a>
           </div>
           <p class="mb-0 text-body">Décompressez l’archive sur votre ordinateur ou votre clé USB, puis double-cliquez sur <code>index.html</code>&nbsp;: l’ensemble du site, des vidéos, des sons, des images et des fiches fonctionne sans connexion Internet.</p>
         </div>
@@ -1939,7 +1955,14 @@
             <!-- Sous-onglet 3 : Dossier complet : L'affaire Sienna Rose -->
             <div id="panel-step9-dossier" class="step9-panel" role="tabpanel" aria-labelledby="tab-step9-dossier">
               <div class="card sienna-dossier">
-                <span class="badge mb-sm">Dossier d’éclairage EMI</span>
+                <div class="section-head-row no-print">
+                  <span class="badge">Dossier d’éclairage EMI</span>
+                  <div class="actions-row">
+                    <button type="button" class="btn btn-outline btn-sm" data-preview-doc="sienna">Ouvrir le PDF</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-download-pdf="sienna">Télécharger le PDF</button>
+                    <button type="button" class="btn btn-navy btn-sm" data-print="sienna">Imprimer en A4</button>
+                  </div>
+                </div>
                 <h3>L’affaire Sienna Rose&nbsp;: anatomie d’une chanteuse fantôme à l’ère des algorithmes</h3>
                 <p>En quelques semaines, entre fin&nbsp;2025 et janvier&nbsp;2026, une voix néo-soul inconnue a conquis près de trois millions d’auditeurs sur Spotify et s’est hissée dans les classements viraux américains. Derrière ce succès fulgurant ne se cache pourtant aucune interprète humaine, mais un persona entièrement généré par intelligence artificielle. Retour sur une enquête en sources ouvertes qui expose les angles morts de l’industrie du streaming et constitue un cas d’école pour l’éducation aux médias.</p>
 
@@ -1992,58 +2015,10 @@
                     <li>The Guardian (7 décembre 2026). «&nbsp;AI-generated music left unlabelled on major streaming platforms, industry report finds&nbsp;», <em>The Guardian</em>.</li>
                   </ul>
                 </details>
-              </div>
-            </div>
-          </article>
 
-          <!-- ÉTAPE 10 : Mon bon de sortie -->
-          <article class="slide" data-step="10" aria-label="Étape 10 : Mon bon de sortie">
-            <div class="slide-header">
-              <span class="slide-kicker">Étape 10 / 11 • Clôture &amp; ancrage individuel</span>
-              <h2 class="slide-title">Mon bon de sortie — Je repars avec…</h2>
-              <p class="slide-lead">Cite une bonne pratique, un bon réflexe ou une astuce concrète à adopter la prochaine fois que tu doutes face à un média en ligne.</p>
-            </div>
-            <figure class="zoomable-figure" data-zoom-box>
-              <img src="images/bondesortieImage.jpg" alt="Clôture de la formation — Mon bon de sortie : 1 bon réflexe, 1 action concrète">
-              <div class="img-fallback-msg">Visuel attendu : <code>images/bondesortieImage.jpg</code></div>
-              <figcaption class="zoom-caption-bar">
-                <span>1&nbsp;bon réflexe + 1&nbsp;action concrète à noter sur la fiche mémo.</span>
-                <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/bondesortieImage.jpg" data-lightbox-title="Mon bon de sortie — Je repars avec…">Projeter en grand ⤢</button>
-              </figcaption>
-            </figure>
-          </article>
-
-          <!-- ÉTAPE 11 : Pour prolonger -->
-          <article class="slide" data-step="11" aria-label="Étape 11 : Pour prolonger">
-            <div class="slide-header">
-              <span class="slide-kicker">Étape 11 / 11 • Ouverture &amp; prolongements</span>
-              <h2 class="slide-title">Bravo aux enquêteurs&nbsp;! Et pour aller plus loin…</h2>
-              <p class="slide-lead">Prolongez la réflexion avec la vidéo de Jamy (<em>Épicurieux</em>) ou enchaînez sur une seconde enquête coopérative dédiée aux <em>fake news</em>.</p>
-            </div>
-
-            <div class="grid-2">
-              <div class="card panel-soft">
-                <span class="badge mb-xs">Vidéo de prolongement (17&nbsp;min)</span>
-                <figure class="zoomable-figure mb-sm" data-zoom-box>
-                  <img src="images/Capture%20ecran%20jamie.jpg" alt="Vidéo Jamy Épicurieux — IA ou Pas IA">
-                  <div class="img-fallback-msg">Vignette attendue : <code>images/Capture ecran jamie.jpg</code></div>
-                  <figcaption class="zoom-caption-bar">
-                    <span>Aperçu vidéo Jamy</span>
-                    <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/Capture%20ecran%20jamie.jpg" data-lightbox-title="Vidéo Jamy — Épicurieux : IA ou Pas IA">Agrandir ⤢</button>
-                  </figcaption>
-                </figure>
-                <a class="btn btn-outline btn-sm" href="https://www.youtube.com/results?search_query=Jamy+Epicurieux+IA+pas+IA+deepfake" target="_blank" rel="noopener">Voir la vidéo de Jamy sur YouTube ↗</a>
-              </div>
-
-              <div class="card card--accent-orange">
-                <div>
-                  <span class="badge badge--orange mb-sm">Seconde séance coopérative</span>
-                  <h3 class="mb-xs">Envie d’un autre exercice coopératif&nbsp;?</h3>
-                  <p class="text-body">Si vous voulez faire un autre exercice coopératif, on vous propose de <strong>débusquer des fake news</strong> à partir d’un corpus complet de photos (IA vs réel) et d’articles de presse.</p>
-                </div>
-                <div class="actions-row mt-sm">
-                  <a class="btn btn-primary" href="#res-bonus" data-jump-anchor="res-bonus">Découvrir l’exercice Fake News →</a>
-                  <button type="button" class="btn btn-outline" data-nav="ressources">Toutes les Ressources</button>
+                <div class="no-print actions-row actions-row--between mt-md">
+                  <a class="btn btn-outline btn-sm" href="#res-sienna" data-jump-anchor="res-sienna">Retrouver cet article dans Ressources ↗</a>
+                  <button type="button" class="btn btn-primary btn-sm" data-download-pdf="sienna">Télécharger l’article en PDF</button>
                 </div>
               </div>
             </div>
@@ -2074,8 +2049,10 @@
         <nav class="anchor-nav" data-anchor-nav="ressources" aria-label="Navigation interne Ressources">
           <span class="anchor-nav-label">Aller à&nbsp;:</span>
           <a class="anchor-pill" href="#res-kit">Kit hors-ligne</a>
+          <a class="anchor-pill" href="#res-docs">Fiches PDF</a>
           <a class="anchor-pill" href="#res-bonus">Séquence Fake News</a>
           <a class="anchor-pill" href="#res-ethique">Atelier éthique</a>
+          <a class="anchor-pill" href="#res-sienna">Affaire Sienna Rose</a>
           <a class="anchor-pill" href="#res-evolution">Dossier 2017–2026</a>
           <a class="anchor-pill" href="#res-jamy">Vidéo Jamy &amp; BD</a>
           <a class="anchor-pill" href="#res-quiz">Quiz interactifs</a>
@@ -2091,7 +2068,7 @@
               <p class="mb-sm text-sm text-body">Téléchargez l’archive autonome contenant le site, toutes les vidéos, les sons et les documents pour animer la séance sans Internet.</p>
             </div>
             <div>
-              <a class="btn btn-primary btn-sm" href="telechargements/kit-ia-ou-ia-pas.zip" download="kit-ia-ou-ia-pas.zip">Télécharger le kit hors-ligne (.zip)</a>
+              <a class="btn btn-primary btn-sm" href="telechargements/kit-ia-ou-ia-pas.zip" download="kit-ia-ou-ia-pas.zip" data-download-zip>Télécharger le kit hors-ligne (.zip)</a>
             </div>
           </div>
 
@@ -2102,6 +2079,32 @@
             </div>
             <div>
               <a class="btn btn-navy btn-sm" href="#mallette-retour" data-jump-anchor="mallette-retour">Accéder au retour d’expérimentation →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1 bis. Fiches PDF originales téléchargeables (dossier docs/) -->
+        <div id="res-docs" class="section-block card">
+          <span class="badge mb-sm">Documents originaux • Dossier <code>docs/</code></span>
+          <h2 class="section-title">Fiches PDF originales à télécharger telles quelles</h2>
+          <p class="text-body">Téléchargez directement les deux supports PDF originaux prêts à imprimer pour vos ateliers en classe&nbsp;:</p>
+          <div class="grid-2">
+            <div class="panel-soft panel-soft--top-blue">
+              <h3 class="mb-xs">1. Feuille d’enquête coopérative (PDF)</h3>
+              <p class="mb-sm text-sm text-muted">Support de table pour les groupes à l’étape&nbsp;7 (<code>docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf</code>).</p>
+              <div class="actions-row">
+                <a class="btn btn-primary btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-doc="enquete">Ouvrir le PDF</button>
+              </div>
+            </div>
+
+            <div class="panel-soft panel-soft--top-orange">
+              <h3 class="mb-xs">2. Atelier Fake News — Corpus complet (PDF)</h3>
+              <p class="mb-sm text-sm text-muted">Corpus photos (IA vs réel) et articles de presse <em>GTA&nbsp;6</em> (<code>docs/Atelier Fake news - Corpus.pdf</code>).</p>
+              <div class="actions-row">
+                <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf" data-download-direct-pdf>Télécharger le PDF</a>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-doc="corpus">Ouvrir le PDF</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2136,7 +2139,7 @@
 
           <div class="actions-row">
             <button type="button" class="btn btn-outline btn-sm" data-preview-doc="corpus">Ouvrir le PDF</button>
-            <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf">Télécharger le PDF</a>
+            <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf" data-download-direct-pdf>Télécharger le PDF</a>
             <button type="button" class="btn btn-navy btn-sm" data-print="corpus">Imprimer une version sobre A4</button>
           </div>
         </div>
@@ -2167,6 +2170,78 @@
             </figure>
           </div>
         </div>
+
+        <!-- 3 bis. Article complet : L'affaire Sienna Rose (téléchargeable en PDF) -->
+        <article id="res-sienna" class="section-block card deepfake-article" aria-labelledby="article-sienna-title">
+          <div class="section-head-row no-print">
+            <span class="badge badge--orange">Étude de cas • Enquête OSINT &amp; Streaming</span>
+            <div class="actions-row">
+              <button type="button" class="btn btn-outline btn-sm" data-preview-doc="sienna">Ouvrir le PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" data-download-pdf="sienna">Télécharger le PDF</button>
+              <button type="button" class="btn btn-navy btn-sm" data-print="sienna">Imprimer une version sobre A4</button>
+            </div>
+          </div>
+
+          <h2 id="article-sienna-title">L’affaire Sienna Rose&nbsp;: anatomie d’une chanteuse fantôme à l’ère des algorithmes</h2>
+
+          <p>En quelques semaines, entre fin&nbsp;2025 et janvier&nbsp;2026, une voix néo-soul inconnue a conquis près de trois millions d’auditeurs sur Spotify et s’est hissée dans les classements viraux américains. Derrière ce succès fulgurant ne se cache pourtant aucune interprète humaine, mais un persona entièrement généré par intelligence artificielle. Retour sur une enquête en sources ouvertes qui expose les angles morts de l’industrie du streaming et constitue un cas d’école pour l’éducation aux médias.</p>
+
+          <h3>Une ascension éclair, propulsée par les recommandations</h3>
+          <p>Tout commence à l’automne&nbsp;2025 par une mise en ligne à cadence industrielle&nbsp;: en l’espace de dix semaines environ, plus de quarante-cinq morceaux signés «&nbsp;Sienna Rose&nbsp;» apparaissent sur les plateformes de streaming — un rythme incompatible avec une production musicale artisanale. La recette sonore est calibrée pour l’écoute de fond&nbsp;: des ballades R&amp;B et néo-soul au piano, une voix feutrée évoquant l’esthétique d’Alicia Keys ou d’Olivia Dean, et des paroles lisses mais génériques.</p>
+          <p>L’algorithme de recommandation de Spotify joue alors le rôle d’accélérateur. En suggérant Sienna Rose aux auditeurs d’Olivia Dean, la plateforme la propulse à 2,7&nbsp;millions d’auditeurs mensuels et place simultanément trois de ses titres dans la playlist <em>Viral&nbsp;50 – USA</em>. L’illusion est suffisamment convaincante pour tromper le grand public comme les célébrités&nbsp;: en janvier&nbsp;2026, la chanteuse Selena Gomez partage l’un de ses morceaux sur Instagram, amplifiant encore sa notoriété.</p>
+          <p>Or, Sienna Rose n’a jamais donné de concert, jamais accordé d’interview et ne possède aucune empreinte biographique vérifiable. Lorsque les soupçons enflent mi-janvier&nbsp;2026, les algorithmes de détection de Deezer confirment ce que l’analyse auditive (légers sifflements synthétiques, boucles rythmiques trop mécaniques) laissait pressentir&nbsp;: le catalogue est généré par intelligence artificielle. Au pic de cette viralité, la BBC estime pourtant que le projet génère environ 2&nbsp;000&nbsp;livres sterling par semaine en redevances, pour un coût de production marginal quasi nul.</p>
+
+          <h3>Trois visages en quatre mois&nbsp;: l’A/B testing identitaire</h3>
+          <p>L’enquête menée sur les archives des plateformes révèle un détail particulièrement révélateur des logiques marchandes à l’œuvre. Avant de percer sous les traits d’une chanteuse noire associée à l’univers néo-soul, l’avatar de Sienna Rose a connu au moins trois métamorphoses successives entre septembre et décembre&nbsp;2025&nbsp;:</p>
+          <ol class="clean-list mb-sm">
+            <li><strong>Septembre 2025&nbsp;:</strong> une jeune femme blanche au teint pâle et aux cheveux roux, posant avec une guitare acoustique.</li>
+            <li><strong>Phase intermédiaire&nbsp;:</strong> un second avatar féminin aux cheveux bruns.</li>
+            <li><strong>Fin 2025&nbsp;:</strong> la chanteuse noire néo-soul qui déclenchera finalement la viralité.</li>
+          </ol>
+          <p>Une fois la formule gagnante identifiée, les opérateurs du compte ont nettoyé le profil Spotify en supprimant les anciens albums afin de lisser l’historique. C’est l’imperfection de la synchronisation entre distributeurs qui a trahi la manœuvre&nbsp;: les pochettes antérieures sont restées visibles sur des plateformes tierces comme Tidal, permettant aux observateurs de documenter ce véritable <em>A/B testing</em> identitaire.</p>
+          <p>Ce pivot opportuniste a suscité de vives critiques dans la presse culturelle, notamment sous la plume de Kadish Morris (<em>The Nerve</em>) et de Randi Bryant (<em>The Root</em>), qui dénoncent une forme de <em>blackfishing</em> algorithmique&nbsp;: des opérateurs anonymes s’approprient les codes visuels et musicaux d’une culture afro-américaine — à l’instar d’un autre projet IA très médiatisé, Xania Monet — non par démarche artistique, mais parce que ce segment performe mieux dans les recommandations automatisées.</p>
+
+          <h3>Dans les coulisses&nbsp;: que révèle l’enquête OSINT&nbsp;?</h3>
+          <p>À ce jour, aucune personne physique n’a été formellement identifiée derrière Sienna Rose. L’analyse des métadonnées, des chaînes <em>Topic</em> auto-générées sur YouTube et des crédits phonographiques permet néanmoins de cartographier l’écosystème qui opère dans l’ombre&nbsp;:</p>
+          <ul class="clean-list mb-sm">
+            <li><strong>Deux labels aux profils contrastés&nbsp;:</strong> Les investigations de <em>Rolling Stone</em> et de la BBC relient le catalogue à deux entités. D’une part, <em>Nostalgic Records</em>, un micro-label fondé en&nbsp;2024 qui ne communique aucune identité juridique ni adresse sur son site (hormis une simple adresse Gmail) et héberge d’autres «&nbsp;artistes&nbsp;» sans présence réelle — comme Aurora Lane ou Luis Miguel Hernandez — eux aussi soupçonnés d’être synthétiques. D’autre part, <em>Broke</em> (<em>Broke Records</em>), un label indépendant américain distribuant des artistes humains reconnus (comme bbno$ ou Ndotz), mais également lié à Haven, un autre projet IA controversé pour avoir cloné la voix de la chanteuse Jorja Smith sans autorisation.</li>
+            <li><strong>Des crédits circulaires et des sas juridiques&nbsp;:</strong> Sur les premiers titres viraux (<em>Into the Blue</em>, <em>Safe With You</em>, <em>In This Moment</em>), tous les rôles (composition, paroles, production, interprétation) sont attribués au seul pseudonyme «&nbsp;Sienna Rose&nbsp;». La distribution passe par des agrégateurs techniques tels que Label Engine ou AOP, qui agissent comme écrans&nbsp;: eux seuls détiennent les coordonnées bancaires et fiscales réelles des bénéficiaires, sans obligation de publicité. L’absence de gestionnaire officiel favorise en outre le «&nbsp;bruit&nbsp;» sur le profil, où se greffent ponctuellement des sorties tierces aux crédits disparates (kimura young ratnasari, HJ Company).</li>
+            <li><strong>L’indice d’une «&nbsp;ferme à personas&nbsp;» internationale&nbsp;:</strong> En décembre&nbsp;2025, Sienna Rose publie l’album collaboratif <em>Honey on the Moon</em> avec un autre projet IA, Let Babylon Burn, dont le profil revendique une localisation en Norvège. Ce croisement renforce l’hypothèse d’un collectif ou d’un opérateur européen gérant plusieurs avatars en parallèle, loin de l’ancrage culturel suggéré par l’esthétique du projet.</li>
+          </ul>
+
+          <h3>Fin 2026&nbsp;: le plafond de verre de la transparence</h3>
+          <p>Si l’affaire Sienna Rose est emblématique, elle n’est qu’un symptôme d’un basculement structurel. Dès&nbsp;2025, Deezer a déployé un système breveté de détection des signatures mathématiques propres à l’IA et a choisi d’étiqueter publiquement les titres concernés, tout en les excluant des recommandations algorithmiques. La plateforme indique recevoir désormais plus de 50&nbsp;000&nbsp;pistes entièrement générées par IA chaque jour.</p>
+          <p>Sur les réseaux sociaux, les gestionnaires de Sienna Rose (@siennarosely) ont réagi aux critiques en effaçant les photos statiques — où les artefacts graphiques de l’IA trahissaient la supercherie — pour ne conserver que des vidéos courtes.</p>
+          <p>Surtout, la réponse de l’industrie reste largement insuffisante. Le 7&nbsp;décembre&nbsp;2026, une enquête de <em>The Guardian</em> appuyée sur un rapport interne d’une major du disque a révélé que l’étiquetage des musiques synthétiques demeure erratique d’un service à l’autre. Près d’un an après l’éclatement de la controverse, des personas pourtant notoirement identifiés comme artificiels — dont Sienna Rose et Enlly Blue — continuaient d’apparaître sans aucune mention «&nbsp;IA&nbsp;» sur plusieurs plateformes majeures.</p>
+
+          <h3>Repères pour l’éducation aux médias et à l’information (EMI)</h3>
+          <ol class="clean-list mb-sm">
+            <li><strong>Lire les métadonnées au-delà de l’interface&nbsp;:</strong> Apprendre à vérifier les crédits complets d’un titre (label, auteur, compositeur, distributeur), la cadence de publication et l’existence d’une empreinte scénique ou journalistique hors plateforme.</li>
+            <li><strong>Pratiquer la triangulation&nbsp;:</strong> Montrer comment la confrontation de plusieurs services (Spotify, Deezer, Tidal, YouTube Topic) permet de repérer des incohérences, des suppressions d’historique ou des étiquetages divergents.</li>
+            <li><strong>Comprendre la curation algorithmique&nbsp;:</strong> Analyser comment les systèmes de recommandation privilégient la rétention et la régularité de publication — des critères que les contenus synthétiques optimisent mécaniquement mieux que les créateurs humains.</li>
+            <li><strong>Interroger l’économie et l’éthique de l’authenticité&nbsp;:</strong> Débattre de ce que change la disparition de l’auteur humain dans notre rapport à l’œuvre, de la rémunération des artistes et de l’appropriation culturelle automatisée.</li>
+          </ol>
+
+          <div class="article-sources">
+            <strong>Sources et références (8&nbsp;articles)&nbsp;:</strong>
+            <ul class="clean-list mt-xs text-xs text-muted">
+              <li>Bend, Charlotte (16 janvier 2026). «&nbsp;Who is Sienna Rose? The Olivia Dean rival who may not even exist&nbsp;», <em>The Times</em>.</li>
+              <li>Bryant, Randi (8 octobre 2026). «&nbsp;Opinion: They Want Our Rhythm and Our Blues — AI and the Digital Blackface of Music&nbsp;», <em>The Root</em>.</li>
+              <li>Consequence (14 janvier 2026). «&nbsp;AI Artist Sienna Rose Has Three Songs in Spotify Viral 50&nbsp;», <em>Consequence.net</em>.</li>
+              <li>Georgi, Maya (14 janvier 2026). «&nbsp;Is Sienna Rose AI? All Signs Point to ‘Yes’&nbsp;», <em>Rolling Stone</em>.</li>
+              <li>Landicho, Jolina (21 janvier 2026). «&nbsp;A Breakout Pop Artist Went Viral With 2.7 Million Fans, Before Anyone Realized She Never Actually Existed&nbsp;», <em>Headphonesty</em>.</li>
+              <li>Morris, Kadish (6 mars 2026). «&nbsp;Is pop star Sienna Rose really a singer? And is she really Black?&nbsp;», <em>The Nerve</em>.</li>
+              <li>Savage, Mark (17 janvier 2026). «&nbsp;Sienna Rose: AI suspicions surround mysterious singer&nbsp;», <em>BBC News</em>.</li>
+              <li>The Guardian (7 décembre 2026). «&nbsp;AI-generated music left unlabelled on major streaming platforms, industry report finds&nbsp;», <em>The Guardian</em>.</li>
+            </ul>
+          </div>
+
+          <div class="no-print actions-row actions-row--end mt-md">
+            <button type="button" class="btn btn-outline btn-sm" data-preview-doc="sienna">Ouvrir le PDF</button>
+            <button type="button" class="btn btn-primary btn-sm" data-download-pdf="sienna">Télécharger le PDF</button>
+            <button type="button" class="btn btn-navy btn-sm" data-print="sienna">Imprimer une version sobre A4</button>
+          </div>
+        </article>
 
         <!-- 4. Article complet : Dix ans d'évolution des deepfakes (2017-2026) -->
         <article id="res-evolution" class="section-block card deepfake-article" aria-labelledby="article-evo-title">
@@ -2363,7 +2438,7 @@
         <strong id="doc-modal-title">Consultation du document</strong>
         <div class="doc-modal-actions">
           <button type="button" id="btn-doc-modal-download" class="btn btn-outline btn-sm btn-modal-light">Télécharger le PDF</button>
-          <a id="btn-doc-modal-download-link" class="btn btn-outline btn-sm btn-modal-light" href="#" download>Télécharger le PDF</a>
+          <a id="btn-doc-modal-download-link" class="btn btn-outline btn-sm btn-modal-light" href="#" download data-download-direct-pdf>Télécharger le PDF</a>
           <button type="button" id="btn-doc-modal-print" class="btn btn-primary btn-sm">Imprimer une version sobre A4</button>
           <a id="btn-doc-modal-open" class="btn btn-outline btn-sm btn-modal-light" href="#" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
           <button type="button" id="btn-close-doc-modal" class="seq-top-btn">Fermer (Échap) ✕</button>
@@ -2597,7 +2672,7 @@
             <p>Relancez les groupes qui écrivent « elle a l’air fausse » : demandez-leur un indice observable ou vérifiable.</p>
             <div class="actions-row mt-sm">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="enquete">Ouvrir le PDF</button>
-              <a class="btn btn-outline btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf">Télécharger le PDF</a>
+              <a class="btn btn-outline btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="enquete">Imprimer une version sobre A4</button>
             </div>`,
         8: `<p><strong>Objectif (5 min) :</strong> Synthèse collective et distribution de la fiche mémo.</p>
@@ -2657,6 +2732,7 @@
       const navButtons = document.querySelectorAll('.header-nav [data-nav]');
       const slides = document.querySelectorAll('.slide');
       const seqTopbar = document.getElementById('seq-topbar');
+      const seqStage = document.getElementById('seq-stage');
       const seqStepCounter = document.getElementById('seq-step-counter');
       const seqLinearFill = document.getElementById('seq-linear-progress-fill');
       const seqProgressDots = document.getElementById('seq-progress-dots');
@@ -2698,13 +2774,15 @@
       let timerSoundEnabled = persisted.timerSoundEnabled !== false;
 
       // Votes de spatialisation (F3)
-      const defaultVotes = {
-        v1: { humain: 0, ia: 0 },
-        v2: { humain: 0, ia: 0 },
-        s1: { humain: 0, ia: 0 },
-        s2: { humain: 0, ia: 0 }
-      };
-      let spatialVotes = Object.assign({}, defaultVotes, persisted.spatialVotes || {});
+      function createDefaultVotes() {
+        return {
+          v1: { humain: 0, ia: 0 },
+          v2: { humain: 0, ia: 0 },
+          s1: { humain: 0, ia: 0 },
+          s2: { humain: 0, ia: 0 }
+        };
+      }
+      let spatialVotes = Object.assign(createDefaultVotes(), persisted.spatialVotes || {});
 
       // Lightbox
       const lightbox = document.getElementById('lightbox');
@@ -2904,7 +2982,6 @@
         closeTimerPopover();
         closeShortcutsPopover();
 
-        // Mettre en pause le minuteur si l'on quitte la séquence (Majeur 4)
         if (name !== 'sequence' && timerInterval) {
           stopTimer();
         }
@@ -2968,7 +3045,6 @@
         showView('home', { skipHistory: true });
       }
 
-      // Suivi automatique de la section active dans les barres d'ancres sticky (P2)
       function initAnchorObserver() {
         if (!('IntersectionObserver' in window)) return;
         const sections = document.querySelectorAll('#view-mallette [id^="mallette-"], #view-ressources [id^="res-"]');
@@ -3261,6 +3337,7 @@
         enquete: 'Feuille_Enquete_Cooperative_IA_ou_IA_pas',
         memo: 'Fiche_Memo_Reflexes_IA_ou_IA_pas',
         corpus: 'Atelier_Fake_News_Guide_A4',
+        sienna: 'Affaire_Sienna_Rose_Enquete_OSINT_REFEMI',
         article: 'Evolution_Deepfakes_2017_2026_REFEMI'
       };
 
@@ -3269,213 +3346,264 @@
         enquete: { title: 'Feuille d’enquête coopérative (Étape 7)', pdfUrl: 'docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf', downloadName: 'Fiche_Table_Enquete_IA_ou_IA_pas.pdf', printKind: 'enquete' },
         memo: { title: 'Fiche mémo des réflexes — Détecter un contenu IA', sheetId: 'print-sheet-memo', printKind: 'memo', generatedPdf: true },
         corpus: { title: 'Corpus PDF — Atelier Fake news (photos & articles)', pdfUrl: 'docs/Atelier%20Fake%20news%20-%20Corpus.pdf', downloadName: 'Atelier Fake news - Corpus.pdf', printKind: 'corpus' },
+        sienna: { title: 'L’affaire Sienna Rose : anatomie d’une chanteuse fantôme à l’ère des algorithmes', sourceElId: 'res-sienna', printKind: 'sienna', generatedPdf: true },
         article: { title: 'Des fausses informations aux hypertrucages (2017–2026)', sourceElId: 'res-evolution', printKind: 'article', generatedPdf: true }
       };
 
-      function toWinAnsiHex(str) {
-        const map = { 0x20AC: 0x80, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x0152: 0x8C, 0x0153: 0x9C, 0x2026: 0x85 };
-        let hex = '';
-        for (let i = 0; i < str.length; i++) {
-          let c = str.charCodeAt(i);
-          if (c === 0x00A0 || c === 0x202F) c = 0x20;
-          let b = map[c] !== undefined ? map[c] : (c >= 32 && c <= 255 ? c : 0x3F);
-          hex += b.toString(16).padStart(2, '0').toUpperCase();
+      const WINANSI_SPECIALS = {
+        0x20AC: 128, 0x201A: 130, 0x0192: 131, 0x201E: 132, 0x2026: 133,
+        0x2020: 134, 0x2021: 135, 0x02C6: 136, 0x2030: 137, 0x0160: 138,
+        0x2039: 139, 0x0152: 140, 0x017D: 142, 0x2018: 145, 0x2019: 146,
+        0x201C: 147, 0x201D: 148, 0x2022: 149, 0x2013: 150, 0x2014: 151,
+        0x02DC: 152, 0x2122: 153, 0x0161: 154, 0x203A: 155, 0x0153: 156,
+        0x017E: 158, 0x0178: 159
+      };
+
+      function encodePdfWinAnsi(str) {
+        const cleaned = String(str || '').replace(/\u00A0/g, ' ').replace(/[\r\n\t]+/g, ' ');
+        let out = '';
+        for (let i = 0; i < cleaned.length; i++) {
+          const code = cleaned.charCodeAt(i);
+          if (code === 40 || code === 41 || code === 92) {
+            out += '\\' + cleaned[i];
+          } else if (code >= 32 && code <= 126) {
+            out += cleaned[i];
+          } else if (code >= 160 && code <= 255) {
+            out += '\\' + code.toString(8).padStart(3, '0');
+          } else if (WINANSI_SPECIALS[code]) {
+            out += '\\' + WINANSI_SPECIALS[code].toString(8).padStart(3, '0');
+          } else {
+            out += '?';
+          }
         }
-        return '<' + hex + '>';
+        return out;
       }
 
-      // Extraction complète y compris listes et boîtes séparées par <br> (Critique 2)
+      function wrapPdfText(text, maxChars) {
+        const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!normalized) return [];
+        const words = normalized.split(' ');
+        const lines = [];
+        let current = '';
+
+        for (let i = 0; i < words.length; i++) {
+          let word = words[i];
+          while (word.length > maxChars) {
+            if (current) {
+              lines.push(current);
+              current = '';
+            }
+            lines.push(word.slice(0, maxChars));
+            word = word.slice(maxChars);
+          }
+          if (!word) continue;
+          if (!current) {
+            current = word;
+          } else if (current.length + 1 + word.length <= maxChars) {
+            current += ' ' + word;
+          } else {
+            lines.push(current);
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
       function extractStructuredLines(containerEl) {
         const blocks = [];
         if (!containerEl) return blocks;
-        containerEl.querySelectorAll('h1, h2, h3, h4, p, li, tr, .print-box').forEach(function (node) {
-          if (node.closest('.no-print')) return;
-          if (node.tagName === 'P' && node.closest('li')) return;
 
-          if (node.classList && node.classList.contains('print-box')) {
-            // Si la .print-box contient déjà des p, li ou tr, ils seront traités individuellement
-            if (node.querySelector('p, li, tr')) return;
-            const rawLines = node.innerHTML.split(/<br\s*\/?>/i);
-            rawLines.forEach(function (htmlPart) {
-              const tmp = document.createElement('div');
-              tmp.innerHTML = htmlPart;
-              const txt = tmp.textContent.replace(/\s+/g, ' ').trim();
-              if (txt) blocks.push({ text: txt, size: 10, bold: false, spaceBefore: 3 });
-            });
+        const nodes = containerEl.querySelectorAll('h1, h2, h3, h4, p, li, tr, .print-lines');
+        nodes.forEach(function (node) {
+          if (node.closest('.no-print')) return;
+          if (node.classList.contains('print-lines')) {
+            blocks.push({ kind: 'line', text: '________________________________________________________________________' });
             return;
           }
-
-          let text = '';
-          if (node.tagName === 'TR') {
+          const tag = node.tagName;
+          if (tag === 'TR') {
             const cells = Array.from(node.querySelectorAll('th, td')).map(function (c) {
               return c.textContent.replace(/\s+/g, ' ').trim();
             }).filter(Boolean);
-            text = cells.join(' | ');
-          } else {
-            text = node.textContent.replace(/\s+/g, ' ').trim();
-          }
-          if (!text) return;
-
-          const isHeading = /^H[1-4]$/.test(node.tagName);
-          let prefix = '';
-          if (node.tagName === 'LI') {
-            const parentOl = node.parentElement && node.parentElement.tagName === 'OL';
-            if (parentOl) {
-              const idx = Array.from(node.parentElement.children).indexOf(node) + 1;
-              prefix = idx + '. ';
-            } else {
-              prefix = '• ';
+            if (cells.length) {
+              const isHead = Boolean(node.querySelector('th'));
+              blocks.push({ kind: isHead ? 'h3' : 'row', text: cells.join(' | ') });
             }
+            return;
           }
-          blocks.push({
-            text: prefix + text,
-            size: node.tagName === 'H1' || node.tagName === 'H2' ? 13 : (isHeading ? 11 : 10),
-            bold: isHeading || (node.tagName === 'TR' && !!node.querySelector('th')),
-            spaceBefore: isHeading ? 10 : 3
-          });
+          const txt = node.textContent.replace(/\s+/g, ' ').trim();
+          if (!txt) return;
+          if (tag === 'H1') blocks.push({ kind: 'h1', text: txt });
+          else if (tag === 'H2') blocks.push({ kind: 'h2', text: txt });
+          else if (tag === 'H3') blocks.push({ kind: 'h3', text: txt });
+          else if (tag === 'H4') blocks.push({ kind: 'h4', text: txt });
+          else if (tag === 'LI') blocks.push({ kind: 'li', text: '• ' + txt });
+          else blocks.push({ kind: 'p', text: txt });
         });
         return blocks;
       }
 
-      // Césure robuste même sur les chaînes longues sans espaces (Critique 2)
-      function wrapPdfText(text, maxChars) {
-        const rawWords = text.split(' ');
-        const words = [];
-        rawWords.forEach(function (w) {
-          if (w.length <= maxChars) {
-            words.push(w);
-          } else {
-            for (let i = 0; i < w.length; i += maxChars) {
-              words.push(w.slice(i, i + maxChars));
-            }
-          }
-        });
-        const lines = [];
-        let line = '';
-        words.forEach(function (w) {
-          if (!line) { line = w; }
-          else if ((line + ' ' + w).length <= maxChars) { line += ' ' + w; }
-          else { lines.push(line); line = w; }
-        });
-        if (line) lines.push(line);
-        return lines;
-      }
+      function buildPdfBlobFromElement(containerEl, fallbackTitle) {
+        const blocks = extractStructuredLines(containerEl);
+        if (!blocks.length && fallbackTitle) {
+          blocks.push({ kind: 'h1', text: fallbackTitle });
+        }
 
-      function buildPdfBlobFromElement(el, docTitle) {
-        const blocks = extractStructuredLines(el);
-        const pageW = 595, pageH = 842, marginX = 48, marginTop = 52, marginBottom = 52;
+        const pageWidth = 595;
+        const pageHeight = 842;
+        const marginLeft = 48;
+        const marginTop = 54;
+        const marginBottom = 52;
         const pages = [];
-        let currentOps = [];
-        let y = pageH - marginTop;
+        let ops = [];
+        let y = pageHeight - marginTop;
 
-        const pushLine = function (txt, size, bold) {
-          const lineH = Math.round(size * 1.42);
-          if (y - lineH < marginBottom) {
-            pages.push(currentOps.join('\n'));
-            currentOps = [];
-            y = pageH - marginTop;
+        function startNewPage() {
+          if (ops.length) pages.push(ops.join('\n'));
+          ops = [];
+          y = pageHeight - marginTop;
+        }
+
+        blocks.forEach(function (blk) {
+          let font = 'F1';
+          let size = 10;
+          let maxChars = 84;
+          let lineHeight = 14;
+          let spaceBefore = 0;
+          let spaceAfter = 4;
+
+          if (blk.kind === 'h1') {
+            font = 'F2'; size = 15; maxChars = 54; lineHeight = 20; spaceBefore = 2; spaceAfter = 8;
+          } else if (blk.kind === 'h2') {
+            font = 'F2'; size = 12; maxChars = 68; lineHeight = 17; spaceBefore = 8; spaceAfter = 5;
+          } else if (blk.kind === 'h3' || blk.kind === 'h4') {
+            font = 'F2'; size = 10.5; maxChars = 76; lineHeight = 15; spaceBefore = 6; spaceAfter = 4;
+          } else if (blk.kind === 'li' || blk.kind === 'row') {
+            font = 'F1'; size = 9.5; maxChars = 86; lineHeight = 13.5; spaceBefore = 0; spaceAfter = 3;
+          } else if (blk.kind === 'line') {
+            font = 'F1'; size = 10; maxChars = 84; lineHeight = 18; spaceBefore = 2; spaceAfter = 4;
           }
-          const font = bold ? '/F2' : '/F1';
-          currentOps.push('BT ' + font + ' ' + size + ' Tf ' + marginX + ' ' + y + ' Td ' + toWinAnsiHex(txt) + ' Tj ET');
-          y -= lineH;
-        };
 
-        pushLine(docTitle, 14, true);
-        y -= 6;
-        blocks.forEach(function (b) {
-          y -= b.spaceBefore;
-          const maxChars = b.size >= 13 ? 66 : (b.size >= 11 ? 76 : 86);
-          wrapPdfText(b.text, maxChars).forEach(function (ln) {
-            pushLine(ln, b.size, b.bold);
+          y -= spaceBefore;
+          const wrapped = wrapPdfText(blk.text, maxChars);
+          wrapped.forEach(function (lineStr) {
+            if (y - lineHeight < marginBottom) {
+              startNewPage();
+            }
+            ops.push('BT /' + font + ' ' + size + ' Tf ' + marginLeft + ' ' + y.toFixed(1) + ' Td (' + encodePdfWinAnsi(lineStr) + ') Tj ET');
+            y -= lineHeight;
           });
+          y -= spaceAfter;
         });
-        if (currentOps.length) pages.push(currentOps.join('\n'));
-        if (!pages.length) pages.push('BT /F1 11 Tf 48 780 Td ' + toWinAnsiHex(docTitle) + ' Tj ET');
 
-        const objs = [];
-        const addObj = function (body) { objs.push(body); return objs.length; };
-        const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-        const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+        if (ops.length) pages.push(ops.join('\n'));
+        if (!pages.length) pages.push('BT /F1 11 Tf 48 780 Td (Document REFEMI / OIF) Tj ET');
+
+        // Construction des objets PDF 1.4
+        const objects = [];
+        function addObj(content) {
+          objects.push(content);
+          return objects.length;
+        }
+
+        const catalogId = addObj('');
         const pagesId = addObj('');
-        const pageIds = [];
+        const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+        const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
 
-        pages.forEach(function (contentStr, idx) {
-          const footer = '\nBT /F1 8 Tf 48 26 Td ' + toWinAnsiHex('REFEMI / OIF / FORFOR 2026 — Page ' + (idx + 1) + ' / ' + pages.length) + ' Tj ET';
-          const stream = contentStr + footer;
-          const contentId = addObj('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
-          const pageId = addObj('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /Font << /F1 ' + fontRegId + ' 0 R /F2 ' + fontBoldId + ' 0 R >> >> /Contents ' + contentId + ' 0 R >>');
+        const pageIds = [];
+        pages.forEach(function (streamContent, idx) {
+          const footerText = 'Enquete : IA ou IA pas ? — REFEMI / OIF — Page ' + (idx + 1) + ' / ' + pages.length;
+          const fullStream = streamContent + '\nBT /F1 8 Tf ' + marginLeft + ' 28 Td (' + encodePdfWinAnsi(footerText) + ') Tj ET';
+          const contentId = addObj('<< /Length ' + fullStream.length + ' >>\nstream\n' + fullStream + '\nendstream');
+          const pageId = addObj(
+            '<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] ' +
+            '/Resources << /Font << /F1 ' + fontRegularId + ' 0 R /F2 ' + fontBoldId + ' 0 R >> >> ' +
+            '/Contents ' + contentId + ' 0 R >>'
+          );
           pageIds.push(pageId);
         });
-        objs[pagesId - 1] = '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>';
-        const catalogId = addObj('<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>');
+
+        objects[catalogId - 1] = '<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>';
+        objects[pagesId - 1] = '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>';
 
         let pdf = '%PDF-1.4\n';
         const offsets = [0];
-        objs.forEach(function (obj, i) {
+        for (let i = 0; i < objects.length; i++) {
           offsets.push(pdf.length);
-          pdf += (i + 1) + ' 0 obj\n' + obj + '\nendobj\n';
-        });
-        const xrefPos = pdf.length;
-        pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
-        for (let i = 1; i <= objs.length; i++) {
-          pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+          pdf += (i + 1) + ' 0 obj\n' + objects[i] + '\nendobj\n';
         }
-        pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root ' + catalogId + ' 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+        const xrefStart = pdf.length;
+        pdf += 'xref\n0 ' + (objects.length + 1) + '\n';
+        pdf += '0000000000 65535 f \n';
+        for (let j = 1; j < offsets.length; j++) {
+          pdf += String(offsets[j]).padStart(10, '0') + ' 00000 n \n';
+        }
+        pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root ' + catalogId + ' 0 R >>\n';
+        pdf += 'startxref\n' + xrefStart + '\n%%EOF';
+
         return new Blob([pdf], { type: 'application/pdf' });
       }
 
-      function downloadGeneratedPdf(docKey) {
-        const cfg = DOC_PREVIEW_CONFIG[docKey];
+      function downloadGeneratedPdf(key) {
+        const cfg = DOC_PREVIEW_CONFIG[key];
         if (!cfg) return;
-        const sourceEl = document.getElementById(cfg.sheetId || cfg.sourceElId);
+        const sourceId = cfg.sheetId || cfg.sourceElId;
+        const sourceEl = sourceId ? document.getElementById(sourceId) : null;
+        const filename = (PRINT_TITLES[key] || 'Document_REFEMI') + '.pdf';
         const blob = buildPdfBlobFromElement(sourceEl, cfg.title);
-        const fileName = (PRINT_TITLES[docKey] || 'document') + '.pdf';
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = fileName;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        showToast('PDF généré et téléchargé : ' + fileName);
+        showToast('PDF téléchargé : ' + filename);
       }
 
-      function openDocModal(docKey) {
-        const cfg = DOC_PREVIEW_CONFIG[docKey];
+      function openDocModal(key) {
+        const cfg = DOC_PREVIEW_CONFIG[key];
         if (!cfg) return;
         lastFocusedBeforeDocModal = document.activeElement;
+        currentDocModalKey = key;
+        currentDocModalPrintKind = cfg.printKind || key;
         docModalTitle.textContent = cfg.title;
-        currentDocModalKey = docKey;
-        currentDocModalPrintKind = cfg.printKind || null;
-        btnDocModalPrint.style.display = cfg.printKind ? 'inline-flex' : 'none';
+        docModalBody.innerHTML = '';
 
         if (cfg.pdfUrl) {
-          docModalBody.innerHTML =
-            '<object class="doc-pdf-embed" data="' + cfg.pdfUrl + '" type="application/pdf">' +
-              '<div class="doc-preview-paper" style="text-align:center;">' +
-                '<p class="mb-sm">Votre navigateur ne permet pas l’affichage intégré de ce PDF sur cet écran.</p>' +
-                '<a class="btn btn-primary" href="' + cfg.pdfUrl + '" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet ↗</a>' +
-              '</div>' +
-            '</object>';
           btnDocModalDownload.style.display = 'none';
-          btnDocModalDownloadLink.href = cfg.pdfUrl;
-          btnDocModalDownloadLink.setAttribute('download', cfg.downloadName || '');
           btnDocModalDownloadLink.style.display = 'inline-flex';
-          btnDocModalOpen.href = cfg.pdfUrl;
+          btnDocModalDownloadLink.setAttribute('href', cfg.pdfUrl);
+          btnDocModalDownloadLink.setAttribute('download', cfg.downloadName || 'document.pdf');
           btnDocModalOpen.style.display = 'inline-flex';
+          btnDocModalOpen.setAttribute('href', cfg.pdfUrl);
+
+          const iframe = document.createElement('iframe');
+          iframe.className = 'doc-pdf-embed';
+          iframe.src = cfg.pdfUrl;
+          iframe.title = cfg.title;
+          docModalBody.appendChild(iframe);
         } else {
-          const sourceEl = document.getElementById(cfg.sheetId || cfg.sourceElId);
-          const clone = sourceEl ? sourceEl.cloneNode(true) : null;
-          if (clone) {
-            clone.querySelectorAll('.no-print').forEach(function (n) { n.remove(); });
-            // Supprimer les id clonés pour éviter toute duplication dans le DOM (Mineur 3)
-            clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
-          }
-          docModalBody.innerHTML = '<div class="doc-preview-paper">' + (clone ? clone.innerHTML : '') + '</div>';
-          btnDocModalDownload.style.display = cfg.generatedPdf ? 'inline-flex' : 'none';
+          btnDocModalDownload.style.display = 'inline-flex';
           btnDocModalDownloadLink.style.display = 'none';
           btnDocModalOpen.style.display = 'none';
+
+          const sourceId = cfg.sheetId || cfg.sourceElId;
+          const sourceEl = sourceId ? document.getElementById(sourceId) : null;
+          const paper = document.createElement('div');
+          paper.className = 'doc-preview-paper';
+          if (sourceEl) {
+            const clone = sourceEl.cloneNode(true);
+            clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+            clone.querySelectorAll('.no-print').forEach(function (n) { n.remove(); });
+            paper.innerHTML = clone.innerHTML;
+          } else {
+            paper.innerHTML = '<p>Aperçu indisponible.</p>';
+          }
+          docModalBody.appendChild(paper);
         }
 
         docModal.classList.add('is-open');
@@ -3488,8 +3616,6 @@
         docModal.classList.remove('is-open');
         docModal.setAttribute('aria-hidden', 'true');
         docModalBody.innerHTML = '';
-        currentDocModalKey = null;
-        currentDocModalPrintKind = null;
         if (lastFocusedBeforeDocModal && typeof lastFocusedBeforeDocModal.focus === 'function') {
           lastFocusedBeforeDocModal.focus();
         }
@@ -3497,22 +3623,79 @@
 
       function printTemplate(kind) {
         closeDocModal();
-        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-article');
+        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-sienna', 'print-article');
         document.body.classList.add('print-' + kind);
         if (PRINT_TITLES[kind]) document.title = PRINT_TITLES[kind];
         window.print();
       }
 
       window.addEventListener('afterprint', function () {
-        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-article');
+        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-sienna', 'print-article');
         document.title = DEFAULT_DOC_TITLE;
       });
+
+      // Téléchargement intelligent d'archives ZIP et de PDF statiques (gère file://, variantes de casse Linux et alerte si absent sur GitHub)
+      function triggerFileDownloadWithFallback(candidates, downloadFilename, labelForToast) {
+        if (window.location.protocol === 'file:') {
+          showToast('Téléchargement lancé : ' + downloadFilename);
+          return false;
+        }
+        (async function () {
+          for (let i = 0; i < candidates.length; i++) {
+            const candidate = candidates[i];
+            try {
+              const res = await fetch(candidate, { method: 'HEAD' });
+              if (res.ok) {
+                const a = document.createElement('a');
+                a.href = candidate;
+                a.setAttribute('download', downloadFilename);
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast('Téléchargement lancé : ' + downloadFilename);
+                return;
+              }
+            } catch (err) { /* Tester le candidat suivant */ }
+          }
+          showToast('Fichier introuvable sur le serveur (' + labelForToast + '). Vérifiez le dossier sur GitHub (limite 100 Mo).');
+        })();
+        return true;
+      }
 
       /* ----------------------------------------------------------------------
          11. ÉCOUTEURS D'ÉVÉNEMENTS & ACCESSIBILITÉ CLAVIER
          ---------------------------------------------------------------------- */
       document.addEventListener('click', function (e) {
-        // Fermeture des popovers sur clic extérieur (Majeur 4)
+        // Téléchargement du kit hors-ligne (.zip)
+        const zipLink = e.target.closest('[data-download-zip]');
+        if (zipLink) {
+          const href = zipLink.getAttribute('href') || 'telechargements/kit-ia-ou-ia-pas.zip';
+          const fname = zipLink.getAttribute('download') || 'kit-ia-ou-ia-pas.zip';
+          const intercepted = triggerFileDownloadWithFallback(
+            [href, 'Telechargements/kit-ia-ou-ia-pas.zip', 'telechargements/Kit-ia-ou-ia-pas.zip'],
+            fname,
+            'telechargements/' + fname
+          );
+          if (intercepted) e.preventDefault();
+          return;
+        }
+
+        // Téléchargement direct des fiches PDF originales du dossier docs/
+        const directPdfLink = e.target.closest('[data-download-direct-pdf]');
+        if (directPdfLink) {
+          const href = directPdfLink.getAttribute('href') || '';
+          const fname = directPdfLink.getAttribute('download') || 'document.pdf';
+          const altHref = href.replace(/^docs\//, 'Docs/');
+          const intercepted = triggerFileDownloadWithFallback(
+            [href, altHref],
+            fname,
+            fname
+          );
+          if (intercepted) e.preventDefault();
+          return;
+        }
+
+        // Fermeture des popovers sur clic extérieur
         if (timerPopover.classList.contains('is-open') &&
             !timerPopover.contains(e.target) &&
             !btnToggleTimer.contains(e.target) &&
@@ -3525,16 +3708,45 @@
           closeShortcutsPopover();
         }
 
-        // Bouton lancer / mettre en pause une vidéo
-        const playBtn = e.target.closest('[data-play-video]');
-        if (playBtn) {
-          const box = playBtn.closest('[data-media-box]');
+        // Navigation entre vues
+        const navEl = e.target.closest('[data-nav]');
+        if (navEl) {
+          e.preventDefault();
+          showView(navEl.getAttribute('data-nav'));
+          return;
+        }
+
+        // Saut vers ancre interne inter-vues
+        const jumpEl = e.target.closest('[data-jump-anchor]');
+        if (jumpEl) {
+          e.preventDefault();
+          jumpToAnchor(jumpEl.getAttribute('data-jump-anchor'));
+          return;
+        }
+
+        // Liens internes de la barre d'ancres sticky
+        const anchorPill = e.target.closest('.anchor-nav a[href^="#"]');
+        if (anchorPill && !anchorPill.hasAttribute('data-jump-anchor')) {
+          const targetId = anchorPill.getAttribute('href').slice(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            pushHistoryHash(targetId);
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
+        // Boutons lecture vidéo explicites
+        const playVideoBtn = e.target.closest('[data-play-video]');
+        if (playVideoBtn) {
+          const box = playVideoBtn.closest('[data-media-box]');
           const video = box ? box.querySelector('video') : null;
           if (video) {
             if (video.paused || video.ended) {
               pauseAllMedia();
               video.play().catch(function () {
-                if (video.error && box) box.classList.add('is-missing');
+                if (video.error) box.classList.add('is-missing');
               });
             } else {
               video.pause();
@@ -3543,65 +3755,53 @@
           return;
         }
 
-        // Compteur de spatialisation (F3)
+        // Relevé de spatialisation (F3)
         const voteBtn = e.target.closest('[data-vote-delta]');
         if (voteBtn) {
           const tracker = voteBtn.closest('[data-vote-media]');
-          const key = tracker ? tracker.getAttribute('data-vote-media') : null;
+          if (!tracker) return;
+          const mediaKey = tracker.getAttribute('data-vote-media');
           const side = voteBtn.getAttribute('data-vote-side');
-          const delta = Number(voteBtn.getAttribute('data-vote-delta'));
-          if (key && spatialVotes[key] && (side === 'humain' || side === 'ia')) {
-            spatialVotes[key][side] = Math.max(0, (spatialVotes[key][side] || 0) + delta);
-            savePersistedState({ spatialVotes: spatialVotes });
-            renderVotes();
-          }
+          const delta = Number(voteBtn.getAttribute('data-vote-delta')) || 0;
+          if (!spatialVotes[mediaKey]) spatialVotes[mediaKey] = { humain: 0, ia: 0 };
+          spatialVotes[mediaKey][side] = Math.max(0, (spatialVotes[mediaKey][side] || 0) + delta);
+          savePersistedState({ spatialVotes: spatialVotes });
+          renderVotes();
           return;
         }
 
-        // Sous-onglets étape 9 (F2)
-        const step9Tab = e.target.closest('[data-step9-tab]');
-        if (step9Tab) {
-          selectStep9Tab(step9Tab.getAttribute('data-step9-tab'));
+        // Sous-onglets Étape 9 (F2)
+        const step9TabBtn = e.target.closest('[data-step9-tab]');
+        if (step9TabBtn) {
+          selectStep9Tab(step9TabBtn.getAttribute('data-step9-tab'));
           return;
         }
 
-        // Navigation principale
-        const navBtn = e.target.closest('[data-nav]');
-        if (navBtn) {
-          e.preventDefault();
-          showView(navBtn.getAttribute('data-nav'));
+        // 6 leviers WAW Effect
+        const leverBtn = e.target.closest('[data-lever]');
+        if (leverBtn) {
+          selectLever(leverBtn.getAttribute('data-lever'));
           return;
         }
 
-        // Ancres internes inter-vues
-        const jumpEl = e.target.closest('[data-jump-anchor]');
-        if (jumpEl) {
-          e.preventDefault();
-          jumpToAnchor(jumpEl.getAttribute('data-jump-anchor'));
-          return;
-        }
-
-        const pill = e.target.closest('.anchor-pill');
-        if (pill) {
-          const href = pill.getAttribute('href') || '';
-          if (href.startsWith('#')) {
-            e.preventDefault();
-            jumpToAnchor(href.slice(1));
-          }
-          return;
-        }
-
-        // Lightbox
+        // Zoom plein écran Lightbox
         const lbBtn = e.target.closest('[data-lightbox]');
         if (lbBtn) {
           openLightbox(lbBtn.getAttribute('data-lightbox'), lbBtn.getAttribute('data-lightbox-title'));
           return;
         }
 
-        // 6 leviers
-        const leverBtn = e.target.closest('[data-lever]');
-        if (leverBtn) {
-          selectLever(leverBtn.getAttribute('data-lever'));
+        // Consultation modale PDF / Document
+        const previewBtn = e.target.closest('[data-preview-doc]');
+        if (previewBtn) {
+          openDocModal(previewBtn.getAttribute('data-preview-doc'));
+          return;
+        }
+
+        // Téléchargement PDF généré nativement
+        const dlPdfBtn = e.target.closest('[data-download-pdf]');
+        if (dlPdfBtn) {
+          downloadGeneratedPdf(dlPdfBtn.getAttribute('data-download-pdf'));
           return;
         }
 
@@ -3612,48 +3812,25 @@
           return;
         }
 
-        // Téléchargement PDF natif
-        const dlPdfBtn = e.target.closest('[data-download-pdf]');
-        if (dlPdfBtn) {
-          downloadGeneratedPdf(dlPdfBtn.getAttribute('data-download-pdf'));
-          return;
-        }
-
-        // Consultation PDF/doc dans la modale
-        const previewBtn = e.target.closest('[data-preview-doc]');
-        if (previewBtn) {
-          openDocModal(previewBtn.getAttribute('data-preview-doc'));
-          return;
-        }
-
-        // Préréglages minuteur
-        const presetBtn = e.target.closest('[data-timer-set]');
-        if (presetBtn) {
-          setTimerSeconds(Number(presetBtn.getAttribute('data-timer-set')));
-          return;
+        // Préréglages du minuteur
+        const timerPresetBtn = e.target.closest('[data-timer-set]');
+        if (timerPresetBtn) {
+          setTimerSeconds(Number(timerPresetBtn.getAttribute('data-timer-set')) || 60);
         }
       });
 
-      // Navigation flèches gauche/droite sur les onglets ARIA (Step 9 & 6 leviers)
-      document.addEventListener('keydown', function (e) {
-        const tab = e.target && e.target.closest('[role="tab"]');
-        if (!tab || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-        const tablist = tab.closest('[role="tablist"]');
-        if (!tablist) return;
-        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-        const idx = tabs.indexOf(tab);
-        if (idx === -1) return;
-        e.preventDefault();
-        const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
-        tabs[nextIdx].focus();
-        tabs[nextIdx].click();
+      // Boutons de lancement / reprise de la séquence
+      document.getElementById('btn-launch-seq-top').addEventListener('click', function () {
+        currentStep = 1;
+        showView('sequence');
       });
-
-      document.getElementById('btn-launch-seq-top').addEventListener('click', function () { currentStep = 1; showView('sequence'); });
-      document.getElementById('btn-launch-seq-bottom').addEventListener('click', function () { currentStep = 1; showView('sequence'); });
+      document.getElementById('btn-launch-seq-bottom').addEventListener('click', function () {
+        currentStep = 1;
+        showView('sequence');
+      });
       btnResumeSeq.addEventListener('click', function () {
-        const step = Number(btnResumeSeq.getAttribute('data-resume-step') || 1);
-        currentStep = step;
+        const targetStep = Number(btnResumeSeq.getAttribute('data-resume-step')) || 1;
+        currentStep = targetStep;
         showView('sequence');
       });
       document.getElementById('btn-restart-seq').addEventListener('click', function () {
@@ -3662,24 +3839,34 @@
         showView('sequence');
       });
 
-      btnPrevStep.addEventListener('click', function () { goToStep(currentStep - 1); });
-      btnNextStep.addEventListener('click', function () {
-        if (currentStep === TOTAL_STEPS) { showView('ressources'); }
-        else { goToStep(currentStep + 1); }
+      // Contrôles séquence TBI
+      btnPrevStep.addEventListener('click', function () {
+        if (currentStep > 1) goToStep(currentStep - 1);
       });
-
+      btnNextStep.addEventListener('click', function () {
+        if (currentStep < TOTAL_STEPS) {
+          goToStep(currentStep + 1);
+        } else {
+          showView('ressources');
+        }
+      });
       btnFullscreen.addEventListener('click', toggleFullscreen);
+
+      // Tiroir Note formateur
       btnToggleDrawer.addEventListener('click', toggleDrawer);
       btnCloseDrawer.addEventListener('click', closeDrawer);
       drawerBackdrop.addEventListener('click', closeDrawer);
 
+      // Minuteur & aide raccourcis
       btnToggleTimer.addEventListener('click', function () {
         closeShortcutsPopover();
         updateLayoutOffsets();
-        const open = timerPopover.classList.toggle('is-open');
-        btnToggleTimer.setAttribute('aria-expanded', String(open));
-        timerFloating.classList.toggle('is-hidden-by-popover', open);
+        const willOpen = !timerPopover.classList.contains('is-open');
+        timerPopover.classList.toggle('is-open', willOpen);
+        btnToggleTimer.setAttribute('aria-expanded', String(willOpen));
+        timerFloating.classList.toggle('is-hidden-by-popover', willOpen);
       });
+      document.getElementById('btn-close-timer').addEventListener('click', closeTimerPopover);
       timerFloating.addEventListener('click', function () {
         closeShortcutsPopover();
         updateLayoutOffsets();
@@ -3687,100 +3874,108 @@
         btnToggleTimer.setAttribute('aria-expanded', 'true');
         timerFloating.classList.add('is-hidden-by-popover');
       });
-      document.getElementById('btn-close-timer').addEventListener('click', closeTimerPopover);
       btnTimerStart.addEventListener('click', toggleTimerRun);
-      document.getElementById('btn-timer-reset').addEventListener('click', function () { setTimerSeconds(timerInitialSec); });
+      document.getElementById('btn-timer-reset').addEventListener('click', function () {
+        setTimerSeconds(timerInitialSec);
+      });
+      document.getElementById('btn-launch-1min').addEventListener('click', function () {
+        setTimerSeconds(60);
+        toggleTimerRun();
+        showToast('⏱ Chrono 1 minute lancé !');
+      });
       btnToggleTimerSound.addEventListener('click', function () {
         timerSoundEnabled = !timerSoundEnabled;
         savePersistedState({ timerSoundEnabled: timerSoundEnabled });
         renderTimerSoundButton();
-        if (timerSoundEnabled) {
-          playTimerChime();
-          showToast('Carillon du minuteur activé');
-        } else {
-          showToast('Carillon du minuteur coupé');
-        }
       });
 
       btnToggleShortcuts.addEventListener('click', function () {
         closeTimerPopover();
         updateLayoutOffsets();
-        const open = shortcutsPopover.classList.toggle('is-open');
-        btnToggleShortcuts.setAttribute('aria-expanded', String(open));
+        const willOpen = !shortcutsPopover.classList.contains('is-open');
+        shortcutsPopover.classList.toggle('is-open', willOpen);
+        btnToggleShortcuts.setAttribute('aria-expanded', String(willOpen));
       });
       document.getElementById('btn-close-shortcuts').addEventListener('click', closeShortcutsPopover);
 
-      document.getElementById('btn-launch-1min').addEventListener('click', function () {
-        setTimerSeconds(60);
-        toggleTimerRun();
-        showToast('⏱ Chronomètre lancé (01:00)');
+      // Étape 9 : retour schéma leviers & réinitialisation votes
+      document.getElementById('btn-back-schema').addEventListener('click', function () {
+        selectLever(null);
       });
-
       document.getElementById('btn-reset-votes').addEventListener('click', function () {
-        spatialVotes = {
-          v1: { humain: 0, ia: 0 },
-          v2: { humain: 0, ia: 0 },
-          s1: { humain: 0, ia: 0 },
-          s2: { humain: 0, ia: 0 }
-        };
+        spatialVotes = createDefaultVotes();
         savePersistedState({ spatialVotes: spatialVotes });
         renderVotes();
-        showToast('Compteurs de spatialisation réinitialisés');
+        showToast('Compteurs de spatialisation réinitialisés.');
       });
 
-      document.getElementById('btn-back-schema').addEventListener('click', function () { selectLever(null); });
+      // Modales Lightbox & Document
       btnCloseLightbox.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
 
       btnCloseDocModal.addEventListener('click', closeDocModal);
-      docModal.addEventListener('click', function (e) { if (e.target === docModal) closeDocModal(); });
-      btnDocModalPrint.addEventListener('click', function () {
-        if (currentDocModalPrintKind) printTemplate(currentDocModalPrintKind);
+      docModal.addEventListener('click', function (e) {
+        if (e.target === docModal) closeDocModal();
       });
       btnDocModalDownload.addEventListener('click', function () {
         if (currentDocModalKey) downloadGeneratedPdf(currentDocModalKey);
       });
+      btnDocModalPrint.addEventListener('click', function () {
+        if (currentDocModalPrintKind) printTemplate(currentDocModalPrintKind);
+      });
 
+      // Retour en haut & redimensionnement
       backToTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+      window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+      window.addEventListener('resize', updateLayoutOffsets);
 
-      // Raccourcis clavier & pièges de focus (Majeur 2 & P3)
+      // Historique navigateur
+      window.addEventListener('popstate', function () {
+        isHandlingPopState = true;
+        initFromLocation();
+        isHandlingPopState = false;
+      });
+      window.addEventListener('hashchange', function () {
+        isHandlingPopState = true;
+        initFromLocation();
+        isHandlingPopState = false;
+      });
+
+      // Raccourcis clavier & pièges de focus modales
       document.addEventListener('keydown', function (e) {
         if (lightbox.classList.contains('is-open')) {
-          if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
-          else { trapFocusInContainer(lightbox, e); }
+          if (e.key === 'Escape') { closeLightbox(); return; }
+          trapFocusInContainer(lightbox, e);
           return;
         }
         if (docModal.classList.contains('is-open')) {
-          if (e.key === 'Escape') { e.preventDefault(); closeDocModal(); }
-          else { trapFocusInContainer(docModal, e); }
+          if (e.key === 'Escape') { closeDocModal(); return; }
+          trapFocusInContainer(docModal, e);
           return;
         }
         if (drawer.classList.contains('is-open')) {
-          if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); }
-          else { trapFocusInContainer(drawer, e); }
+          if (e.key === 'Escape') { closeDrawer(); return; }
+          trapFocusInContainer(drawer, e);
           return;
         }
-
         if (e.key === 'Escape') {
-          closeTimerPopover();
-          closeShortcutsPopover();
+          if (timerPopover.classList.contains('is-open')) closeTimerPopover();
+          if (shortcutsPopover.classList.contains('is-open')) closeShortcutsPopover();
           return;
         }
 
         if (currentView !== 'sequence') return;
-        const tag = e.target && e.target.tagName ? e.target.tagName : '';
-        if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].indexOf(activeTag) !== -1) return;
 
-        // Ne pas intercepter les flèches lorsque le focus est sur un lecteur média ou un onglet
-        const isMediaFocused = /^(VIDEO|AUDIO)$/.test(tag);
-        const isTabFocused = e.target && e.target.getAttribute('role') === 'tab';
-
-        if (e.key === 'ArrowRight' && !isMediaFocused && !isTabFocused) {
+        if (e.key === 'ArrowRight') {
           e.preventDefault();
           if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
-        } else if (e.key === 'ArrowLeft' && !isMediaFocused && !isTabFocused) {
+        } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           if (currentStep > 1) goToStep(currentStep - 1);
         } else if (e.key === 'n' || e.key === 'N') {
@@ -3794,47 +3989,32 @@
           toggleTimerRun();
         } else if (e.key === '?') {
           e.preventDefault();
-          closeTimerPopover();
-          updateLayoutOffsets();
-          const open = shortcutsPopover.classList.toggle('is-open');
-          btnToggleShortcuts.setAttribute('aria-expanded', String(open));
+          btnToggleShortcuts.click();
         }
       });
 
-      // Swipe tactile sur la séquence
-      const seqStage = document.getElementById('seq-stage');
+      // Balayage tactile (swipe) sur tablette / mobile en mode séquence
       let touchStartX = 0;
       let touchStartY = 0;
       seqStage.addEventListener('touchstart', function (e) {
-        if (e.touches.length !== 1) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
       }, { passive: true });
+
       seqStage.addEventListener('touchend', function (e) {
-        if (!e.changedTouches.length) return;
+        if (currentView !== 'sequence' || !e.changedTouches || !e.changedTouches.length) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           if (dx < 0 && currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
           else if (dx > 0 && currentStep > 1) goToStep(currentStep - 1);
         }
       }, { passive: true });
 
-      window.addEventListener('popstate', function () {
-        isHandlingPopState = true;
-        initFromLocation();
-        isHandlingPopState = false;
-      });
-      window.addEventListener('hashchange', function () {
-        if (isHandlingPopState) return;
-        isHandlingPopState = true;
-        initFromLocation();
-        isHandlingPopState = false;
-      });
-      window.addEventListener('resize', updateLayoutOffsets);
-      window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
-
-      // Initialisation complète
+      /* ----------------------------------------------------------------------
+         12. INITIALISATION
+         ---------------------------------------------------------------------- */
       buildProgressDots();
       initMediaFallbacks();
       initAnchorObserver();
