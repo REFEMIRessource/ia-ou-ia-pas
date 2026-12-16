@@ -1396,11 +1396,11 @@
           <div class="print-item">
             <div>
               <strong>2. Fiche mémo des réflexes (Étape&nbsp;8 &amp; Étape&nbsp;10 — fichier PDF)</strong>
-              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par élève</strong> (<code>docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf</code>).</div>
+              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par élève</strong> (<code>docs/Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf</code>).</div>
             </div>
             <div class="print-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="memo">Ouvrir le PDF</button>
-              <a class="btn btn-primary btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA-pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
+              <a class="btn btn-primary btn-sm" href="docs/Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf" download="Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="memo">Imprimer une version sobre A4</button>
             </div>
           </div>
@@ -2989,7 +2989,7 @@
             <p>Notez les meilleurs critères des groupes au tableau, puis distribuez la Fiche mémo des 10 réflexes.</p>
             <div class="actions-row mt-xs">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="memo">Ouvrir le PDF</button>
-              <a class="btn btn-outline btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA-pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
+              <a class="btn btn-outline btn-sm" href="docs/Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf" download="Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="memo">Imprimer une version sobre A4</button>
             </div>`,
         9: `<p><strong>Objectif (10 min) :</strong> Révélation complète et prise de hauteur en 3 sous-onglets.</p>
@@ -3671,8 +3671,8 @@
         },
         memo: {
           title: 'Fiche mémo des réflexes (Étape 8 & Étape 10)',
-          filename: 'Fiche_Table_Enquete_IA_ou_IA-pas.pdf',
-          pdfPath: 'docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf',
+          filename: 'Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf',
+          pdfPath: 'docs/Fiche_Criteres_EMI_IA_ou_Humain_A4.pdf',
           sourceId: 'print-sheet-memo',
           printClass: 'print-memo'
         },
@@ -3721,7 +3721,14 @@
 
         window.addEventListener('afterprint', cleanupPrint);
         window.print();
-        window.setTimeout(cleanupPrint, 1500);
+      }
+
+      function pdfStringToBytes(str) {
+        const bytes = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) {
+          bytes[i] = str.charCodeAt(i) & 0xFF;
+        }
+        return bytes;
       }
 
       function encodeWinAnsi(str) {
@@ -3896,7 +3903,7 @@
           stream += '/F1 8 Tf\n1 0 0 1 ' + marginX + ' 32 Tm\n(' + footerText + ') Tj\n';
           stream += 'ET';
 
-          const streamBytes = encodeWinAnsi(stream);
+          const streamBytes = pdfStringToBytes(stream);
           objects[contentId] = '<< /Length ' + streamBytes.length + ' >>\nstream\n' + stream + '\nendstream';
           objects[pageId] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentId + ' 0 R >>';
         });
@@ -3917,7 +3924,7 @@
         }
         pdf += 'trailer\n<< /Size ' + objects.length + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
 
-        return new Blob([encodeWinAnsi(pdf)], { type: 'application/pdf' });
+        return new Blob([pdfStringToBytes(pdf)], { type: 'application/pdf' });
       }
 
       function downloadGeneratedPdf(docType) {
