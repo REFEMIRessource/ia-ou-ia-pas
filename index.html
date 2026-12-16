@@ -60,7 +60,7 @@
       --radius-md: 16px;
       --radius-lg: 22px;
       --transition: 0.2s ease;
-      --header-h: 68px;
+      --header-h: 124px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -146,17 +146,17 @@
     .oif-ribbon {
       height: 5px;
       background: linear-gradient(90deg,
-        var(--oif-red) 0%, var(--oif-red) 20%,
-        var(--oif-yellow) 20%, var(--oif-yellow) 40%,
-        var(--oif-green) 40%, var(--oif-green) 60%,
+        #A61C63 0%, #A61C63 20%,
+        var(--oif-green) 20%, var(--oif-green) 40%,
+        var(--oif-yellow) 40%, var(--oif-yellow) 60%,
         var(--oif-blue) 60%, var(--oif-blue) 80%,
-        var(--oif-purple) 80%, var(--oif-purple) 100%
+        var(--oif-red) 80%, var(--oif-red) 100%
       );
     }
 
     .site-header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-sm);
@@ -164,35 +164,72 @@
 
     .header-inner {
       max-width: 1200px; margin: 0 auto;
-      padding: 0.7rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; flex-wrap: wrap;
+      padding: 0.65rem 1.25rem 0.7rem;
+      display: flex; flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .header-brand-row {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
 
     .brand {
-      display: flex; align-items: center; gap: 0.75rem;
+      display: inline-flex; flex-direction: column; align-items: flex-start;
       cursor: pointer; background: none; border: none; padding: 0; text-align: left;
       font-family: inherit;
     }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      color: #FFFFFF; font-weight: 900; font-size: 1rem; letter-spacing: -0.02em;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(11, 30, 69, 0.22);
+    .refemi-wordmark {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.72rem; font-weight: 700; line-height: 1;
+      color: var(--navy-900); letter-spacing: -0.02em;
     }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-size: 1rem; font-weight: 800; color: var(--navy-900); line-height: 1.15; }
-    .brand-sub { font-size: 0.76rem; font-weight: 600; color: var(--slate-600); }
+    .refemi-bar {
+      display: block; width: 100%; min-width: 186px; height: 3px;
+      margin: 0.24rem 0 0.26rem; border-radius: 2px;
+      background: linear-gradient(90deg,
+        var(--oif-blue) 0%, var(--oif-blue) 22%,
+        var(--oif-green) 22%, var(--oif-green) 44%,
+        var(--oif-yellow) 44%, var(--oif-yellow) 66%,
+        #A61C63 66%, #A61C63 84%,
+        var(--oif-red) 84%, var(--oif-red) 100%
+      );
+    }
+    .refemi-tagline {
+      font-size: 0.7rem; font-weight: 500; line-height: 1.22;
+      color: var(--slate-600);
+    }
+
+    .brand-divider {
+      width: 1px; height: 38px; background: var(--border-subtle); flex-shrink: 0;
+    }
+
+    .brand-oif {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+    }
+    .oif-ring-svg {
+      width: 30px; height: 30px; flex-shrink: 0; display: block;
+    }
+    .oif-label {
+      font-size: 0.8rem; line-height: 1.2; color: var(--navy-900); font-weight: 500;
+    }
+    .oif-label strong { font-weight: 800; }
+
+    .badge-forfor {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.36rem 0.92rem; border-radius: 999px;
+      background: var(--navy-900); color: #FFFFFF;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
 
     .header-nav {
-      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
     .nav-btn {
-      min-height: 40px; padding: 0.45rem 0.95rem;
-      border-radius: 999px; border: 1.5px solid transparent;
+      min-height: 40px; padding: 0.45rem 1.05rem;
+      border-radius: 10px; border: 1.5px solid transparent;
       background: transparent; color: var(--slate-700);
-      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      font-family: inherit; font-size: 0.92rem; font-weight: 700;
       cursor: pointer; transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
     .nav-btn:hover { background: var(--navy-100); color: var(--navy-900); }
@@ -200,10 +237,15 @@
       background: var(--navy-900); color: #FFFFFF; border-color: var(--navy-900);
     }
     .nav-btn--cta {
-      background: var(--orange-btn); color: #FFFFFF; border-color: var(--orange-btn);
+      background: var(--orange-soft); color: var(--orange-dark); border-color: var(--orange-border);
     }
-    .nav-btn--cta:hover { background: var(--orange-btn-hover); border-color: var(--orange-btn-hover); color: #FFFFFF; }
-    .nav-btn--cta.is-active { box-shadow: 0 0 0 3px rgba(196, 73, 0, 0.28); }
+    .nav-btn--cta:hover {
+      background: #FFE4CC; border-color: var(--orange); color: var(--orange-dark);
+    }
+    .nav-btn--cta.is-active {
+      background: var(--orange-btn); color: #FFFFFF; border-color: var(--orange-btn);
+      box-shadow: 0 0 0 3px rgba(196, 73, 0, 0.24);
+    }
 
     body.mode-sequence .site-header,
     body.mode-sequence .site-footer { display: none; }
@@ -404,14 +446,6 @@
     }
     .print-item-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
 
-    .resume-banner {
-      display: none;
-      background: var(--blue-soft); border: 1.5px solid #91C9F7; border-left: 5px solid var(--oif-blue);
-      border-radius: var(--radius-md); padding: 0.85rem 1.1rem; margin-bottom: 1.25rem;
-      align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-    }
-    .resume-banner.is-visible { display: flex; }
-
     .table-wrap { width: 100%; overflow-x: auto; margin: 0.85rem 0 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
     table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.9rem; }
     th, td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
@@ -520,27 +554,38 @@
     }
 
     /* ========================================================================
-       8. MODE PROJECTION SÉQUENCE TBI (11 ÉTAPES)
+       8. MODE PROJECTION SÉQUENCE TBI (11 ÉTAPES — FIT-TO-VIEWPORT SANS SCROLL)
        ======================================================================== */
+    body.mode-sequence {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
     .seq-shell {
-      min-height: 100vh; display: flex; flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(180deg, #EEF3FB 0%, #F7F9FD 100%);
     }
     .seq-topbar {
-      position: sticky; top: 0; z-index: 50;
+      flex-shrink: 0;
+      z-index: 50;
       background: var(--navy-900); color: #FFFFFF;
-      padding: 0.55rem 1rem;
+      padding: 0.45rem 0.9rem;
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.75rem; flex-wrap: wrap; box-shadow: var(--shadow-md);
+      gap: 0.5rem; flex-wrap: wrap; box-shadow: var(--shadow-md);
     }
-    .seq-topbar-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .seq-step-label { font-weight: 800; font-size: 0.9rem; }
+    .seq-topbar-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .seq-step-label { font-weight: 800; font-size: 0.88rem; }
     .seq-top-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      min-height: 36px; padding: 0.35rem 0.8rem; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 34px; padding: 0.3rem 0.72rem; border-radius: 999px;
       background: rgba(255, 255, 255, 0.13); color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.26);
-      font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
       transition: background var(--transition);
     }
     .seq-top-btn:hover { background: rgba(255, 255, 255, 0.25); }
@@ -549,8 +594,9 @@
 
     /* Barre de progression linéaire continue TBI (E2) */
     .seq-linear-progress {
-      width: 100%; height: 4px; background: rgba(255, 255, 255, 0.16);
-      position: sticky; top: 0; z-index: 49;
+      flex-shrink: 0;
+      width: 100%; height: 4px; background: rgba(11, 30, 69, 0.14);
+      z-index: 49;
     }
     .seq-linear-progress-fill {
       height: 100%; width: 9.09%;
@@ -558,12 +604,12 @@
       transition: width 0.25s ease;
     }
 
-    .seq-progress-dots { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+    .seq-progress-dots { display: flex; align-items: center; gap: 0.28rem; flex-wrap: wrap; }
     .seq-dot {
-      width: 28px; height: 28px; border-radius: 999px;
+      width: 26px; height: 26px; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       transition: background var(--transition), transform var(--transition);
     }
@@ -572,150 +618,238 @@
     .seq-dot.is-done { background: var(--oif-green); border-color: var(--oif-green); color: #FFFFFF; }
 
     .seq-stage {
-      flex: 1; position: relative;
-      display: flex; flex-direction: column;
-      padding: clamp(1rem, 2.2vw, 1.8rem) clamp(0.85rem, 2vw, 1.5rem) 5.5rem;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: clamp(0.4rem, 1vh, 0.85rem) clamp(0.6rem, 1.5vw, 1.25rem);
     }
     .slide {
-      display: none; width: 100%; max-width: 1080px; margin: auto;
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+      overflow: hidden;
       background: var(--surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); padding: clamp(1.2rem, 2.6vw, 2rem);
+      border-radius: var(--radius-lg);
+      padding: clamp(0.6rem, 1.3vh, 1.1rem) clamp(0.85rem, 1.8vw, 1.45rem);
       box-shadow: var(--shadow-md);
     }
-    .slide.is-active { display: flex; flex-direction: column; gap: 1.15rem; animation: fadeIn 0.22s ease; }
-
-    .slide-header { border-bottom: 2px solid var(--bg-page); padding-bottom: 0.8rem; }
-    .slide-kicker {
-      display: inline-block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--orange-dark); background: var(--orange-soft);
-      padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.45rem;
+    .slide.is-active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(0.35rem, 0.85vh, 0.7rem);
+      animation: fadeIn 0.22s ease;
     }
-    .slide-title { font-size: clamp(1.35rem, 2.6vw, 2rem); margin: 0 0 0.35rem; }
-    .slide-lead { font-size: clamp(0.98rem, 1.45vw, 1.12rem); color: var(--slate-700); margin: 0; }
 
-    .slide-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .slide-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--bg-page);
+      padding-bottom: clamp(0.3rem, 0.7vh, 0.55rem);
+    }
+    .slide-header-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .step-logo-badge {
+      width: clamp(38px, 4.4vh, 46px);
+      height: clamp(38px, 4.4vh, 46px);
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy-100);
+      color: var(--navy-800);
+      border: 1.5px solid #C6D5F0;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-logo-badge--blue { background: var(--blue-soft); color: var(--oif-blue); border-color: #B6DDF8; }
+    .step-logo-badge--orange { background: var(--orange-soft); color: var(--orange-dark); border-color: var(--orange-border); }
+    .step-logo-badge--green { background: var(--green-soft); color: var(--oif-green); border-color: #B7E4C7; }
+    .step-logo-badge--gold { background: var(--yellow-soft); color: #8A5A00; border-color: #F3D98B; }
+    .step-logo-badge--purple { background: #F3E8FF; color: var(--oif-purple); border-color: #D8B4FE; }
+    .slide-kicker {
+      display: inline-block; font-size: clamp(0.68rem, 1vw, 0.76rem); font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--orange-dark); background: var(--orange-soft);
+      padding: 0.14rem 0.55rem; border-radius: 999px; margin-bottom: 0.25rem;
+    }
+    .slide-title { font-size: clamp(1.08rem, 2vw, 1.55rem); margin: 0 0 0.2rem; }
+    .slide-lead { font-size: clamp(0.82rem, 1.25vw, 0.98rem); line-height: 1.4; color: var(--slate-700); margin: 0; }
+
+    .slide-media-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+      min-height: 0;
+    }
     .slide-media-card {
+      flex: 1 1 auto;
+      min-height: 0;
       background: var(--bg-page); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md); padding: 0.9rem;
-      display: flex; flex-direction: column; gap: 0.65rem;
+      border-radius: var(--radius-md);
+      padding: clamp(0.45rem, 0.9vh, 0.75rem);
+      display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
+    }
+    .slide-media-card .media-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      justify-content: center;
+      padding: 0.4rem;
+      gap: 0.4rem;
+    }
+    .slide-media-card .media-box video {
+      max-height: clamp(135px, 39vh, 390px);
+      width: auto;
+      max-width: 100%;
+    }
+    .slide-media-card .media-box.is-portrait video {
+      max-height: clamp(145px, 41vh, 410px);
+      max-width: 100%;
+    }
+    .slide-media-card .video-launch-btn {
+      min-height: 34px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.82rem;
     }
     .slide-media-label {
+      flex-shrink: 0;
       display: flex; align-items: center; justify-content: space-between;
-      font-weight: 800; color: var(--navy-900); font-size: 0.96rem;
+      font-weight: 800; color: var(--navy-900); font-size: 0.88rem;
     }
 
     .spatial-bar {
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: center;
+      flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.55rem; align-items: center;
       background: var(--navy-100); border: 1.5px solid #C6D5F0;
-      border-radius: var(--radius-md); padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      padding: clamp(0.4rem, 0.8vh, 0.65rem) 0.75rem;
     }
     .spatial-side {
-      text-align: center; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm);
-      font-weight: 800; font-size: 0.98rem;
+      text-align: center; padding: 0.38rem 0.6rem; border-radius: var(--radius-sm);
+      font-weight: 800; font-size: clamp(0.76rem, 1.15vw, 0.92rem);
     }
     .spatial-side--left { background: var(--green-soft); color: #1B4332; border: 1px solid #B7E4C7; }
     .spatial-side--right { background: var(--red-soft); color: #991B1B; border: 1px solid #F5B8B8; }
-    .spatial-vs { font-weight: 900; color: var(--navy-800); font-size: 0.88rem; text-transform: uppercase; }
+    .spatial-vs { font-weight: 900; color: var(--navy-800); font-size: 0.78rem; text-transform: uppercase; }
 
-    /* Mini-compteur de votes de spatialisation (F3) */
+    /* Mini-compteur de votes de spatialisation (F3 — séance en cours uniquement) */
     .vote-tracker {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
       background: var(--surface); border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-sm); padding: 0.55rem 0.85rem; font-size: 0.85rem;
+      border-radius: var(--radius-sm); padding: 0.32rem 0.7rem; font-size: 0.8rem;
     }
-    .vote-counter-group { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .vote-counter-group { display: inline-flex; align-items: center; gap: 0.35rem; }
     .vote-step-btn {
-      width: 28px; height: 28px; border-radius: 999px;
+      width: 25px; height: 25px; border-radius: 999px;
       border: 1px solid var(--border-subtle); background: var(--bg-page);
       color: var(--navy-900); font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .vote-step-btn:hover { background: var(--navy-100); }
     .vote-count-pill {
-      min-width: 2.1rem; text-align: center; font-weight: 800;
-      padding: 0.15rem 0.45rem; border-radius: 6px; background: var(--navy-100); color: var(--navy-900);
+      min-width: 1.9rem; text-align: center; font-weight: 800;
+      padding: 0.1rem 0.4rem; border-radius: 6px; background: var(--navy-100); color: var(--navy-900);
     }
 
     .clue-bubble {
       background: linear-gradient(135deg, #FFF5EB 0%, #FFE8CC 100%);
       border: 2px solid var(--orange-btn); border-radius: var(--radius-md);
-      padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+      padding: clamp(0.65rem, 1.3vh, 1rem) 1.1rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem;
       box-shadow: 0 6px 18px rgba(196, 73, 0, 0.14);
     }
     .clue-bubble-tag {
-      background: var(--orange-btn); color: #FFFFFF; font-size: 0.78rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: var(--orange-btn); color: #FFFFFF; font-size: 0.74rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 0.2rem 0.6rem; border-radius: 999px;
     }
-    .clue-bubble-text { font-size: clamp(1.05rem, 1.8vw, 1.28rem); font-weight: 800; color: var(--navy-900); }
+    .clue-bubble-text { font-size: clamp(0.86rem, 1.25vw, 1.02rem); line-height: 1.48; font-weight: 600; color: var(--navy-900); }
 
     /* Sous-onglets de l'étape 9 (F2) */
     .step9-tabs {
-      display: flex; gap: 0.5rem; flex-wrap: wrap;
-      background: var(--bg-page); padding: 0.45rem; border-radius: var(--radius-md);
+      flex-shrink: 0;
+      display: flex; gap: 0.45rem; flex-wrap: wrap;
+      background: var(--bg-page); padding: 0.35rem; border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
     }
     .step9-tab-btn {
-      flex: 1 1 200px; min-height: 42px; padding: 0.5rem 0.95rem;
+      flex: 1 1 180px; min-height: 36px; padding: 0.38rem 0.8rem;
       border-radius: var(--radius-sm); border: 1.5px solid transparent;
       background: transparent; color: var(--slate-700);
-      font-family: inherit; font-size: 0.9rem; font-weight: 800;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800;
       cursor: pointer; transition: background var(--transition), color var(--transition);
     }
     .step9-tab-btn:hover { background: var(--surface); color: var(--navy-900); }
     .step9-tab-btn.is-active {
       background: var(--navy-900); color: #FFFFFF; box-shadow: var(--shadow-sm);
     }
-    .step9-panel { display: none; }
+    .step9-panel {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
     .step9-panel.is-active { display: block; animation: fadeIn 0.2s ease; }
 
     /* Panneau Correction de l'enquête (Étape 9 - Onglet 1) */
     .correction-panel {
-      background: var(--surface); border: 2px solid var(--navy-900); border-top: 6px solid var(--orange-btn);
-      border-radius: var(--radius-md); padding: clamp(1rem, 2.2vw, 1.5rem); box-shadow: var(--shadow-md);
+      background: var(--surface); border: 2px solid var(--navy-900); border-top: 5px solid var(--orange-btn);
+      border-radius: var(--radius-md); padding: clamp(0.75rem, 1.5vh, 1.15rem); box-shadow: var(--shadow-sm);
     }
     .correction-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      margin-bottom: 0.9rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+      margin-bottom: 0.6rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-subtle);
     }
-    .correction-header h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.45rem); color: var(--navy-900); }
+    .correction-header h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--navy-900); }
     .correction-group-title {
-      font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--slate-600); margin: 0.85rem 0 0.6rem;
+      font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--slate-600); margin: 0.55rem 0 0.4rem;
     }
     .correction-card {
       background: var(--bg-page); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md);
-      padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.65rem;
+      padding: 0.65rem 0.8rem; display: flex; flex-direction: column; gap: 0.45rem;
     }
-    .correction-card--ia { border-top: 5px solid var(--red); background: #FFF8F7; }
-    .correction-card--humain { border-top: 5px solid var(--oif-green); background: #F6FBF6; }
+    .correction-card .media-box video { max-height: 220px; }
+    .correction-card .media-box.is-portrait video { max-height: 230px; }
+    .correction-card--ia { border-top: 4px solid var(--red); background: #FFF8F7; }
+    .correction-card--humain { border-top: 4px solid var(--oif-green); background: #F6FBF6; }
     .correction-card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;
     }
-    .correction-artist { font-size: 1.02rem; font-weight: 800; color: var(--navy-900); }
+    .correction-artist { font-size: 0.94rem; font-weight: 800; color: var(--navy-900); }
     .badge-verdict-ia { background: var(--red-soft); color: #991B1B; border: 1px solid #F5B8B8; }
     .badge-verdict-humain { background: var(--green-soft); color: #1E4620; border: 1px solid #B9DFB6; }
 
     .votes-recap-box {
       display: none; background: var(--navy-100); border: 1px solid #C6D5F0;
-      border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin-bottom: 0.85rem;
-      font-size: 0.88rem;
+      border-radius: var(--radius-sm); padding: 0.55rem 0.8rem; margin-bottom: 0.6rem;
+      font-size: 0.82rem;
     }
     .votes-recap-box.is-visible { display: block; }
     .votes-recap-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.45rem;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.35rem;
     }
     .votes-recap-item {
-      background: var(--surface); border-radius: 8px; padding: 0.45rem 0.6rem;
+      background: var(--surface); border-radius: 8px; padding: 0.35rem 0.5rem;
       border: 1px solid var(--border-subtle);
     }
 
     /* Étape 9 - Onglet 2 : Vidéo explicative + 6 leviers (reliés aux tokens --lever-*) */
-    .step9-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.15rem; align-items: start; }
-    .levers-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; }
+    .step9-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0.9rem; align-items: start; }
+    .levers-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }
     .lever-btn {
-      padding: 0.5rem 0.55rem; border-radius: 10px; border: 1.5px solid var(--border-subtle);
+      padding: 0.42rem 0.5rem; border-radius: 10px; border: 1.5px solid var(--border-subtle);
       background: var(--surface); color: var(--navy-900); font-family: inherit;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer;
       transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
     .lever-btn:hover { background: var(--navy-100); }
@@ -730,7 +864,7 @@
       display: none;
       background: var(--bg-page); border: 1px solid var(--border-subtle);
       border-left: 5px solid var(--navy-800); border-radius: var(--radius-sm);
-      padding: 1rem 1.1rem;
+      padding: 0.85rem 1rem;
     }
     .lever-detail-box[data-active-lever="eco"] { border-left-color: var(--lever-eco); }
     .lever-detail-box[data-active-lever="jur"] { border-left-color: var(--lever-jur); }
@@ -738,26 +872,116 @@
     .lever-detail-box[data-active-lever="eth"] { border-left-color: var(--lever-eth); }
     .lever-detail-box[data-active-lever="crit"] { border-left-color: var(--lever-crit); }
     .lever-detail-box[data-active-lever="perf"] { border-left-color: var(--lever-perf); }
-    .lever-detail-title { font-size: 1.05rem; color: var(--navy-900); }
-    .lever-detail-list { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--slate-900); font-size: 0.96rem; }
-    .lever-detail-list li { margin-bottom: 0.4rem; }
+    .lever-detail-title { font-size: 1rem; color: var(--navy-900); }
+    .lever-detail-list { margin: 0.45rem 0 0; padding-left: 1.2rem; color: var(--slate-900); font-size: 0.9rem; }
+    .lever-detail-list li { margin-bottom: 0.35rem; }
 
     /* Étape 9 - Onglet 3 : Dossier Sienna Rose */
     .sienna-dossier {
       border-left: 5px solid var(--navy-800);
-      padding: clamp(1.15rem, 2.4vw, 1.8rem); text-align: left;
+      padding: clamp(0.9rem, 1.8vw, 1.4rem); text-align: left;
     }
-    .sienna-dossier h3 { font-size: 1.25rem; margin-bottom: 0.65rem; }
-    .sienna-dossier h4 { font-size: 1.04rem; margin: 1.15rem 0 0.45rem; color: var(--navy-800); }
+    .sienna-dossier h3 { font-size: 1.15rem; margin-bottom: 0.55rem; }
+    .sienna-dossier h4 { font-size: 0.98rem; margin: 0.95rem 0 0.4rem; color: var(--navy-800); }
+
+    /* Étapes 5, 7, 8, 10, 11 : grilles compactes centrées dans la hauteur disponible */
+    .slide-body-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      align-content: center;
+      gap: clamp(0.5rem, 1.1vh, 0.9rem);
+    }
+    .slide-body-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slide-body-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slide-split-visual {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(0.6rem, 1.2vw, 1rem);
+      align-items: center;
+    }
+    .slide-stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.45rem, 0.9vh, 0.75rem);
+      min-height: 0;
+    }
+    .slide-figure-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .slide-figure-card img {
+      max-height: clamp(150px, 38vh, 340px);
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .slide-compact-card {
+      padding: clamp(0.65rem, 1.3vh, 1rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide-compact-card h3 { font-size: clamp(0.92rem, 1.35vw, 1.08rem); margin-bottom: 0.3rem; }
+    .slide-compact-card p,
+    .slide-compact-card li { font-size: clamp(0.8rem, 1.1vw, 0.9rem); line-height: 1.42; }
+
+    /* Grille des 10 conseils de Jamy intégrée à l'étape 8 */
+    .step8-jamy-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .step8-jamy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.35rem, 0.7vh, 0.55rem) clamp(0.55rem, 1.1vw, 0.85rem);
+    }
+    .step8-tip-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: clamp(0.38rem, 0.72vh, 0.55rem) 0.7rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: clamp(0.73rem, 0.98vw, 0.83rem);
+      line-height: 1.34;
+      color: var(--slate-800, var(--slate-700));
+    }
+    .step8-tip-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.05rem;
+    }
 
     .seq-bottombar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      flex-shrink: 0;
+      z-index: 45;
       background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(8px);
       border-top: 1px solid var(--border-subtle);
-      padding: 0.65rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.45rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
     }
-    .seq-bottom-hint { font-size: 0.86rem; color: var(--slate-600); font-weight: 600; }
+    .seq-bottombar .btn { min-height: 38px; padding: 0.4rem 1rem; font-size: 0.88rem; }
+    .seq-bottom-hint { font-size: 0.82rem; color: var(--slate-600); font-weight: 600; }
 
     /* Minuteur popover, pilule flottante & aide raccourcis (P3) */
     .timer-popover,
@@ -967,15 +1191,26 @@
       .votes-recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .grid-2, .slide-media-grid, .verbatim-grid, .tips-grid { grid-template-columns: 1fr; }
-      .spatial-bar { grid-template-columns: 1fr; }
-      .spatial-vs { text-align: center; }
+      .grid-2, .verbatim-grid, .tips-grid, .slide-body-grid--2, .slide-body-grid--3, .slide-split-visual, .step8-jamy-grid { grid-template-columns: 1fr; }
+      .slide-media-grid { grid-template-columns: 1fr; }
+      .slide.is-active { overflow-y: auto; }
+      .spatial-bar { grid-template-columns: 1fr 1fr; gap: 0.4rem; padding: 0.35rem 0.5rem; }
+      .spatial-vs { display: none; }
+      .spatial-side { padding: 0.3rem 0.4rem; font-size: 0.72rem; }
       .levers-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .header-inner { padding: 0.6rem 0.9rem; }
+      .header-brand-row { gap: 0.65rem; }
+      .brand-divider { display: none; }
+      .refemi-wordmark { font-size: 1.45rem; }
+      .refemi-bar { min-width: 155px; }
       .nav-btn { font-size: 0.84rem; padding: 0.4rem 0.75rem; }
       .seq-progress-dots { display: none; }
       .seq-bottom-hint { display: none; }
       .anchor-nav { position: static; }
+      .slide-media-card .media-box video,
+      .slide-media-card .media-box.is-portrait video { max-height: 27vh; }
+      .slide-figure-card img { max-height: 24vh; }
+      .clue-bubble-text { font-size: 0.8rem; line-height: 1.38; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -995,13 +1230,29 @@
   <header class="site-header" id="site-header">
     <div class="oif-ribbon" aria-hidden="true"></div>
     <div class="header-inner">
-      <button type="button" class="brand" data-nav="home" aria-label="Retour à l'accueil">
-        <span class="brand-mark" aria-hidden="true">IA?</span>
-        <span class="brand-text">
-          <span class="brand-title">Enquête : IA ou IA pas&nbsp;?</span>
-          <span class="brand-sub">REFEMI • OIF • FORFOR 2026</span>
-        </span>
-      </button>
+      <div class="header-brand-row">
+        <button type="button" class="brand" data-nav="home" aria-label="REFEMI — Retour à l'accueil">
+          <span class="refemi-wordmark">réfemi</span>
+          <span class="refemi-bar" aria-hidden="true"></span>
+          <span class="refemi-tagline">Réseau des Formateurs en Éducation<br>aux Médias et à l’Information</span>
+        </button>
+
+        <span class="brand-divider" aria-hidden="true"></span>
+
+        <div class="brand-oif" aria-label="Organisation internationale de la Francophonie">
+          <svg class="oif-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#0072BC" stroke-width="3.6" stroke-dasharray="14.2 55" transform="rotate(-126 16 16)"/>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#A61C63" stroke-width="3.6" stroke-dasharray="14.2 55" transform="rotate(-54 16 16)"/>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#D9232E" stroke-width="3.6" stroke-dasharray="14.2 55" transform="rotate(18 16 16)"/>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#F7B500" stroke-width="3.6" stroke-dasharray="14.2 55" transform="rotate(90 16 16)"/>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#2B8A3E" stroke-width="3.6" stroke-dasharray="14.2 55" transform="rotate(162 16 16)"/>
+          </svg>
+          <span class="oif-label">Organisation internationale de<br><strong>la Francophonie</strong></span>
+        </div>
+
+        <span class="badge-forfor">FORFOR 2026</span>
+      </div>
+
       <nav class="header-nav" aria-label="Navigation principale">
         <button type="button" class="nav-btn is-active" data-nav="home" aria-current="page">Accueil</button>
         <button type="button" class="nav-btn" data-nav="mallette">Mallette du Formateur</button>
@@ -1144,25 +1395,13 @@
 
           <div class="print-item">
             <div>
-              <strong>2. Fiche mémo des réflexes (Étape&nbsp;8 &amp; Étape&nbsp;10)</strong>
-              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par élève</strong> (livrable final à conserver avec les 10&nbsp;critères et le bon de sortie).</div>
+              <strong>2. Fiche mémo des réflexes (Étape&nbsp;8 &amp; Étape&nbsp;10 — fichier PDF)</strong>
+              <div class="text-sm text-muted">Prévoir <strong>1&nbsp;exemplaire par élève</strong> (<code>docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf</code>).</div>
             </div>
             <div class="print-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="memo">Ouvrir le PDF</button>
-              <button type="button" class="btn btn-outline btn-sm" data-download-pdf="memo">Télécharger le PDF</button>
+              <a class="btn btn-primary btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA-pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="memo">Imprimer une version sobre A4</button>
-            </div>
-          </div>
-
-          <div class="print-item">
-            <div>
-              <strong>3. Corpus PDF — Atelier Fake news (Séance bonus — fichier PDF original)</strong>
-              <div class="text-sm text-muted">Dossier complet photos &amp; articles (<code>docs/Atelier Fake news - Corpus.pdf</code>).</div>
-            </div>
-            <div class="print-item-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-preview-doc="corpus">Ouvrir le PDF</button>
-              <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf" data-download-direct-pdf>Télécharger le PDF</a>
-              <button type="button" class="btn btn-navy btn-sm" data-print="corpus">Imprimer une version sobre A4</button>
             </div>
           </div>
         </div>
@@ -1178,7 +1417,7 @@
 
           <div class="grid-2 mb-md">
             <div class="panel-soft">
-              <h3 class="mb-xs text-sm">Fiche d’identité</h3>
+              <h3 class="mb-xs text-sm">Fiche d’identité de la séquence EMI</h3>
               <ul class="clean-list text-sm">
                 <li><strong>Public cible&nbsp;:</strong> secondaire (13–18&nbsp;ans) &amp; formation de formateurs EMI.</li>
                 <li><strong>Durée&nbsp;:</strong> 1&nbsp;période de cours (50&nbsp;minutes).</li>
@@ -1187,12 +1426,11 @@
               </ul>
             </div>
             <div class="panel-soft">
-              <h3 class="mb-xs text-sm">Checklist logistique (5&nbsp;min avant)</h3>
+              <h3 class="mb-xs text-sm">Checklist logistique (15&nbsp;min avant)</h3>
               <ul class="clean-list text-sm">
                 <li>Tester le son de la salle (les étapes&nbsp;3 et&nbsp;4 reposent sur l’écoute).</li>
                 <li>Dégager un espace au centre pour la spatialisation (gauche = Humain / droite = IA).</li>
                 <li>Préparer les feuilles d’enquête (1/groupe) et fiches mémo (1/élève).</li>
-                <li><strong>Plan B hors ligne&nbsp;:</strong> si Internet coupe à l’étape&nbsp;6, passer directement à l’étape&nbsp;7 en appuyant l’enquête sur l’analyse sensorielle.</li>
               </ul>
             </div>
           </div>
@@ -1248,16 +1486,7 @@
             Explication de l’exercice
           </h2>
           <p>La séquence principale repose sur un <strong>cas réel et contemporain</strong>&nbsp;: la comparaison entre une artiste humaine et un persona musical généré par intelligence artificielle, devenu viral sur les plateformes de streaming fin&nbsp;2025 – début&nbsp;2026.</p>
-          <p>La progression en 11&nbsp;étapes fait volontairement passer les élèves par quatre stades cognitifs&nbsp;: <strong>1)&nbsp;l’immersion sensorielle</strong> (deux vidéos puis deux extraits audio projetés un par un avec spatialisation physique), <strong>2)&nbsp;la vérification flash</strong> (1&nbsp;minute chrono en groupe pour tester ses réflexes numériques), <strong>3)&nbsp;la formalisation</strong> (traduire son intuition en critères transférables sur la feuille d’enquête puis la fiche mémo) et <strong>4)&nbsp;la mise à distance critique</strong> grâce aux 6&nbsp;leviers face au «&nbsp;WAW Effect&nbsp;».</p>
-
-          <figure class="zoomable-figure mt-md" data-zoom-box>
-            <img src="images/waweffectetleviers.jpg" alt="Infographie : Comment le WAW Effect crée des zones d'ombre — Les 6 leviers de questionnement face à l'IA">
-            <div class="img-fallback-msg">Visuel attendu : <code>images/waweffectetleviers.jpg</code></div>
-            <figcaption class="zoom-caption-bar">
-              <span>Repère conceptuel mobilisé à l’étape&nbsp;9&nbsp;: les 6&nbsp;leviers face au «&nbsp;WAW Effect&nbsp;».</span>
-              <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/waweffectetleviers.jpg" data-lightbox-title="Comment le WAW Effect crée des zones d'ombre — Les 6 leviers face à l'IA">Projeter en grand ⤢</button>
-            </figcaption>
-          </figure>
+          <p class="mb-0">La progression en 11&nbsp;étapes fait volontairement passer les élèves par quatre stades cognitifs&nbsp;: <strong>1)&nbsp;l’immersion sensorielle</strong> (deux vidéos puis deux extraits audio projetés un par un avec spatialisation physique), <strong>2)&nbsp;la vérification flash</strong> (1&nbsp;minute chrono en groupe pour tester ses réflexes numériques), <strong>3)&nbsp;la formalisation</strong> (traduire son intuition en critères transférables sur la feuille d’enquête puis la fiche mémo) et <strong>4)&nbsp;la mise à distance critique</strong> grâce aux 6&nbsp;leviers face au «&nbsp;WAW Effect&nbsp;».</p>
         </div>
 
         <!-- 4. Comment mener les débats & Retour d'expérimentation -->
@@ -1405,18 +1634,6 @@
           </div>
         </div>
 
-        <!-- Bannière de reprise de séance (P1 - localStorage) -->
-        <div id="resume-session-banner" class="resume-banner" role="region" aria-label="Reprise de séance mémorisée">
-          <div>
-            <strong>Séance en cours détectée</strong>
-            <div id="resume-session-text" class="text-sm text-body">Vous étiez à l’étape 2 / 11 lors de votre dernier passage.</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" id="btn-resume-seq" class="btn btn-navy btn-sm">Reprendre à l’étape 2/11 →</button>
-            <button type="button" id="btn-restart-seq" class="btn btn-outline btn-sm">Recommencer à l’étape 1</button>
-          </div>
-        </div>
-
         <div class="card">
           <div class="section-head-row">
             <div>
@@ -1539,9 +1756,14 @@
           <!-- ÉTAPE 1 : Vidéo 1 -->
           <article class="slide is-active" data-step="1" aria-label="Étape 1 : Vidéo 1">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 1 / 11 • Exercice 1 : Observation vidéo</span>
-              <h2 class="slide-title">Vidéo 1 — IA ou Humain&nbsp;?</h2>
-              <p class="slide-lead">Regarde cette vidéo courte trouvée sur les réseaux. À ton avis, est-ce une vidéo générée par IA ou est-ce une vraie vidéo avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette jeune femme existe vraiment&nbsp;?</p>
+              <span class="step-logo-badge" aria-hidden="true" title="Observation vidéo 1">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 1 / 11 • Exercice 1 : Observation vidéo</span>
+                <h2 class="slide-title">Vidéo 1 — IA ou Humain&nbsp;?</h2>
+                <p class="slide-lead">Regarde cette vidéo courte trouvée sur les réseaux. À ton avis, est-ce une vidéo générée par IA ou est-ce une vraie vidéo avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette jeune femme existe vraiment&nbsp;?</p>
+              </div>
             </div>
             <div class="slide-media-card">
               <div class="slide-media-label"><span>Extrait vidéo 1</span><span class="badge">Observation</span></div>
@@ -1581,9 +1803,14 @@
           <!-- ÉTAPE 2 : Vidéo 2 -->
           <article class="slide" data-step="2" aria-label="Étape 2 : Vidéo 2">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 2 / 11 • Exercice 1 : Observation vidéo</span>
-              <h2 class="slide-title">Vidéo 2 — IA ou Humain&nbsp;?</h2>
-              <p class="slide-lead">Regarde cette vidéo courte trouvée sur les réseaux. À ton avis, est-ce une vidéo générée par IA ou est-ce une vraie vidéo avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette jeune femme existe vraiment&nbsp;?</p>
+              <span class="step-logo-badge" aria-hidden="true" title="Observation vidéo 2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 7 15 10 10 13 10 7"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 2 / 11 • Exercice 1 : Observation vidéo</span>
+                <h2 class="slide-title">Vidéo 2 — IA ou Humain&nbsp;?</h2>
+                <p class="slide-lead">Regarde cette vidéo courte trouvée sur les réseaux. À ton avis, est-ce une vidéo générée par IA ou est-ce une vraie vidéo avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette jeune femme existe vraiment&nbsp;?</p>
+              </div>
             </div>
             <div class="slide-media-card">
               <div class="slide-media-label"><span>Extrait vidéo 2</span><span class="badge">Observation</span></div>
@@ -1622,9 +1849,14 @@
           <!-- ÉTAPE 3 : Son 1 -->
           <article class="slide" data-step="3" aria-label="Étape 3 : Son 1">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 3 / 11 • Exercice 2 : Écoute audio</span>
-              <h2 class="slide-title">Son 1 — Voix humaine ou générée par IA&nbsp;?</h2>
-              <p class="slide-lead">Écoute cet extrait audio trouvé sur les réseaux. À ton avis, est-ce une voix générée par IA ou est-ce un vrai enregistrement avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette chanteuse existe vraiment&nbsp;?</p>
+              <span class="step-logo-badge step-logo-badge--blue" aria-hidden="true" title="Écoute audio 1">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 3 / 11 • Exercice 2 : Écoute audio</span>
+                <h2 class="slide-title">Son 1 — Voix humaine ou générée par IA&nbsp;?</h2>
+                <p class="slide-lead">Écoute cet extrait audio trouvé sur les réseaux. À ton avis, est-ce une voix générée par IA ou est-ce un vrai enregistrement avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette chanteuse existe vraiment&nbsp;?</p>
+              </div>
             </div>
             <div class="slide-media-card">
               <div class="slide-media-label"><span>Extrait audio 1</span><span class="badge">Écoute attentive</span></div>
@@ -1662,9 +1894,14 @@
           <!-- ÉTAPE 4 : Son 2 -->
           <article class="slide" data-step="4" aria-label="Étape 4 : Son 2">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 4 / 11 • Exercice 2 : Écoute audio</span>
-              <h2 class="slide-title">Son 2 — Voix humaine ou générée par IA&nbsp;?</h2>
-              <p class="slide-lead">Écoute cet extrait audio trouvé sur les réseaux. À ton avis, est-ce une voix générée par IA ou est-ce un vrai enregistrement avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette chanteuse existe vraiment&nbsp;?</p>
+              <span class="step-logo-badge step-logo-badge--blue" aria-hidden="true" title="Écoute audio 2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 4 / 11 • Exercice 2 : Écoute audio</span>
+                <h2 class="slide-title">Son 2 — Voix humaine ou générée par IA&nbsp;?</h2>
+                <p class="slide-lead">Écoute cet extrait audio trouvé sur les réseaux. À ton avis, est-ce une voix générée par IA ou est-ce un vrai enregistrement avec un humain&nbsp;? Positionne-toi dans la salle en fonction de ton intuition ou de critères plus précis… Est-ce que cette chanteuse existe vraiment&nbsp;?</p>
+              </div>
             </div>
             <div class="slide-media-card">
               <div class="slide-media-label"><span>Extrait audio 2</span><span class="badge">Écoute attentive</span></div>
@@ -1702,25 +1939,30 @@
           <!-- ÉTAPE 5 : Mise en groupes -->
           <article class="slide" data-step="5" aria-label="Étape 5 : Constitution des équipes d'enquête">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 5 / 11 • Organisation coopérative</span>
-              <h2 class="slide-title">Formez vos équipes d’enquêteurs</h2>
-              <p class="slide-lead">Rejoignez vos tables par groupes de 3 ou 4 élèves (en mélangeant si possible ceux qui n’avaient pas le même avis) pour préparer la phase d’investigation.</p>
+              <span class="step-logo-badge step-logo-badge--green" aria-hidden="true" title="Organisation coopérative en équipes">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 5 / 11 • Organisation coopérative</span>
+                <h2 class="slide-title">Formez vos équipes d’enquêteurs</h2>
+                <p class="slide-lead">Chaque groupe reçoit une <strong>feuille d’enquête à compléter ensemble</strong>. Désignez un <strong>secrétaire</strong> et un <strong>porte-parole</strong>. Tout le monde peut donner son avis, mais il faut parvenir à une <strong>réponse commune</strong>.</p>
+              </div>
             </div>
-            <div class="grid-3">
-              <div class="card panel-soft">
-                <span class="badge mb-sm">Rôle 1</span>
-                <h3>Chercheur(se)</h3>
-                <p class="mb-0 text-sm text-muted">Mène la recherche rapide en ligne à l’étape suivante et partage les sources trouvées.</p>
+            <div class="slide-body-grid slide-body-grid--3">
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge mb-xs">Consigne 1</span>
+                <h3>Feuille d’enquête commune</h3>
+                <p class="mb-0 text-muted">Discutez ensemble autour de la table pour confronter vos indices et rédiger une réponse commune du groupe.</p>
               </div>
-              <div class="card panel-soft">
-                <span class="badge badge--orange mb-sm">Rôle 2</span>
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge badge--orange mb-xs">Consigne 2</span>
                 <h3>Secrétaire</h3>
-                <p class="mb-0 text-sm text-muted">Note les critères précis et vérifiables sur la feuille d’enquête du groupe.</p>
+                <p class="mb-0 text-muted">Note le verdict commun et les 5 critères objectifs sur la feuille d’enquête du groupe.</p>
               </div>
-              <div class="card panel-soft">
-                <span class="badge badge--green mb-sm">Rôle 3</span>
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge badge--green mb-xs">Consigne 3</span>
                 <h3>Porte-parole</h3>
-                <p class="mb-0 text-sm text-muted">Explique à la classe le raisonnement et la démarche suivis par le groupe.</p>
+                <p class="mb-0 text-muted">Présente à la classe le raisonnement, la démarche de recherche et la conclusion commune de l’équipe.</p>
               </div>
             </div>
           </article>
@@ -1728,75 +1970,96 @@
           <!-- ÉTAPE 6 : Exercice 3 — Recherches libres (1 min chrono, SANS spatialisation + bulle d'indice) -->
           <article class="slide" data-step="6" aria-label="Étape 6 : Exercice 3 — Recherches libres">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 6 / 11 • Exercice 3 : Vérification flash en groupe</span>
-              <h2 class="slide-title">Recherches libres — 1&nbsp;minute chrono&nbsp;!</h2>
-              <p class="slide-lead">Restez en groupe autour de votre table&nbsp;: vous avez <strong>seulement 1&nbsp;minute</strong> pour trouver la réponse en ligne et être capables d’<strong>expliciter ensuite votre démarche de recherche</strong> (mots-clés, plateformes consultées, indices retenus).</p>
+              <span class="step-logo-badge step-logo-badge--orange" aria-hidden="true" title="Recherche flash 1 minute chrono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="11 8 11 11 13 13"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 6 / 11 • Exercice 3 : Vérification flash en groupe</span>
+                <h2 class="slide-title">Recherches libres — 1&nbsp;minute chrono&nbsp;!</h2>
+              </div>
             </div>
 
-            <div class="clue-bubble" role="note" aria-label="Indice pour la recherche">
-              <span class="clue-bubble-tag">Indice</span>
-              <span class="clue-bubble-text">Voici le nom de ces jeunes femmes&nbsp;: Sienna Rose et Olivia Dean</span>
+            <div class="clue-bubble" role="note" aria-label="Indices pour la recherche">
+              <span class="clue-bubble-tag">Indices pour votre enquête</span>
+              <div class="clue-bubble-text">Ok, vous êtes prêts&nbsp;? Voici des indices&nbsp;: les deux jeunes femmes des vidéos sont les mêmes que les deux chanteuses des sons, attention les vidéos et les sons ne sont pas forcément dans le même ordre, peut-être oui, peut-être non… L’une d’entre elles s’appelle <strong>SIENNA</strong>, et l’autre s’appelle <strong>OLIVIA</strong>. L’une est une vraie personne et une vraie chanteuse, l’autre est un persona généré entièrement par IA. Les deux sont présentes sur Spotify, Deezer, Apple Music… Vous avez maintenant <strong>1&nbsp;minute</strong> pour effectuer des recherches (avec votre smartphone) pour vous aider dans votre enquête…</div>
             </div>
 
             <div class="panel-soft--bordered actions-row actions-row--between">
               <div>
                 <strong>Prêts&nbsp;? Déclenchez le chronomètre pour toute la classe&nbsp;:</strong>
-                <p class="mt-xs mb-0 text-sm text-muted">À la fin de la minute, chaque groupe explique <em>comment</em> il a cherché avant de donner sa conclusion.</p>
+                <p class="mt-xs mb-0 text-xs text-muted">À la fin de la minute, chaque groupe explique <em>comment</em> il a cherché avant de donner sa conclusion.</p>
               </div>
-              <button type="button" class="btn btn-primary" id="btn-launch-1min">⏱ Lancer le chrono (1&nbsp;min)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-launch-1min">⏱ Lancer le chrono (1&nbsp;min)</button>
             </div>
           </article>
 
-          <!-- ÉTAPE 7 : Enquête coopérative sur table -->
+          <!-- ÉTAPE 7 : Enquête coopérative sur table + illustration exercicepratiqueillu.jpg -->
           <article class="slide" data-step="7" aria-label="Étape 7 : Enquête coopérative sur table">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 7 / 11 • Formalisation coopérative</span>
-              <h2 class="slide-title">Complétez votre feuille d’enquête</h2>
-              <p class="slide-lead">En groupe, remplissez la feuille d’enquête en dépassant votre simple intuition&nbsp;: quels <strong>5&nbsp;critères objectifs et observables</strong> permettent d’expliquer votre choix à quelqu’un qui doute&nbsp;?</p>
-            </div>
-            <div class="grid-2">
-              <div class="callout callout--warn m-0">
-                <strong>À éviter (trop vague)&nbsp;:</strong>
-                <ul class="clean-list mt-xs">
-                  <li>«&nbsp;Elle a l’air fausse&nbsp;» / «&nbsp;ça fait bizarre&nbsp;»</li>
-                  <li>«&nbsp;On sent que c’est de l’IA&nbsp;»</li>
-                  <li>«&nbsp;Google l’a dit&nbsp;» (sans préciser quelle source)</li>
-                </ul>
+              <span class="step-logo-badge step-logo-badge--orange" aria-hidden="true" title="Feuille d'enquête coopérative">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 7 / 11 • Formalisation coopérative</span>
+                <h2 class="slide-title">Complétez votre feuille d’enquête</h2>
+                <p class="slide-lead">En groupe, remplissez la feuille d’enquête en dépassant votre simple intuition&nbsp;: quels <strong>5&nbsp;critères objectifs et observables</strong> permettent d’expliquer votre choix à quelqu’un qui doute&nbsp;?</p>
               </div>
-              <div class="callout callout--green m-0">
-                <strong>À privilégier (critères vérifiables)&nbsp;:</strong>
-                <ul class="clean-list mt-xs">
-                  <li>Existence de concerts, interviews ou articles de presse reconnus.</li>
-                  <li>Cadence de sortie, crédits du label, empreinte sur plusieurs plateformes.</li>
-                  <li>Anomalies visuelles ou sonores précisément situées.</li>
-                </ul>
+            </div>
+            <div class="slide-split-visual">
+              <figure class="zoomable-figure slide-figure-card" data-zoom-box>
+                <img src="images/exercicepratiqueillu.jpg" alt="Illustration de l'enquête coopérative sur table : 5 critères objectifs">
+                <div class="img-fallback-msg">Visuel attendu : <code>images/exercicepratiqueillu.jpg</code></div>
+                <figcaption class="zoom-caption-bar">
+                  <span>Repères visuels pour l’enquête en équipe</span>
+                  <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/exercicepratiqueillu.jpg" data-lightbox-title="Étape 7 — Enquête coopérative sur table">Agrandir ⤢</button>
+                </figcaption>
+              </figure>
+
+              <div class="slide-stack-col">
+                <div class="callout callout--warn m-0 slide-compact-card">
+                  <strong>À éviter (trop vague)&nbsp;:</strong>
+                  <ul class="clean-list mt-xs">
+                    <li>«&nbsp;Elle a l’air fausse&nbsp;» / «&nbsp;ça fait bizarre&nbsp;»</li>
+                    <li>«&nbsp;On sent que c’est de l’IA&nbsp;»</li>
+                    <li>«&nbsp;Google l’a dit&nbsp;» (sans préciser quelle source)</li>
+                  </ul>
+                </div>
+                <div class="callout callout--green m-0 slide-compact-card">
+                  <strong>À privilégier (critères vérifiables)&nbsp;:</strong>
+                  <ul class="clean-list mt-xs">
+                    <li>Existence de concerts, interviews ou articles de presse reconnus.</li>
+                    <li>Cadence de sortie, crédits du label, empreinte sur plusieurs plateformes.</li>
+                    <li>Anomalies visuelles ou sonores précisément situées.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- ÉTAPE 8 : Mise en commun & Fiche mémo -->
-          <article class="slide" data-step="8" aria-label="Étape 8 : Mise en commun et Fiche mémo">
+          <!-- ÉTAPE 8 : Mise en commun & les 10 conseils de Jamy -->
+          <article class="slide" data-step="8" aria-label="Étape 8 : Mise en commun et 10 conseils de Jamy">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 8 / 11 • Synthèse collective</span>
-              <h2 class="slide-title">Mise en commun &amp; boîte à réflexes</h2>
-              <p class="slide-lead">Chaque porte-parole partage les critères les plus solides de son groupe. Nous les comparons ensuite avec la <strong>Fiche mémo des 10&nbsp;réflexes</strong>.</p>
-            </div>
-            <div class="grid-2">
-              <div class="card panel-soft">
-                <h3>Observer le contenu (à l’œil &amp; à l’oreille)</h3>
-                <ul class="clean-list">
-                  <li>Détails anatomiques (oreilles, bouche, mains, regards).</li>
-                  <li>Cohérence du décor, des éclairages et des mouvements.</li>
-                  <li>Texture de la voix, respiration, boucles trop mécaniques.</li>
-                </ul>
+              <span class="step-logo-badge step-logo-badge--gold" aria-hidden="true" title="Mise en commun et 10 conseils réflexes">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 8 / 11 • Synthèse collective &amp; 10&nbsp;conseils pratiques (Jamy)</span>
+                <h2 class="slide-title">Mise en commun &amp; boîte à réflexes</h2>
+                <p class="slide-lead">Comparons les critères trouvés par les groupes avec les <strong>10&nbsp;conseils pratiques issus de la vidéo de Jamy</strong> pour distinguer un contenu généré par IA d’un contenu réel&nbsp;:</p>
               </div>
-              <div class="card panel-soft">
-                <h3>Enquêter hors du contenu (source &amp; contexte)</h3>
-                <ul class="clean-list">
-                  <li>Qui publie en premier&nbsp;? Quel label ou média fiable confirme&nbsp;?</li>
-                  <li>Triangulation sur plusieurs plateformes et recherche inversée.</li>
-                  <li>Présence réelle (concerts, interviews, historique cohérent).</li>
-                </ul>
+            </div>
+            <div class="step8-jamy-wrap">
+              <div class="step8-jamy-grid">
+                <div class="step8-tip-card"><span class="step8-tip-num">1</span><div><strong>Vérifier la présence d’une mention explicite&nbsp;:</strong> Certains créateurs indiquent directement au-dessus de leurs publications ou sur chaque contenu la mention «&nbsp;généré avec IA&nbsp;».</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">2</span><div><strong>Repérer les incohérences dans le décor&nbsp;:</strong> Observez l’arrière-plan pour vérifier s’il correspond à la réalité (configuration du lieu, monument déplacé).</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">3</span><div><strong>Traquer les disparitions anormales à l’écran&nbsp;:</strong> Dans une vidéo, vérifiez si des personnages présents à l’image disparaissent soudainement sans réapparaître.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">4</span><div><strong>Examiner les détails du visage et du corps humain&nbsp;:</strong> Cartilage des oreilles, mouvements de la bouche ou mains, même si les défauts grossiers sont devenus plus rares.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">5</span><div><strong>Détecter les «&nbsp;glitchs&nbsp;» et mouvements saccadés&nbsp;:</strong> Soyez attentif aux moments où l’image devient légèrement floue ou saccadée, et où les gestes semblent peu naturels.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">6</span><div><strong>Contrôler les détails des vêtements et des logos&nbsp;:</strong> En zoomant ou en comparant avec des photos réelles, repérez les anomalies sur un logo ou un vêtement.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">7</span><div><strong>Tester la vraisemblance face aux faits et à la loi&nbsp;:</strong> Demandez-vous si la scène est plausible au regard du contexte réel ou de la réglementation en vigueur.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">8</span><div><strong>Remonter à la source originale de la publication&nbsp;:</strong> Qui a publié la vidéo en premier et la personne concernée l’a-t-elle relayée sur ses propres réseaux&nbsp;?</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">9</span><div><strong>Croiser avec d’autres images et des médias fiables&nbsp;:</strong> Vérifiez s’il existe d’autres angles de vue du même événement et si des médias fiables en ont parlé.</div></div>
+                <div class="step8-tip-card"><span class="step8-tip-num">10</span><div><strong>Recourir à un outil de détection d’IA en complément&nbsp;:</strong> Après votre analyse visuelle, testez avec un détecteur comme Hive (public) ou InVID WeVerify (journalistes/chercheurs).</div></div>
               </div>
             </div>
           </article>
@@ -1804,9 +2067,14 @@
           <!-- ÉTAPE 9 : Solution de l'enquête, Correction, Vidéo explicative, 6 leviers & Dossier Sienna Rose (F2 : 3 sous-onglets) -->
           <article class="slide" data-step="9" aria-label="Étape 9 : Solution de l'enquête, débriefing et éclairage">
             <div class="slide-header">
-              <span class="slide-kicker">Étape 9 / 11 • Révélation &amp; prise de recul</span>
-              <h2 class="slide-title">Solution de l’enquête, débriefing et éclairage</h2>
-              <p class="slide-lead">Explorez successivement la correction des extraits, la vidéo explicative avec les 6&nbsp;leviers critiques, puis le dossier complet sur l’affaire Sienna Rose.</p>
+              <span class="step-logo-badge step-logo-badge--purple" aria-hidden="true" title="Solution et 6 leviers critiques">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 9 / 11 • Révélation &amp; prise de recul</span>
+                <h2 class="slide-title">Solution de l’enquête, débriefing et éclairage</h2>
+                <p class="slide-lead">Explorez successivement la correction des extraits, la vidéo explicative avec les 6&nbsp;leviers critiques, puis le dossier complet sur l’affaire Sienna Rose.</p>
+              </div>
             </div>
 
             <!-- Barre de sous-onglets pour un confort optimal au TBI (F2) -->
@@ -2023,6 +2291,77 @@
               </div>
             </div>
           </article>
+
+          <!-- ÉTAPE 10 : Bon de sortie individuel + illustration bondesortieImage.jpg -->
+          <article class="slide" data-step="10" aria-label="Étape 10 : Bon de sortie individuel">
+            <div class="slide-header">
+              <span class="step-logo-badge step-logo-badge--green" aria-hidden="true" title="Bon de sortie individuel">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 10 / 11 • Ancrage individuel</span>
+                <h2 class="slide-title">Bon de sortie — Je repars avec…</h2>
+                <p class="slide-lead">Avant de quitter la salle, chaque élève complète individuellement son <strong>bon de sortie</strong> en formulant une phrase précise sur ce qu’il retient et ce qu’il mettra en pratique.</p>
+              </div>
+            </div>
+            <div class="slide-split-visual">
+              <figure class="zoomable-figure slide-figure-card" data-zoom-box>
+                <img src="images/bondesortieImage.jpg" alt="Visuel Bon de sortie : Je repars avec un bon réflexe et une action concrète">
+                <div class="img-fallback-msg">Visuel attendu : <code>images/bondesortieImage.jpg</code></div>
+                <figcaption class="zoom-caption-bar">
+                  <span>Support visuel — Bon de sortie individuel</span>
+                  <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/bondesortieImage.jpg" data-lightbox-title="Étape 10 — Bon de sortie individuel">Agrandir ⤢</button>
+                </figcaption>
+              </figure>
+
+              <div class="slide-stack-col">
+                <div class="card panel-soft panel-soft--top-blue slide-compact-card">
+                  <span class="badge mb-xs">1. Mon bon réflexe</span>
+                  <h3>Ce que j’ai compris aujourd’hui</h3>
+                  <p class="mb-0 text-muted">Résume en une phrase le réflexe essentiel à garder face à une image, une vidéo ou un son trouvé sur les réseaux sociaux.</p>
+                </div>
+                <div class="card panel-soft panel-soft--top-orange slide-compact-card">
+                  <span class="badge badge--orange mb-xs">2. Mon action concrète</span>
+                  <h3>Ce que je ferai la prochaine fois que je doute</h3>
+                  <p class="mb-0 text-muted">Note une vérification concrète que tu t’engages à faire avant de croire ou de partager un contenu douteux (vérifier la source, croiser les plateformes, chercher des preuves hors ligne…).</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ÉTAPE 11 : Prolongements & Clôture -->
+          <article class="slide" data-step="11" aria-label="Étape 11 : Prolongements et ouverture">
+            <div class="slide-header">
+              <span class="step-logo-badge" aria-hidden="true" title="Prolongements et ouverture">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </span>
+              <div class="slide-header-text">
+                <span class="slide-kicker">Étape 11 / 11 • Ouverture &amp; prolongements</span>
+                <h2 class="slide-title">Enquête terminée&nbsp;! Pour aller plus loin</h2>
+                <p class="slide-lead">Bravo à toutes les équipes d’enquêteurs&nbsp;! Retrouvez dans l’espace <strong>Ressources</strong> des ateliers et supports pour continuer à exercer votre esprit critique.</p>
+              </div>
+            </div>
+            <div class="slide-body-grid slide-body-grid--3">
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge badge--orange mb-xs">Vidéo &amp; BD</span>
+                <h3>Jamy (Épicurieux) &amp; 10&nbsp;conseils</h3>
+                <p class="mb-sm text-muted">La vidéo de vulgarisation, la planche BD <em>«&nbsp;Démasquer une vidéo truquée&nbsp;»</em> et les 10 repères visuels.</p>
+                <div><a class="btn btn-outline btn-sm" href="#res-jamy" data-jump-anchor="res-jamy">Ouvrir la vidéo &amp; BD →</a></div>
+              </div>
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge mb-xs">Séance bonus</span>
+                <h3>Atelier Fake News (Photos &amp; GTA&nbsp;6)</h3>
+                <p class="mb-sm text-muted">Une seconde enquête coopérative 100&nbsp;% sans Internet ni projection (5 photos + dossier de presse imprimable).</p>
+                <div><a class="btn btn-outline btn-sm" href="#res-bonus" data-jump-anchor="res-bonus">Voir la séance bonus →</a></div>
+              </div>
+              <div class="card panel-soft slide-compact-card">
+                <span class="badge badge--green mb-xs">Éthique &amp; Quiz</span>
+                <h3>Jeu de rôle &amp; tests en ligne</h3>
+                <p class="mb-sm text-muted">Le prisme des 4 postures face à un deepfake à l’école et deux quiz interactifs pour s’entraîner.</p>
+                <div><a class="btn btn-outline btn-sm" href="#res-ethique" data-jump-anchor="res-ethique">Explorer les ateliers →</a></div>
+              </div>
+            </div>
+          </article>
         </div>
 
         <!-- Barre inférieure de navigation -->
@@ -2049,7 +2388,6 @@
         <nav class="anchor-nav" data-anchor-nav="ressources" aria-label="Navigation interne Ressources">
           <span class="anchor-nav-label">Aller à&nbsp;:</span>
           <a class="anchor-pill" href="#res-kit">Kit hors-ligne</a>
-          <a class="anchor-pill" href="#res-docs">Fiches PDF</a>
           <a class="anchor-pill" href="#res-bonus">Séquence Fake News</a>
           <a class="anchor-pill" href="#res-ethique">Atelier éthique</a>
           <a class="anchor-pill" href="#res-sienna">Affaire Sienna Rose</a>
@@ -2083,46 +2421,29 @@
           </div>
         </div>
 
-        <!-- 1 bis. Fiches PDF originales téléchargeables (dossier docs/) -->
-        <div id="res-docs" class="section-block card">
-          <span class="badge mb-sm">Documents originaux • Dossier <code>docs/</code></span>
-          <h2 class="section-title">Fiches PDF originales à télécharger telles quelles</h2>
-          <p class="text-body">Téléchargez directement les deux supports PDF originaux prêts à imprimer pour vos ateliers en classe&nbsp;:</p>
-          <div class="grid-2">
-            <div class="panel-soft panel-soft--top-blue">
-              <h3 class="mb-xs">1. Feuille d’enquête coopérative (PDF)</h3>
-              <p class="mb-sm text-sm text-muted">Support de table pour les groupes à l’étape&nbsp;7 (<code>docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf</code>).</p>
-              <div class="actions-row">
-                <a class="btn btn-primary btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA_pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
-                <button type="button" class="btn btn-outline btn-sm" data-preview-doc="enquete">Ouvrir le PDF</button>
-              </div>
-            </div>
-
-            <div class="panel-soft panel-soft--top-orange">
-              <h3 class="mb-xs">2. Atelier Fake News — Corpus complet (PDF)</h3>
-              <p class="mb-sm text-sm text-muted">Corpus photos (IA vs réel) et articles de presse <em>GTA&nbsp;6</em> (<code>docs/Atelier Fake news - Corpus.pdf</code>).</p>
-              <div class="actions-row">
-                <a class="btn btn-primary btn-sm" href="docs/Atelier%20Fake%20news%20-%20Corpus.pdf" download="Atelier Fake news - Corpus.pdf" data-download-direct-pdf>Télécharger le PDF</a>
-                <button type="button" class="btn btn-outline btn-sm" data-preview-doc="corpus">Ouvrir le PDF</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- 2. Séquence complète sur les fake news (photos et articles) -->
         <div id="res-bonus" class="section-block card">
-          <span class="badge badge--orange mb-sm">Seconde séance coopérative</span>
+          <span class="badge badge--orange mb-sm">Seconde séance coopérative • Sans Internet ni projection</span>
           <h2 class="section-title">Une autre séquence complète sur les fake news (photos et articles)</h2>
-          <p>Ce corpus PDF réunit des images et des articles de presse pour prolonger le travail d’enquête critique lors d’une seconde séance en groupes coopératifs. Le formateur imprime le dossier de corpus en plusieurs exemplaires. Il peut choisir alors de former des groupes et de leur donner les photos, ou les articles, ou les deux… Il faut laisser assez de temps aux groupes et les relancer régulièrement (<a href="#mallette-debats" data-jump-anchor="mallette-debats">voir comment mener un débat</a>).</p>
+          <p><strong>Cette séquence peut se dérouler entièrement sans Internet et sans projection&nbsp;:</strong> il suffit d’<strong>imprimer le corpus (PDF) avant la séance</strong> et de suivre le mode d’emploi ci-dessous. Le formateur imprime le dossier de corpus en plusieurs exemplaires, puis laisse assez de temps aux groupes et les relance régulièrement (<a href="#mallette-debats" data-jump-anchor="mallette-debats">voir comment mener un débat</a>).</p>
+
+          <div class="callout callout--green mb-md">
+            <strong>Mode d’emploi de la séance&nbsp;:</strong>
+            <ul class="clean-list mt-xs">
+              <li><strong>Organisation de la classe&nbsp;:</strong> Former des groupes en îlots et distribuer les supports imprimés du corpus.</li>
+              <li><strong>Exercice 1 — Les 5 images&nbsp;:</strong> Distribuer les 5 images à chaque groupe avec la consigne&nbsp;: <em>«&nbsp;Une seule de ces images est la vraie, les autres ont toutes été générées par IA, votre mission est de trouver la photo originale et de pouvoir expliquer votre raisonnement, vos indices…&nbsp;»</em></li>
+              <li><strong>Exercice 2 — Les articles sur <em>GTA&nbsp;6</em>&nbsp;:</strong> Même principe de fonctionnement, on distribue tous les articles sur <em>GTA&nbsp;6</em> à chaque groupe, la consigne est&nbsp;: <em>«&nbsp;Tous ces articles sont présents sur internet et sourcés, cependant certains contenus sont des “fake news” et d’autres des vraies informations. Votre mission est de former deux tas&nbsp;: les fake news d’un côté et les vraies news de l’autre, vous devez pouvoir expliquer votre enquête et les critères utilisés.&nbsp;»</em></li>
+            </ul>
+          </div>
 
           <div class="grid-2 mt-md mb-md">
             <div class="panel-soft panel-soft--top-blue">
               <h3 class="mb-xs">Volet Images — 5&nbsp;photos</h3>
-              <p class="mb-0 text-sm text-body">La légende et la source sont correctes&nbsp;: <strong>une seule photo est la vraie</strong>, les 4&nbsp;autres sont générées par IA. Mission des élèves&nbsp;: trouver la vraie photo et expliquer le raisonnement et les critères utilisés — d’abord à l’œil nu, puis avec des recherches en ligne (recherche inversée, source primaire…).</p>
+              <p class="mb-0 text-sm text-body">La légende et la source sont correctes&nbsp;: <strong>une seule photo est la vraie</strong>, les 4&nbsp;autres sont générées par IA. Mission des élèves&nbsp;: trouver la vraie photo et expliquer le raisonnement et les critères utilisés — d’abord à l’œil nu, puis avec des recherches complémentaires si souhaité.</p>
             </div>
             <div class="panel-soft panel-soft--top-orange">
               <h3 class="mb-xs">Volet Articles — Dossier <em>GTA&nbsp;6</em></h3>
-              <p class="mb-0 text-sm text-body">Une série d’articles de presse sur le sujet de <em>GTA&nbsp;6</em>, tous référencés et disponibles en ligne tels quels. Ici, l’exercice consiste à débusquer les <em>fake news</em>, repérer les vraies informations et expliciter les critères utilisés pour trancher.</p>
+              <p class="mb-0 text-sm text-body">Une série d’articles de presse sur le sujet de <em>GTA&nbsp;6</em>, tous référencés et disponibles en ligne tels quels. Ici, l’exercice consiste à séparer les <em>fake news</em> des vraies informations et expliciter les critères utilisés pour trancher.</p>
             </div>
           </div>
 
@@ -2150,25 +2471,14 @@
           <h2 class="section-title">Exercice pratique&nbsp;: Gérer &amp; prévenir un deepfake</h2>
           <p>Un atelier de mise en situation en 4&nbsp;postures (enseignant victime, parents, élèves témoins, direction d’école) pour réfléchir collectivement à la gestion de crise et à la prévention face à un hypertrucage diffusé dans un groupe classe.</p>
 
-          <div class="grid-2 items-start">
-            <figure class="zoomable-figure" data-zoom-box>
-              <img src="images/exercicepratiqueillu.jpg" alt="Exercice pratique : Deepfakes et éthique">
-              <div class="img-fallback-msg">Visuel attendu : <code>images/exercicepratiqueillu.jpg</code></div>
-              <figcaption class="zoom-caption-bar">
-                <span>Vignette d’introduction — Deepfakes et éthique</span>
-                <button type="button" class="btn btn-outline btn-sm" data-lightbox="images/exercicepratiqueillu.jpg" data-lightbox-title="Exercice pratique — Deepfakes et éthique">Agrandir ⤢</button>
-              </figcaption>
-            </figure>
-
-            <figure class="zoomable-figure" data-zoom-box>
-              <img src="images/gereretprevenirundeepfake.jpg" alt="Fiche exercice : Gérer et prévenir un deepfake — Le prisme des 4 postures">
-              <div class="img-fallback-msg">Visuel attendu : <code>images/gereretprevenirundeepfake.jpg</code></div>
-              <figcaption class="zoom-caption-bar">
-                <span>Fiche complète — Le prisme des 4&nbsp;postures (15&nbsp;min)</span>
-                <button type="button" class="btn btn-primary btn-sm" data-lightbox="images/gereretprevenirundeepfake.jpg" data-lightbox-title="Exercice : Gérer & prévenir un deepfake">Projeter la fiche en grand ⤢</button>
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="zoomable-figure" data-zoom-box>
+            <img src="images/gereretprevenirundeepfake.jpg" alt="Fiche exercice : Gérer et prévenir un deepfake — Le prisme des 4 postures">
+            <div class="img-fallback-msg">Visuel attendu : <code>images/gereretprevenirundeepfake.jpg</code></div>
+            <figcaption class="zoom-caption-bar">
+              <span>Fiche complète — Le prisme des 4&nbsp;postures (15&nbsp;min)</span>
+              <button type="button" class="btn btn-primary btn-sm" data-lightbox="images/gereretprevenirundeepfake.jpg" data-lightbox-title="Exercice : Gérer & prévenir un deepfake">Projeter la fiche en grand ⤢</button>
+            </figcaption>
+          </figure>
         </div>
 
         <!-- 3 bis. Article complet : L'affaire Sienna Rose (téléchargeable en PDF) -->
@@ -2679,46 +2989,39 @@
             <p>Notez les meilleurs critères des groupes au tableau, puis distribuez la Fiche mémo des 10 réflexes.</p>
             <div class="actions-row mt-xs">
               <button type="button" class="btn btn-outline btn-sm" data-preview-doc="memo">Ouvrir le PDF</button>
-              <button type="button" class="btn btn-outline btn-sm" data-download-pdf="memo">Télécharger le PDF</button>
+              <a class="btn btn-outline btn-sm" href="docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf" download="Fiche_Table_Enquete_IA_ou_IA-pas.pdf" data-download-direct-pdf>Télécharger le PDF</a>
               <button type="button" class="btn btn-navy btn-sm" data-print="memo">Imprimer une version sobre A4</button>
             </div>`,
         9: `<p><strong>Objectif (10 min) :</strong> Révélation complète et prise de hauteur en 3 sous-onglets.</p>
-            <ul><li><strong>Onglet 1 (Correction) :</strong> Vidéo 1 = Sienna Rose (IA), Vidéo 2 = Olivia Dean (Humaine), Son 1 = Olivia Dean (Humaine), Son 2 = Sienna Rose (IA).</li><li><strong>Onglet 2 (Vidéo &amp; 6 leviers) :</strong> projetez <code>Media5_video_explication.mp4</code> et explorez 2 ou 3 leviers.</li><li><strong>Onglet 3 (Dossier) :</strong> synthèse complète de l’affaire Sienna Rose.</li></ul>`,
-        10: `<p><strong>Objectif (4 min) :</strong> Ancrage individuel.</p>
-             <ul><li>Chaque élève note son bon de sortie sur sa fiche mémo : 1 bon réflexe + 1 action concrète.</li><li>Tour de table volontaire de 3 ou 4 phrases pour clore positivement.</li></ul>`,
-        11: `<p><strong>Objectif (2 min) :</strong> Ouvrir sur les prolongements.</p>
-             <ul><li>Signalez la vidéo de Jamy (et la planche BD dans Ressources) ainsi que l’atelier Fake News pour une prochaine séance.</li></ul>`
+            <ul>
+              <li><strong>Onglet 1 — Correction :</strong> Dévoilez les identités (Vidéo 1 = Sienna Rose [IA], Vidéo 2 = Olivia Dean [Humaine], Son 1 = Olivia Dean [Humaine], Son 2 = Sienna Rose [IA]) et comparez avec les votes initiaux.</li>
+              <li><strong>Onglet 2 — Vidéo &amp; 6 leviers :</strong> Projetez la vidéo explicative puis explorez les 6 leviers face au « WAW Effect ».</li>
+              <li><strong>Onglet 3 — Dossier Sienna Rose :</strong> Approfondissement OSINT sur les mécanismes de recommandation.</li>
+            </ul>`,
+        10: `<p><strong>Objectif (4 min) :</strong> Ancrage individuel avant de quitter la classe.</p>
+             <ul><li>Chaque élève rédige sur sa fiche mémo 1 bon réflexe retenu et 1 action concrète à adopter la prochaine fois qu’il doute.</li><li>Recueillez quelques exemples à voix haute.</li></ul>`,
+        11: `<p><strong>Objectif (2 min) :</strong> Clôture et pistes de prolongement.</p>
+             <ul><li>Présentez la vidéo de Jamy (Épicurieux), la planche BD et l’atelier complémentaire sur les <em>fake news</em> (photos &amp; GTA 6) dans l’onglet Ressources.</li></ul>`
       };
 
       /* ----------------------------------------------------------------------
-         2. PERSISTANCE LOCALE SÉCURISÉE (P1 - localStorage)
-         ---------------------------------------------------------------------- */
-      const STORAGE_KEY = 'refemi_ia_ou_ia_pas_v1';
-      function loadPersistedState() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) {
-          return {};
-        }
-      }
-      function savePersistedState(patch) {
-        try {
-          const current = loadPersistedState();
-          const next = Object.assign({}, current, patch);
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        } catch (e) { /* Ignorer si stockage bloqué */ }
-      }
-
-      const persisted = loadPersistedState();
-
-      /* ----------------------------------------------------------------------
-         3. RÉFÉRENCES DOM & ÉTAT GLOBAL
+         2. RÉINITIALISATION PAR SÉANCE (CHAQUE CONNEXION DÉMARRE À ZÉRO)
          ---------------------------------------------------------------------- */
       const TOTAL_STEPS = 11;
-      let currentStep = 1;
       let currentView = 'home';
-      let isHandlingPopState = false;
+      let currentStep = 1;
+      let lastFocusedElement = null;
+      let activeModalDocType = null;
+
+      function createDefaultVotes() {
+        return {
+          v1: { humain: 0, ia: 0 },
+          v2: { humain: 0, ia: 0 },
+          s1: { humain: 0, ia: 0 },
+          s2: { humain: 0, ia: 0 }
+        };
+      }
+      let spatialVotes = createDefaultVotes();
 
       const views = {
         home: document.getElementById('view-home'),
@@ -2728,70 +3031,37 @@
         ressources: document.getElementById('view-ressources')
       };
 
-      const siteHeader = document.getElementById('site-header');
-      const navButtons = document.querySelectorAll('.header-nav [data-nav]');
-      const slides = document.querySelectorAll('.slide');
-      const seqTopbar = document.getElementById('seq-topbar');
-      const seqStage = document.getElementById('seq-stage');
+      const navButtons = document.querySelectorAll('.nav-btn[data-nav]');
+      const slides = document.querySelectorAll('.slide[data-step]');
       const seqStepCounter = document.getElementById('seq-step-counter');
-      const seqLinearFill = document.getElementById('seq-linear-progress-fill');
       const seqProgressDots = document.getElementById('seq-progress-dots');
+      const seqLinearFill = document.getElementById('seq-linear-progress-fill');
       const btnPrevStep = document.getElementById('btn-prev-step');
       const btnNextStep = document.getElementById('btn-next-step');
-      const btnFullscreen = document.getElementById('btn-fullscreen');
-      const backToTopBtn = document.getElementById('back-to-top');
-      const toastRegion = document.getElementById('toast-region');
 
-      // Reprise de séance (P1)
-      const resumeSessionBanner = document.getElementById('resume-session-banner');
-      const resumeSessionText = document.getElementById('resume-session-text');
-      const btnResumeSeq = document.getElementById('btn-resume-seq');
-
-      // Tiroir formateur
-      const drawer = document.getElementById('trainer-drawer');
-      const drawerBackdrop = document.getElementById('drawer-backdrop');
-      const drawerStepTitle = document.getElementById('drawer-step-title');
-      const drawerBody = document.getElementById('drawer-body');
-      const btnToggleDrawer = document.getElementById('btn-toggle-drawer');
-      const btnCloseDrawer = document.getElementById('btn-close-drawer');
-      let lastFocusedBeforeDrawer = null;
-
-      // Minuteur & aide raccourcis
-      const btnToggleTimer = document.getElementById('btn-toggle-timer');
+      const seqTopbar = document.getElementById('seq-topbar');
       const timerPopover = document.getElementById('timer-popover');
-      const timerDisplay = document.getElementById('timer-display');
       const topbarTimerText = document.getElementById('topbar-timer-text');
       const timerFloating = document.getElementById('timer-floating');
       const floatingTimerText = document.getElementById('floating-timer-text');
+      const timerDisplay = document.getElementById('timer-display');
       const btnTimerStart = document.getElementById('btn-timer-start');
+      const btnToggleTimer = document.getElementById('btn-toggle-timer');
       const btnToggleTimerSound = document.getElementById('btn-toggle-timer-sound');
-      const btnToggleShortcuts = document.getElementById('btn-toggle-shortcuts');
+
       const shortcutsPopover = document.getElementById('shortcuts-popover');
+      const btnToggleShortcuts = document.getElementById('btn-toggle-shortcuts');
 
-      let timerInitialSec = 60;
-      let timerRemainingSec = 60;
-      let timerInterval = null;
-      let timerSoundEnabled = persisted.timerSoundEnabled !== false;
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const trainerDrawer = document.getElementById('trainer-drawer');
+      const drawerStepTitle = document.getElementById('drawer-step-title');
+      const drawerBody = document.getElementById('drawer-body');
+      const btnToggleDrawer = document.getElementById('btn-toggle-drawer');
 
-      // Votes de spatialisation (F3)
-      function createDefaultVotes() {
-        return {
-          v1: { humain: 0, ia: 0 },
-          v2: { humain: 0, ia: 0 },
-          s1: { humain: 0, ia: 0 },
-          s2: { humain: 0, ia: 0 }
-        };
-      }
-      let spatialVotes = Object.assign(createDefaultVotes(), persisted.spatialVotes || {});
-
-      // Lightbox
       const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
       const lightboxTitle = document.getElementById('lightbox-title');
-      const btnCloseLightbox = document.getElementById('btn-close-lightbox');
-      let lastFocusedBeforeLightbox = null;
+      const lightboxImg = document.getElementById('lightbox-img');
 
-      // Modale Documents / PDF
       const docModal = document.getElementById('doc-modal');
       const docModalTitle = document.getElementById('doc-modal-title');
       const docModalBody = document.getElementById('doc-modal-body');
@@ -2799,38 +3069,40 @@
       const btnDocModalDownloadLink = document.getElementById('btn-doc-modal-download-link');
       const btnDocModalPrint = document.getElementById('btn-doc-modal-print');
       const btnDocModalOpen = document.getElementById('btn-doc-modal-open');
-      const btnCloseDocModal = document.getElementById('btn-close-doc-modal');
-      let currentDocModalKey = null;
-      let currentDocModalPrintKind = null;
-      let lastFocusedBeforeDocModal = null;
-      const DEFAULT_DOC_TITLE = document.title;
+
+      const backToTopBtn = document.getElementById('back-to-top');
+      const toastRegion = document.getElementById('toast-region');
+      const siteHeader = document.getElementById('site-header');
+
+      function syncHeaderHeight() {
+        if (!siteHeader || document.body.classList.contains('mode-sequence')) return;
+        const h = Math.round(siteHeader.getBoundingClientRect().height);
+        if (h > 0) {
+          document.documentElement.style.setProperty('--header-h', h + 'px');
+        }
+      }
 
       /* ----------------------------------------------------------------------
-         4. UTILITAIRES UX (TOAST, SCROLL INSTANTANÉ, FOCUS TRAP, CARILLON)
+         3. UTILITAIRES (TOASTS, PIÈGE DE FOCUS, MÉDIAS)
          ---------------------------------------------------------------------- */
       function showToast(message) {
-        if (!toastRegion || !message) return;
+        if (!toastRegion) return;
         const item = document.createElement('div');
         item.className = 'toast-item';
         item.textContent = message;
         toastRegion.appendChild(item);
-        setTimeout(function () {
-          if (item.parentNode) item.remove();
+        window.setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
         }, 3200);
       }
 
-      function scrollToTopInstant() {
-        const prev = document.documentElement.style.scrollBehavior;
-        document.documentElement.style.scrollBehavior = 'auto';
-        window.scrollTo(0, 0);
-        document.documentElement.style.scrollBehavior = prev;
-      }
-
-      function trapFocusInContainer(container, e) {
-        if (e.key !== 'Tab') return;
-        const focusables = Array.from(container.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )).filter(function (el) { return el.offsetParent !== null; });
+      function trapFocus(containerEl, e) {
+        if (e.key !== 'Tab' || !containerEl) return;
+        const focusables = Array.prototype.slice.call(
+          containerEl.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return el.offsetParent !== null;
+        });
         if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -2843,560 +3115,675 @@
         }
       }
 
-      // Carillon doux 100 % hors ligne via Web Audio API (F1)
-      function playTimerChime() {
-        if (!timerSoundEnabled) return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        try {
-          const ctx = new AudioCtx();
-          const now = ctx.currentTime;
-          [523.25, 659.25].forEach(function (freq, idx) {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.22);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.22);
-            gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.22 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 0.75);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.22);
-            osc.stop(now + idx * 0.22 + 0.8);
-          });
-        } catch (e) { /* Ignorer si l'audio context est restreint */ }
-      }
-
-      function updateLayoutOffsets() {
-        if (siteHeader && siteHeader.offsetHeight) {
-          document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
-        }
-        if (seqTopbar && currentView === 'sequence') {
-          const topOffset = Math.max(52, seqTopbar.getBoundingClientRect().bottom + 8);
-          timerPopover.style.top = topOffset + 'px';
-          shortcutsPopover.style.top = topOffset + 'px';
-          timerFloating.style.top = (topOffset + 4) + 'px';
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         5. GESTION DES MÉDIAS (PAUSE, ORIENTATION, FALLBACK, BOUTON LANCER)
-         ---------------------------------------------------------------------- */
       function pauseAllMedia() {
-        document.querySelectorAll('video, audio').forEach(function (m) {
-          if (!m.paused) m.pause();
+        document.querySelectorAll('video, audio').forEach(function (media) {
+          try {
+            if (!media.paused) media.pause();
+          } catch (err) { /* ignore */ }
         });
       }
 
-      function initMediaFallbacks() {
-        // Couverture accueil
+      function initMediaAndFallbacks() {
+        // Couverture d'accueil
         const heroWrap = document.getElementById('hero-cover-wrap');
-        const heroImg = heroWrap ? heroWrap.querySelector('.hero-cover-img') : null;
-        if (heroImg) {
-          const onHeroOk = function () { heroWrap.classList.add('is-loaded'); heroWrap.classList.remove('is-fallback'); };
-          const onHeroErr = function () { heroWrap.classList.add('is-fallback'); heroWrap.classList.remove('is-loaded'); };
-          if (heroImg.complete) { heroImg.naturalWidth > 0 ? onHeroOk() : onHeroErr(); }
-          heroImg.addEventListener('load', onHeroOk);
-          heroImg.addEventListener('error', onHeroErr);
+        if (heroWrap) {
+          const heroImg = heroWrap.querySelector('.hero-cover-img');
+          if (heroImg) {
+            heroImg.addEventListener('error', function () {
+              heroWrap.classList.add('is-fallback');
+            });
+            if (heroImg.complete && heroImg.naturalWidth === 0) {
+              heroWrap.classList.add('is-fallback');
+            }
+          }
         }
 
         // Figures zoomables
-        document.querySelectorAll('[data-zoom-box]').forEach(function (fig) {
-          const img = fig.querySelector('img');
+        document.querySelectorAll('[data-zoom-box]').forEach(function (box) {
+          const img = box.querySelector('img');
           if (!img) return;
-          const onErr = function () { fig.classList.add('is-fallback'); };
-          const onOk = function () { fig.classList.remove('is-fallback'); };
-          if (img.complete && img.naturalWidth === 0) onErr();
-          img.addEventListener('error', onErr);
-          img.addEventListener('load', onOk);
-          img.addEventListener('click', function () {
-            if (fig.classList.contains('is-fallback')) return;
-            openLightbox(img.getAttribute('src'), img.getAttribute('alt') || 'Aperçu plein écran');
+          img.addEventListener('error', function () {
+            box.classList.add('is-fallback');
           });
+          if (img.complete && img.naturalWidth === 0) {
+            box.classList.add('is-fallback');
+          }
         });
 
         // Lecteurs vidéo & audio
-        document.querySelectorAll('[data-media-box]').forEach(function (box) {
-          const media = box.querySelector('video, audio');
-          if (!media) return;
-          const onError = function () { box.classList.add('is-missing'); };
-          const onOk = function () {
-            box.classList.remove('is-missing');
-            if (media.tagName === 'VIDEO' && media.videoWidth && media.videoHeight) {
-              const portrait = media.videoHeight > media.videoWidth;
-              box.classList.toggle('is-portrait', portrait);
-              box.classList.toggle('is-landscape', !portrait);
-            }
-          };
-          if (media.error) onError();
-          if (media.readyState >= 1) onOk();
-          media.addEventListener('error', onError);
-          const source = media.querySelector('source');
-          if (source) source.addEventListener('error', onError);
-          media.addEventListener('loadedmetadata', onOk);
-          media.addEventListener('canplay', onOk);
-
+        document.querySelectorAll('.media-box').forEach(function (box) {
+          const video = box.querySelector('video');
+          const audio = box.querySelector('audio');
+          const source = box.querySelector('source');
           const playBtn = box.querySelector('[data-play-video]');
-          if (playBtn && media.tagName === 'VIDEO') {
-            const syncPlayBtn = function () {
-              const playing = !media.paused && !media.ended;
-              playBtn.classList.toggle('is-playing', playing);
-              playBtn.textContent = playing ? '⏸ Mettre la vidéo en pause' : '▶ Cliquer ici pour lancer la vidéo';
-            };
-            media.addEventListener('play', syncPlayBtn);
-            media.addEventListener('pause', syncPlayBtn);
-            media.addEventListener('ended', syncPlayBtn);
+
+          function markMissing() {
+            box.classList.add('is-missing');
+          }
+
+          if (source) {
+            source.addEventListener('error', markMissing);
+          }
+
+          if (video) {
+            video.addEventListener('loadedmetadata', function () {
+              if (video.videoHeight > video.videoWidth) {
+                box.classList.add('is-portrait');
+              }
+            });
+            video.addEventListener('error', markMissing);
+            video.addEventListener('play', function () {
+              if (playBtn) {
+                playBtn.textContent = '⏸ Mettre en pause la vidéo';
+                playBtn.classList.add('is-playing');
+              }
+            });
+            video.addEventListener('pause', function () {
+              if (playBtn) {
+                playBtn.textContent = '▶ Cliquer ici pour lancer la vidéo';
+                playBtn.classList.remove('is-playing');
+              }
+            });
+            video.addEventListener('ended', function () {
+              if (playBtn) {
+                playBtn.textContent = '▶ Cliquer ici pour lancer la vidéo';
+                playBtn.classList.remove('is-playing');
+              }
+            });
+          }
+
+          if (audio) {
+            audio.addEventListener('error', markMissing);
           }
         });
       }
 
-      /* ----------------------------------------------------------------------
-         6. NAVIGATION ENTRE VUES, HISTORIQUE & ANCRES STICKY (P2)
-         ---------------------------------------------------------------------- */
-      function pushHistoryHash(hashValue) {
-        if (isHandlingPopState || !hashValue) return;
-        const targetHash = '#' + hashValue;
-        if (window.location.hash === targetHash) return;
-        try {
-          window.history.pushState({ hash: hashValue, step: currentStep }, '', targetHash);
-        } catch (e) { /* Ignorer si environnement sandboxé */ }
-      }
-
-      function updateResumeBanner() {
-        const savedStep = Number(persisted.currentStep || 1);
-        if (savedStep > 1 && savedStep <= TOTAL_STEPS) {
-          resumeSessionText.textContent = 'Vous étiez à l’étape ' + savedStep + ' / ' + TOTAL_STEPS + ' lors de votre dernier passage.';
-          btnResumeSeq.textContent = 'Reprendre à l’étape ' + savedStep + '/' + TOTAL_STEPS + ' →';
-          btnResumeSeq.setAttribute('data-resume-step', String(savedStep));
-          resumeSessionBanner.classList.add('is-visible');
+      function toggleVideoPlayback(btn) {
+        const box = btn.closest('.media-box');
+        if (!box) return;
+        const video = box.querySelector('video');
+        if (!video) return;
+        if (video.paused || video.ended) {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function (err) {
+              if (video.error || (err && err.name === 'NotSupportedError')) {
+                box.classList.add('is-missing');
+              }
+            });
+          }
         } else {
-          resumeSessionBanner.classList.remove('is-visible');
+          video.pause();
         }
       }
 
-      function showView(name, options) {
+      /* ----------------------------------------------------------------------
+         4. RELEVÉ DE SPATIALISATION (SÉANCE EN COURS UNIQUEMENT)
+         ---------------------------------------------------------------------- */
+      function renderVotes() {
+        const labels = {
+          v1: 'Vidéo 1',
+          v2: 'Vidéo 2',
+          s1: 'Son 1',
+          s2: 'Son 2'
+        };
+        let totalVotes = 0;
+
+        Object.keys(spatialVotes).forEach(function (key) {
+          const counts = spatialVotes[key];
+          totalVotes += counts.humain + counts.ia;
+          const tracker = document.querySelector('.vote-tracker[data-vote-media="' + key + '"]');
+          if (tracker) {
+            const hPill = tracker.querySelector('[data-vote-val="humain"]');
+            const iaPill = tracker.querySelector('[data-vote-val="ia"]');
+            if (hPill) hPill.textContent = String(counts.humain);
+            if (iaPill) iaPill.textContent = String(counts.ia);
+          }
+        });
+
+        const recapBox = document.getElementById('votes-recap-box');
+        const recapGrid = document.getElementById('votes-recap-grid');
+        if (recapBox && recapGrid) {
+          if (totalVotes > 0) {
+            recapBox.classList.add('is-visible');
+            recapGrid.innerHTML = Object.keys(spatialVotes).map(function (key) {
+              const c = spatialVotes[key];
+              return '<div class="votes-recap-item"><strong>' + labels[key] + '</strong><br>Humain : ' + c.humain + ' • IA : ' + c.ia + '</div>';
+            }).join('');
+          } else {
+            recapBox.classList.remove('is-visible');
+            recapGrid.innerHTML = '';
+          }
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. NAVIGATION ENTRE VUES, ANCRES COLLANTES & HISTORIQUE
+         ---------------------------------------------------------------------- */
+      function showView(viewName, options) {
         const opts = options || {};
-        if (!views[name]) name = 'home';
+        if (!views[viewName]) viewName = 'home';
+
         pauseAllMedia();
-        closeDrawer();
         closeTimerPopover();
         closeShortcutsPopover();
+        closeDrawer();
+        closeLightbox();
+        closeDocModal();
 
-        if (name !== 'sequence' && timerInterval) {
-          stopTimer();
+        if (currentView === 'sequence' && viewName !== 'sequence') {
+          pauseTimer();
         }
 
-        currentView = name;
+        currentView = viewName;
+
         Object.keys(views).forEach(function (key) {
-          views[key].classList.toggle('is-active', key === name);
+          views[key].classList.toggle('is-active', key === viewName);
         });
-        document.body.classList.toggle('mode-sequence', name === 'sequence');
 
         navButtons.forEach(function (btn) {
-          const target = btn.getAttribute('data-nav');
-          const active = target === name || (target === 'sequence-intro' && name === 'sequence');
-          btn.classList.toggle('is-active', active);
-          if (active) {
+          const isMatch = btn.getAttribute('data-nav') === viewName;
+          btn.classList.toggle('is-active', isMatch);
+          if (isMatch) {
             btn.setAttribute('aria-current', 'page');
           } else {
             btn.removeAttribute('aria-current');
           }
         });
 
-        if (name === 'sequence-intro') {
-          updateResumeBanner();
+        document.body.classList.toggle('mode-sequence', viewName === 'sequence');
+
+        if (viewName === 'sequence') {
+          goToStep(currentStep);
+          positionSequencePopovers();
+        } else if (!opts.preserveScroll) {
+          window.scrollTo(0, 0);
         }
-        if (name === 'sequence') {
-          goToStep(currentStep, { skipHistory: true });
+
+        if (!opts.fromPopstate && window.history && window.history.pushState) {
+          const targetHash = viewName === 'home' ? '#home' : '#' + viewName;
+          if (window.location.hash !== targetHash) {
+            window.history.pushState({ view: viewName }, '', targetHash);
+          }
         }
-        if (!opts.skipHistory) {
-          pushHistoryHash(name);
-        }
-        updateLayoutOffsets();
+
         updateBackToTopVisibility();
-        if (!opts.skipScroll) scrollToTopInstant();
       }
 
-      function jumpToAnchor(anchorId, options) {
-        const opts = options || {};
+      function jumpToAnchor(anchorId) {
         if (!anchorId) return;
-        const targetView = anchorId.startsWith('mallette-') ? 'mallette'
-          : (anchorId.startsWith('res-') ? 'ressources' : null);
-        if (targetView && currentView !== targetView) {
-          showView(targetView, { skipScroll: true, skipHistory: true });
-        }
-        if (!opts.skipHistory) {
-          pushHistoryHash(anchorId);
-        }
-        setTimeout(function () {
-          const el = document.getElementById(anchorId);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 40);
+        let targetView = 'home';
+        if (anchorId.indexOf('mallette-') === 0) targetView = 'mallette';
+        else if (anchorId.indexOf('res-') === 0) targetView = 'ressources';
+
+        const alreadyOnView = currentView === targetView;
+        showView(targetView, { preserveScroll: alreadyOnView });
+
+        window.requestAnimationFrame(function () {
+          const targetEl = document.getElementById(anchorId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
       }
 
-      function initFromLocation() {
-        const h = (window.location.hash || '').replace('#', '');
-        if (!h) { showView('home', { skipHistory: true }); return; }
-        if (views[h]) { showView(h, { skipHistory: true }); return; }
-        if (h.startsWith('mallette-') || h.startsWith('res-')) {
-          jumpToAnchor(h, { skipHistory: true });
-          return;
-        }
-        showView('home', { skipHistory: true });
-      }
-
-      function initAnchorObserver() {
+      function initAnchorSpy() {
         if (!('IntersectionObserver' in window)) return;
-        const sections = document.querySelectorAll('#view-mallette [id^="mallette-"], #view-ressources [id^="res-"]');
+        const anchorLinks = document.querySelectorAll('.anchor-nav .anchor-pill[href^="#"]');
+        const sectionMap = {};
+
+        anchorLinks.forEach(function (link) {
+          const id = link.getAttribute('href').slice(1);
+          const sec = document.getElementById(id);
+          if (sec) sectionMap[id] = sec;
+        });
+
         const observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
             const id = entry.target.id;
-            const parentView = entry.target.closest('.view');
-            if (!parentView || !parentView.classList.contains('is-active')) return;
-            parentView.querySelectorAll('.anchor-pill').forEach(function (pill) {
-              const match = pill.getAttribute('href') === '#' + id;
-              pill.classList.toggle('is-active', match);
-              if (match) pill.setAttribute('aria-current', 'location');
-              else pill.removeAttribute('aria-current');
+            const nav = entry.target.closest('.view').querySelector('.anchor-nav');
+            if (!nav) return;
+            nav.querySelectorAll('.anchor-pill').forEach(function (pill) {
+              pill.classList.toggle('is-active', pill.getAttribute('href') === '#' + id);
             });
           });
-        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
 
-        sections.forEach(function (sec) { observer.observe(sec); });
+        Object.keys(sectionMap).forEach(function (id) {
+          observer.observe(sectionMap[id]);
+        });
       }
 
       function updateBackToTopVisibility() {
-        if (currentView === 'sequence') {
-          backToTopBtn.classList.remove('is-visible');
-          return;
-        }
-        backToTopBtn.classList.toggle('is-visible', window.scrollY > 360);
+        if (!backToTopBtn) return;
+        const show = currentView !== 'sequence' && window.scrollY > 360;
+        backToTopBtn.classList.toggle('is-visible', show);
       }
 
       /* ----------------------------------------------------------------------
-         7. DIAPORAMA SÉQUENCE (11 ÉTAPES) & RELEVÉ DE VOTES (F3)
+         6. MODE PROJECTION SÉQUENCE (11 ÉTAPES, SOUS-ONGLETS & 6 LEVIERS)
          ---------------------------------------------------------------------- */
       function buildProgressDots() {
+        if (!seqProgressDots) return;
         seqProgressDots.innerHTML = '';
         for (let i = 1; i <= TOTAL_STEPS; i++) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'seq-dot';
-          b.textContent = String(i);
-          b.setAttribute('aria-label', 'Aller à l’étape ' + i);
-          b.addEventListener('click', function () { goToStep(i); });
-          seqProgressDots.appendChild(b);
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'seq-dot';
+          dot.textContent = String(i);
+          dot.setAttribute('data-go-step', String(i));
+          dot.setAttribute('aria-label', 'Aller à l’étape ' + i);
+          seqProgressDots.appendChild(dot);
         }
       }
 
-      function renderVotes() {
-        document.querySelectorAll('[data-vote-media]').forEach(function (tracker) {
-          const key = tracker.getAttribute('data-vote-media');
-          const v = spatialVotes[key] || { humain: 0, ia: 0 };
-          const hEl = tracker.querySelector('[data-vote-val="humain"]');
-          const iEl = tracker.querySelector('[data-vote-val="ia"]');
-          if (hEl) hEl.textContent = String(v.humain);
-          if (iEl) iEl.textContent = String(v.ia);
+      function goToStep(step) {
+        const target = Math.max(1, Math.min(TOTAL_STEPS, Number(step) || 1));
+        pauseAllMedia();
+        currentStep = target;
+
+        slides.forEach(function (slide) {
+          const s = Number(slide.getAttribute('data-step'));
+          slide.classList.toggle('is-active', s === currentStep);
         });
 
-        const recapBox = document.getElementById('votes-recap-box');
-        const recapGrid = document.getElementById('votes-recap-grid');
-        if (!recapBox || !recapGrid) return;
+        if (seqProgressDots) {
+          seqProgressDots.querySelectorAll('.seq-dot').forEach(function (dot) {
+            const s = Number(dot.getAttribute('data-go-step'));
+            dot.classList.toggle('is-current', s === currentStep);
+            dot.classList.toggle('is-done', s < currentStep);
+            if (s === currentStep) {
+              dot.setAttribute('aria-current', 'step');
+            } else {
+              dot.removeAttribute('aria-current');
+            }
+          });
+        }
 
-        const keys = ['v1', 'v2', 's1', 's2'];
-        const labels = {
-          v1: 'Vidéo 1 (IA)',
-          v2: 'Vidéo 2 (Humaine)',
-          s1: 'Son 1 (Humaine)',
-          s2: 'Son 2 (IA)'
-        };
-        const totalVotes = keys.reduce(function (acc, k) {
-          const item = spatialVotes[k] || { humain: 0, ia: 0 };
-          return acc + item.humain + item.ia;
-        }, 0);
+        if (seqStepCounter) {
+          seqStepCounter.textContent = 'Étape ' + currentStep + ' / ' + TOTAL_STEPS;
+        }
+        if (seqLinearFill) {
+          seqLinearFill.style.width = ((currentStep / TOTAL_STEPS) * 100).toFixed(2) + '%';
+        }
+        if (btnPrevStep) {
+          btnPrevStep.disabled = currentStep === 1;
+        }
+        if (btnNextStep) {
+          btnNextStep.textContent = currentStep === TOTAL_STEPS ? 'Terminer →' : 'Suivant →';
+        }
 
-        recapBox.classList.toggle('is-visible', totalVotes > 0);
-        if (totalVotes > 0) {
-          recapGrid.innerHTML = keys.map(function (k) {
-            const item = spatialVotes[k] || { humain: 0, ia: 0 };
-            return '<div class="votes-recap-item"><strong>' + labels[k] + '</strong><br>' +
-              '<span class="text-xs text-muted">Humain : ' + item.humain + ' • IA : ' + item.ia + '</span></div>';
+        updateTrainerDrawerContent();
+      }
+
+      function selectStep9Tab(tabId) {
+        const validTabs = ['correction', 'leviers', 'dossier'];
+        const activeTab = validTabs.indexOf(tabId) !== -1 ? tabId : 'correction';
+        pauseAllMedia();
+
+        document.querySelectorAll('.step9-tab-btn').forEach(function (btn) {
+          const isSelected = btn.getAttribute('data-step9-tab') === activeTab;
+          btn.classList.toggle('is-active', isSelected);
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+
+        validTabs.forEach(function (id) {
+          const panel = document.getElementById('panel-step9-' + id);
+          if (panel) panel.classList.toggle('is-active', id === activeTab);
+        });
+      }
+
+      function selectLever(leverKey) {
+        const schemaView = document.getElementById('lever-schema-view');
+        const detailView = document.getElementById('lever-detail-view');
+        const detailTitle = document.getElementById('lever-detail-title');
+        const detailDesc = document.getElementById('lever-detail-desc');
+        const detailList = document.getElementById('lever-detail-list');
+        const leverBtns = document.querySelectorAll('.lever-btn');
+
+        const data = leverKey && LEVERS_DATA[leverKey] ? LEVERS_DATA[leverKey] : null;
+
+        leverBtns.forEach(function (btn, index) {
+          const key = btn.getAttribute('data-lever');
+          const isSelected = Boolean(data && key === leverKey);
+          btn.classList.toggle('is-selected', isSelected);
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.setAttribute('tabindex', isSelected || (!data && index === 0) ? '0' : '-1');
+        });
+
+        if (!data) {
+          if (schemaView) schemaView.style.display = 'block';
+          if (detailView) {
+            detailView.style.display = 'none';
+            detailView.removeAttribute('data-active-lever');
+          }
+          return;
+        }
+
+        if (schemaView) schemaView.style.display = 'none';
+        if (detailView) {
+          detailView.style.display = 'block';
+          detailView.setAttribute('data-active-lever', leverKey);
+        }
+        if (detailTitle) detailTitle.textContent = data.title;
+        if (detailDesc) detailDesc.textContent = data.desc;
+        if (detailList) {
+          detailList.innerHTML = data.questions.map(function (q) {
+            return '<li>' + q + '</li>';
           }).join('');
         }
       }
 
-      function goToStep(step, options) {
-        const opts = options || {};
-        if (step < 1) step = 1;
-        if (step > TOTAL_STEPS) step = TOTAL_STEPS;
-        pauseAllMedia();
-        currentStep = step;
-        persisted.currentStep = step;
-        savePersistedState({ currentStep: step });
-
-        slides.forEach(function (s) {
-          s.classList.toggle('is-active', Number(s.getAttribute('data-step')) === step);
-        });
-        seqStepCounter.textContent = 'Étape ' + step + ' / ' + TOTAL_STEPS;
-        if (seqLinearFill) {
-          seqLinearFill.style.width = ((step / TOTAL_STEPS) * 100).toFixed(2) + '%';
-        }
-        seqProgressDots.querySelectorAll('.seq-dot').forEach(function (dot, idx) {
-          const n = idx + 1;
-          dot.classList.toggle('is-current', n === step);
-          dot.classList.toggle('is-done', n < step);
-          if (n === step) dot.setAttribute('aria-current', 'step');
-          else dot.removeAttribute('aria-current');
-        });
-
-        btnPrevStep.disabled = step === 1;
-        btnNextStep.textContent = step === TOTAL_STEPS ? 'Terminer → Ressources' : 'Suivant →';
-        updateTrainerDrawerContent();
-        updateLayoutOffsets();
-        if (!opts.skipScroll) scrollToTopInstant();
-      }
-
       /* ----------------------------------------------------------------------
-         8. PLEIN ÉCRAN, TIROIR FORMATEUR & MINUTEUR SONORE
+         7. MINUTEUR DE CLASSE & CARILLON SONORE (WEB AUDIO API)
          ---------------------------------------------------------------------- */
-      function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-          if (document.documentElement.requestFullscreen) {
-            document.documentElement.requestFullscreen().catch(function () {});
-          }
-        } else if (document.exitFullscreen) {
-          document.exitFullscreen().catch(function () {});
-        }
-      }
-
-      document.addEventListener('fullscreenchange', function () {
-        btnFullscreen.textContent = document.fullscreenElement ? '⤡ Quitter plein écran' : '⤢ Plein écran';
-        updateLayoutOffsets();
-      });
-
-      function updateTrainerDrawerContent() {
-        drawerStepTitle.textContent = 'Note formateur — Étape ' + currentStep + ' / ' + TOTAL_STEPS;
-        drawerBody.innerHTML = TRAINER_NOTES[currentStep] || '';
-      }
-      function openDrawer() {
-        lastFocusedBeforeDrawer = document.activeElement;
-        updateTrainerDrawerContent();
-        drawer.classList.add('is-open');
-        drawer.setAttribute('aria-hidden', 'false');
-        drawerBackdrop.classList.add('is-open');
-        btnToggleDrawer.setAttribute('aria-expanded', 'true');
-        btnCloseDrawer.focus();
-      }
-      function closeDrawer() {
-        if (!drawer.classList.contains('is-open')) return;
-        drawer.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
-        drawerBackdrop.classList.remove('is-open');
-        btnToggleDrawer.setAttribute('aria-expanded', 'false');
-        if (lastFocusedBeforeDrawer && typeof lastFocusedBeforeDrawer.focus === 'function') {
-          lastFocusedBeforeDrawer.focus();
-        }
-      }
-      function toggleDrawer() {
-        drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
-      }
+      let timerTotalSeconds = 60;
+      let timerRemainingSeconds = 60;
+      let timerInterval = null;
+      let timerSoundEnabled = true;
 
       function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
+        const safe = Math.max(0, Math.floor(sec));
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
         return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
       }
+
+      function playChime() {
+        if (!timerSoundEnabled) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        try {
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [587.33, 880].forEach(function (freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.24);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.24);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.24 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.24 + 0.75);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.24);
+            osc.stop(now + idx * 0.24 + 0.8);
+          });
+        } catch (err) { /* ignore audio policy errors */ }
+      }
+
       function renderTimer() {
-        const txt = formatTime(timerRemainingSec);
-        timerDisplay.textContent = txt;
-        topbarTimerText.textContent = txt;
-        floatingTimerText.textContent = txt;
-        timerFloating.classList.toggle('is-finished', timerRemainingSec === 0);
-        btnTimerStart.textContent = timerInterval ? 'Pause' : 'Démarrer';
-      }
-      function renderTimerSoundButton() {
-        if (!btnToggleTimerSound) return;
-        btnToggleTimerSound.setAttribute('aria-pressed', String(timerSoundEnabled));
-        btnToggleTimerSound.textContent = timerSoundEnabled ? '🔊 Activé' : '🔇 Coupé';
-      }
-      function stopTimer() {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        renderTimer();
-      }
-      function setTimerSeconds(sec) {
-        stopTimer();
-        timerInitialSec = sec;
-        timerRemainingSec = sec;
-        timerFloating.classList.remove('is-visible', 'is-finished');
-        renderTimer();
-      }
-      function toggleTimerRun() {
-        if (timerInterval) {
-          stopTimer();
-          return;
+        const formatted = formatTime(timerRemainingSeconds);
+        if (topbarTimerText) topbarTimerText.textContent = formatted;
+        if (floatingTimerText) floatingTimerText.textContent = formatted;
+        if (timerDisplay) timerDisplay.textContent = formatted;
+        if (btnTimerStart) btnTimerStart.textContent = timerInterval ? 'Pause' : 'Démarrer';
+
+        if (timerFloating) {
+          const shouldShowFloating = currentView === 'sequence' && (timerInterval !== null || timerRemainingSeconds === 0);
+          timerFloating.classList.toggle('is-visible', shouldShowFloating);
+          timerFloating.classList.toggle('is-finished', timerRemainingSeconds === 0);
         }
-        if (timerRemainingSec <= 0) timerRemainingSec = timerInitialSec;
-        updateLayoutOffsets();
-        timerFloating.classList.add('is-visible');
-        timerInterval = setInterval(function () {
-          if (timerRemainingSec > 0) {
-            timerRemainingSec--;
-            renderTimer();
+      }
+
+      function pauseTimer() {
+        if (timerInterval) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        renderTimer();
+      }
+
+      function startTimer() {
+        if (timerInterval) return;
+        if (timerRemainingSeconds <= 0) {
+          timerRemainingSeconds = timerTotalSeconds || 60;
+        }
+        timerInterval = window.setInterval(function () {
+          timerRemainingSeconds -= 1;
+          if (timerRemainingSeconds <= 0) {
+            timerRemainingSeconds = 0;
+            pauseTimer();
+            playChime();
+            showToast('Temps écoulé (00:00) !');
           } else {
-            stopTimer();
-            playTimerChime();
-            showToast('⏱ Temps écoulé !');
+            renderTimer();
           }
         }, 1000);
         renderTimer();
       }
-      function closeTimerPopover() {
-        timerPopover.classList.remove('is-open');
-        btnToggleTimer.setAttribute('aria-expanded', 'false');
-        timerFloating.classList.remove('is-hidden-by-popover');
+
+      function setTimerSeconds(seconds) {
+        pauseTimer();
+        timerTotalSeconds = seconds;
+        timerRemainingSeconds = seconds;
+        renderTimer();
       }
+
+      function positionSequencePopovers() {
+        if (!seqTopbar) return;
+        const rect = seqTopbar.getBoundingClientRect();
+        const topPx = Math.max(48, Math.round(rect.bottom + 8)) + 'px';
+        if (timerPopover) timerPopover.style.top = topPx;
+        if (shortcutsPopover) shortcutsPopover.style.top = topPx;
+        if (timerFloating) timerFloating.style.top = topPx;
+      }
+
+      function openTimerPopover() {
+        closeShortcutsPopover();
+        positionSequencePopovers();
+        if (timerPopover) timerPopover.classList.add('is-open');
+        if (btnToggleTimer) btnToggleTimer.setAttribute('aria-expanded', 'true');
+        if (timerFloating) timerFloating.classList.add('is-hidden-by-popover');
+      }
+
+      function closeTimerPopover() {
+        if (timerPopover) timerPopover.classList.remove('is-open');
+        if (btnToggleTimer) btnToggleTimer.setAttribute('aria-expanded', 'false');
+        if (timerFloating) timerFloating.classList.remove('is-hidden-by-popover');
+      }
+
+      function openShortcutsPopover() {
+        closeTimerPopover();
+        positionSequencePopovers();
+        if (shortcutsPopover) shortcutsPopover.classList.add('is-open');
+        if (btnToggleShortcuts) btnToggleShortcuts.setAttribute('aria-expanded', 'true');
+      }
+
       function closeShortcutsPopover() {
-        shortcutsPopover.classList.remove('is-open');
-        btnToggleShortcuts.setAttribute('aria-expanded', 'false');
+        if (shortcutsPopover) shortcutsPopover.classList.remove('is-open');
+        if (btnToggleShortcuts) btnToggleShortcuts.setAttribute('aria-expanded', 'false');
       }
 
       /* ----------------------------------------------------------------------
-         9. ÉTAPE 9 (SOUS-ONGLETS F2 & 6 LEVIERS) + LIGHTBOX
+         8. TIROIR NOTE FORMATEUR & VISIONNEUSE LIGHTBOX
          ---------------------------------------------------------------------- */
-      function selectStep9Tab(tabKey) {
-        const valid = ['correction', 'leviers', 'dossier'];
-        if (valid.indexOf(tabKey) === -1) tabKey = 'correction';
-        pauseAllMedia();
-
-        document.querySelectorAll('.step9-tabs [data-step9-tab]').forEach(function (btn) {
-          const active = btn.getAttribute('data-step9-tab') === tabKey;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-selected', String(active));
-          btn.setAttribute('tabindex', active ? '0' : '-1');
-        });
-        valid.forEach(function (k) {
-          const panel = document.getElementById('panel-step9-' + k);
-          if (panel) panel.classList.toggle('is-active', k === tabKey);
-        });
-        scrollToTopInstant();
+      function updateTrainerDrawerContent() {
+        if (drawerStepTitle) {
+          drawerStepTitle.textContent = 'Note formateur — Étape ' + currentStep + ' / ' + TOTAL_STEPS;
+        }
+        if (drawerBody) {
+          drawerBody.innerHTML = TRAINER_NOTES[currentStep] || '<p>Aucune note spécifique pour cette étape.</p>';
+        }
       }
 
-      const leverSchemaView = document.getElementById('lever-schema-view');
-      const leverDetailView = document.getElementById('lever-detail-view');
-      const leverDetailTitle = document.getElementById('lever-detail-title');
-      const leverDetailDesc = document.getElementById('lever-detail-desc');
-      const leverDetailList = document.getElementById('lever-detail-list');
-
-      function selectLever(key) {
-        const data = LEVERS_DATA[key];
-        document.querySelectorAll('.lever-btn').forEach(function (b, idx) {
-          const active = b.getAttribute('data-lever') === key;
-          b.classList.toggle('is-selected', active);
-          b.setAttribute('aria-selected', String(active));
-          b.setAttribute('tabindex', active || (!key && idx === 0) ? '0' : '-1');
-        });
-        if (!data) {
-          leverSchemaView.style.display = 'block';
-          leverDetailView.style.display = 'none';
-          leverDetailView.removeAttribute('data-active-lever');
-          return;
+      function openDrawer() {
+        lastFocusedElement = document.activeElement;
+        updateTrainerDrawerContent();
+        if (drawerBackdrop) drawerBackdrop.classList.add('is-open');
+        if (trainerDrawer) {
+          trainerDrawer.classList.add('is-open');
+          trainerDrawer.setAttribute('aria-hidden', 'false');
         }
-        leverSchemaView.style.display = 'none';
-        leverDetailView.style.display = 'block';
-        leverDetailView.setAttribute('data-active-lever', key);
-        leverDetailTitle.textContent = data.title;
-        leverDetailDesc.textContent = data.desc;
-        leverDetailList.innerHTML = data.questions.map(function (q) { return '<li>' + q + '</li>'; }).join('');
+        if (btnToggleDrawer) btnToggleDrawer.setAttribute('aria-expanded', 'true');
+        const closeBtn = document.getElementById('btn-close-drawer');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        if (drawerBackdrop) drawerBackdrop.classList.remove('is-open');
+        if (trainerDrawer) {
+          trainerDrawer.classList.remove('is-open');
+          trainerDrawer.setAttribute('aria-hidden', 'true');
+        }
+        if (btnToggleDrawer) btnToggleDrawer.setAttribute('aria-expanded', 'false');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
       }
 
       function openLightbox(src, title) {
-        lastFocusedBeforeLightbox = document.activeElement;
+        if (!lightbox || !lightboxImg) return;
+        lastFocusedElement = document.activeElement;
         lightboxImg.src = src;
         lightboxImg.alt = title || 'Aperçu plein écran';
-        lightboxTitle.textContent = title || 'Aperçu plein écran';
+        if (lightboxTitle) lightboxTitle.textContent = title || 'Aperçu plein écran';
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
-        btnCloseLightbox.focus();
+        const closeBtn = document.getElementById('btn-close-lightbox');
+        if (closeBtn) closeBtn.focus();
       }
+
       function closeLightbox() {
-        if (!lightbox.classList.contains('is-open')) return;
+        if (!lightbox) return;
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
-        lightboxImg.src = '';
-        if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
-          lastFocusedBeforeLightbox.focus();
+        if (lightboxImg) lightboxImg.src = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
         }
       }
 
       /* ----------------------------------------------------------------------
-         10. GÉNÉRATEUR PDF NATIF (HORS LIGNE), CONSULTATION & IMPRESSION A4
+         9. IMPRESSION SOBRE A4, GÉNÉRATEUR PDF NATIF (%PDF-1.4) & VISIONNEUSE
          ---------------------------------------------------------------------- */
-      const PRINT_TITLES = {
-        prep: 'Conducteur_Pedagogique_IA_ou_IA_pas',
-        enquete: 'Feuille_Enquete_Cooperative_IA_ou_IA_pas',
-        memo: 'Fiche_Memo_Reflexes_IA_ou_IA_pas',
-        corpus: 'Atelier_Fake_News_Guide_A4',
-        sienna: 'Affaire_Sienna_Rose_Enquete_OSINT_REFEMI',
-        article: 'Evolution_Deepfakes_2017_2026_REFEMI'
+      const DOC_CONFIG = {
+        enquete: {
+          title: 'Feuille d’enquête coopérative (Étape 7)',
+          filename: 'Fiche_Table_Enquete_IA_ou_IA_pas.pdf',
+          pdfPath: 'docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf',
+          sourceId: 'print-sheet-enquete',
+          printClass: 'print-enquete'
+        },
+        memo: {
+          title: 'Fiche mémo des réflexes (Étape 8 & Étape 10)',
+          filename: 'Fiche_Table_Enquete_IA_ou_IA-pas.pdf',
+          pdfPath: 'docs/Fiche_Table_Enquete_IA_ou_IA-pas.pdf',
+          sourceId: 'print-sheet-memo',
+          printClass: 'print-memo'
+        },
+        prep: {
+          title: 'Conducteur pédagogique minuté (11 étapes — 50 min)',
+          filename: 'Conducteur_Pedagogique_IA_ou_IA_pas.pdf',
+          pdfPath: null,
+          sourceId: 'print-sheet-prep',
+          printClass: 'print-prep'
+        },
+        corpus: {
+          title: 'Atelier Fake News — Corpus (Photos & Articles)',
+          filename: 'Atelier Fake news - Corpus.pdf',
+          pdfPath: 'docs/Atelier Fake news - Corpus.pdf',
+          sourceId: 'print-sheet-corpus',
+          printClass: 'print-corpus'
+        },
+        article: {
+          title: 'Dix ans d’évolution des deepfakes (2017–2026)',
+          filename: 'Evolution_Deepfakes_2017_2026_REFEMI.pdf',
+          pdfPath: null,
+          sourceId: 'res-evolution',
+          printClass: 'print-article'
+        },
+        sienna: {
+          title: 'L’affaire Sienna Rose — Enquête OSINT & Streaming',
+          filename: 'Affaire_Sienna_Rose_Enquete_OSINT_REFEMI.pdf',
+          pdfPath: null,
+          sourceId: 'res-sienna',
+          printClass: 'print-sienna'
+        }
       };
 
-      const DOC_PREVIEW_CONFIG = {
-        prep: { title: 'Conducteur pédagogique minuté (11 étapes — 50 min)', sheetId: 'print-sheet-prep', printKind: 'prep', generatedPdf: true },
-        enquete: { title: 'Feuille d’enquête coopérative (Étape 7)', pdfUrl: 'docs/Fiche_Table_Enquete_IA_ou_IA_pas.pdf', downloadName: 'Fiche_Table_Enquete_IA_ou_IA_pas.pdf', printKind: 'enquete' },
-        memo: { title: 'Fiche mémo des réflexes — Détecter un contenu IA', sheetId: 'print-sheet-memo', printKind: 'memo', generatedPdf: true },
-        corpus: { title: 'Corpus PDF — Atelier Fake news (photos & articles)', pdfUrl: 'docs/Atelier%20Fake%20news%20-%20Corpus.pdf', downloadName: 'Atelier Fake news - Corpus.pdf', printKind: 'corpus' },
-        sienna: { title: 'L’affaire Sienna Rose : anatomie d’une chanteuse fantôme à l’ère des algorithmes', sourceElId: 'res-sienna', printKind: 'sienna', generatedPdf: true },
-        article: { title: 'Des fausses informations aux hypertrucages (2017–2026)', sourceElId: 'res-evolution', printKind: 'article', generatedPdf: true }
-      };
+      function triggerPrint(docType) {
+        const cfg = DOC_CONFIG[docType];
+        if (!cfg) return;
+        const originalTitle = document.title;
+        document.body.classList.add(cfg.printClass);
+        document.title = cfg.filename.replace(/\.pdf$/i, '');
 
-      const WINANSI_SPECIALS = {
-        0x20AC: 128, 0x201A: 130, 0x0192: 131, 0x201E: 132, 0x2026: 133,
-        0x2020: 134, 0x2021: 135, 0x02C6: 136, 0x2030: 137, 0x0160: 138,
-        0x2039: 139, 0x0152: 140, 0x017D: 142, 0x2018: 145, 0x2019: 146,
-        0x201C: 147, 0x201D: 148, 0x2022: 149, 0x2013: 150, 0x2014: 151,
-        0x02DC: 152, 0x2122: 153, 0x0161: 154, 0x203A: 155, 0x0153: 156,
-        0x017E: 158, 0x0178: 159
-      };
+        function cleanupPrint() {
+          document.body.classList.remove(cfg.printClass);
+          document.title = originalTitle;
+          window.removeEventListener('afterprint', cleanupPrint);
+        }
 
-      function encodePdfWinAnsi(str) {
-        const cleaned = String(str || '').replace(/\u00A0/g, ' ').replace(/[\r\n\t]+/g, ' ');
-        let out = '';
-        for (let i = 0; i < cleaned.length; i++) {
-          const code = cleaned.charCodeAt(i);
-          if (code === 40 || code === 41 || code === 92) {
-            out += '\\' + cleaned[i];
-          } else if (code >= 32 && code <= 126) {
-            out += cleaned[i];
-          } else if (code >= 160 && code <= 255) {
-            out += '\\' + code.toString(8).padStart(3, '0');
-          } else if (WINANSI_SPECIALS[code]) {
-            out += '\\' + WINANSI_SPECIALS[code].toString(8).padStart(3, '0');
+        window.addEventListener('afterprint', cleanupPrint);
+        window.print();
+        window.setTimeout(cleanupPrint, 1500);
+      }
+
+      function encodeWinAnsi(str) {
+        const winAnsiMap = {
+          0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85,
+          0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A,
+          0x2039: 0x8B, 0x0152: 0x8C, 0x017D: 0x8E, 0x2018: 0x91, 0x2019: 0x92,
+          0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97,
+          0x02DC: 0x98, 0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B, 0x0153: 0x9C,
+          0x017E: 0x9E, 0x0178: 0x9F
+        };
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          const code = str.charCodeAt(i);
+          if (code === 0x09 || code === 0x0A || code === 0x0D) {
+            bytes.push(0x20);
+          } else if (code >= 0x20 && code <= 0x7E) {
+            bytes.push(code);
+          } else if (code >= 0xA0 && code <= 0xFF) {
+            bytes.push(code);
+          } else if (winAnsiMap[code] !== undefined) {
+            bytes.push(winAnsiMap[code]);
           } else {
-            out += '?';
+            bytes.push(0x3F);
+          }
+        }
+        return new Uint8Array(bytes);
+      }
+
+      function escapePdfBytes(bytes) {
+        let out = '';
+        for (let i = 0; i < bytes.length; i++) {
+          const b = bytes[i];
+          if (b === 0x28 || b === 0x29 || b === 0x5C) {
+            out += '\\' + String.fromCharCode(b);
+          } else if (b >= 0x20 && b <= 0x7E) {
+            out += String.fromCharCode(b);
+          } else {
+            out += '\\' + b.toString(8).padStart(3, '0');
           }
         }
         return out;
       }
 
       function wrapPdfText(text, maxChars) {
-        const normalized = String(text || '').replace(/\s+/g, ' ').trim();
-        if (!normalized) return [];
-        const words = normalized.split(' ');
+        const clean = text.replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        const words = clean.split(' ');
         const lines = [];
         let current = '';
 
-        for (let i = 0; i < words.length; i++) {
-          let word = words[i];
-          while (word.length > maxChars) {
+        words.forEach(function (word) {
+          if (word.length > maxChars) {
             if (current) {
               lines.push(current);
               current = '';
             }
-            lines.push(word.slice(0, maxChars));
-            word = word.slice(maxChars);
+            for (let i = 0; i < word.length; i += maxChars) {
+              lines.push(word.slice(i, i + maxChars));
+            }
+            return;
           }
-          if (!word) continue;
           if (!current) {
             current = word;
           } else if (current.length + 1 + word.length <= maxChars) {
@@ -3405,7 +3792,7 @@
             lines.push(current);
             current = word;
           }
-        }
+        });
         if (current) lines.push(current);
         return lines;
       }
@@ -3413,402 +3800,376 @@
       function extractStructuredLines(containerEl) {
         const blocks = [];
         if (!containerEl) return blocks;
-
-        const nodes = containerEl.querySelectorAll('h1, h2, h3, h4, p, li, tr, .print-lines');
+        const nodes = containerEl.querySelectorAll('h1, h2, h3, h4, p, li, tr');
         nodes.forEach(function (node) {
           if (node.closest('.no-print')) return;
-          if (node.classList.contains('print-lines')) {
-            blocks.push({ kind: 'line', text: '________________________________________________________________________' });
-            return;
-          }
-          const tag = node.tagName;
-          if (tag === 'TR') {
-            const cells = Array.from(node.querySelectorAll('th, td')).map(function (c) {
+          const tag = node.tagName.toLowerCase();
+          let text = '';
+          if (tag === 'tr') {
+            const cells = Array.prototype.slice.call(node.children).map(function (c) {
               return c.textContent.replace(/\s+/g, ' ').trim();
-            }).filter(Boolean);
-            if (cells.length) {
-              const isHead = Boolean(node.querySelector('th'));
-              blocks.push({ kind: isHead ? 'h3' : 'row', text: cells.join(' | ') });
-            }
-            return;
+            });
+            text = cells.join(' | ');
+          } else if (tag === 'li') {
+            text = '• ' + node.textContent.replace(/\s+/g, ' ').trim();
+          } else {
+            text = node.textContent.replace(/\s+/g, ' ').trim();
           }
-          const txt = node.textContent.replace(/\s+/g, ' ').trim();
-          if (!txt) return;
-          if (tag === 'H1') blocks.push({ kind: 'h1', text: txt });
-          else if (tag === 'H2') blocks.push({ kind: 'h2', text: txt });
-          else if (tag === 'H3') blocks.push({ kind: 'h3', text: txt });
-          else if (tag === 'H4') blocks.push({ kind: 'h4', text: txt });
-          else if (tag === 'LI') blocks.push({ kind: 'li', text: '• ' + txt });
-          else blocks.push({ kind: 'p', text: txt });
+          if (!text) return;
+
+          if (tag === 'h1' || tag === 'h2') {
+            blocks.push({ kind: 'h1', text: text });
+          } else if (tag === 'h3' || tag === 'h4') {
+            blocks.push({ kind: 'h2', text: text });
+          } else {
+            blocks.push({ kind: 'body', text: text });
+          }
         });
         return blocks;
       }
 
-      function buildPdfBlobFromElement(containerEl, fallbackTitle) {
+      function buildPdfBlobFromElement(containerEl, docTitle) {
         const blocks = extractStructuredLines(containerEl);
-        if (!blocks.length && fallbackTitle) {
-          blocks.push({ kind: 'h1', text: fallbackTitle });
-        }
-
         const pageWidth = 595;
         const pageHeight = 842;
-        const marginLeft = 48;
-        const marginTop = 54;
-        const marginBottom = 52;
-        const pages = [];
-        let ops = [];
-        let y = pageHeight - marginTop;
+        const marginX = 48;
+        const topY = 785;
+        const bottomY = 54;
 
-        function startNewPage() {
-          if (ops.length) pages.push(ops.join('\n'));
-          ops = [];
-          y = pageHeight - marginTop;
-        }
+        const pages = [[]];
+        let y = topY;
 
-        blocks.forEach(function (blk) {
-          let font = 'F1';
-          let size = 10;
-          let maxChars = 84;
-          let lineHeight = 14;
-          let spaceBefore = 0;
-          let spaceAfter = 4;
-
-          if (blk.kind === 'h1') {
-            font = 'F2'; size = 15; maxChars = 54; lineHeight = 20; spaceBefore = 2; spaceAfter = 8;
-          } else if (blk.kind === 'h2') {
-            font = 'F2'; size = 12; maxChars = 68; lineHeight = 17; spaceBefore = 8; spaceAfter = 5;
-          } else if (blk.kind === 'h3' || blk.kind === 'h4') {
-            font = 'F2'; size = 10.5; maxChars = 76; lineHeight = 15; spaceBefore = 6; spaceAfter = 4;
-          } else if (blk.kind === 'li' || blk.kind === 'row') {
-            font = 'F1'; size = 9.5; maxChars = 86; lineHeight = 13.5; spaceBefore = 0; spaceAfter = 3;
-          } else if (blk.kind === 'line') {
-            font = 'F1'; size = 10; maxChars = 84; lineHeight = 18; spaceBefore = 2; spaceAfter = 4;
+        function pushLine(text, font, size, leading, spaceBefore) {
+          if (spaceBefore) y -= spaceBefore;
+          if (y - leading < bottomY) {
+            pages.push([]);
+            y = topY;
           }
-
-          y -= spaceBefore;
-          const wrapped = wrapPdfText(blk.text, maxChars);
-          wrapped.forEach(function (lineStr) {
-            if (y - lineHeight < marginBottom) {
-              startNewPage();
-            }
-            ops.push('BT /' + font + ' ' + size + ' Tf ' + marginLeft + ' ' + y.toFixed(1) + ' Td (' + encodePdfWinAnsi(lineStr) + ') Tj ET');
-            y -= lineHeight;
-          });
-          y -= spaceAfter;
-        });
-
-        if (ops.length) pages.push(ops.join('\n'));
-        if (!pages.length) pages.push('BT /F1 11 Tf 48 780 Td (Document REFEMI / OIF) Tj ET');
-
-        // Construction des objets PDF 1.4
-        const objects = [];
-        function addObj(content) {
-          objects.push(content);
-          return objects.length;
+          pages[pages.length - 1].push({ text: text, font: font, size: size, y: y });
+          y -= leading;
         }
 
-        const catalogId = addObj('');
-        const pagesId = addObj('');
-        const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-        const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+        wrapPdfText(docTitle, 62).forEach(function (line, idx) {
+          pushLine(line, 'F2', 14, 18, idx === 0 ? 0 : 0);
+        });
+        pushLine('REFEMI • Organisation internationale de la Francophonie (OIF) — FORFOR 2026', 'F1', 8.5, 14, 2);
 
-        const pageIds = [];
-        pages.forEach(function (streamContent, idx) {
-          const footerText = 'Enquete : IA ou IA pas ? — REFEMI / OIF — Page ' + (idx + 1) + ' / ' + pages.length;
-          const fullStream = streamContent + '\nBT /F1 8 Tf ' + marginLeft + ' 28 Td (' + encodePdfWinAnsi(footerText) + ') Tj ET';
-          const contentId = addObj('<< /Length ' + fullStream.length + ' >>\nstream\n' + fullStream + '\nendstream');
-          const pageId = addObj(
-            '<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] ' +
-            '/Resources << /Font << /F1 ' + fontRegularId + ' 0 R /F2 ' + fontBoldId + ' 0 R >> >> ' +
-            '/Contents ' + contentId + ' 0 R >>'
-          );
-          pageIds.push(pageId);
+        blocks.forEach(function (block) {
+          if (block.kind === 'h1') {
+            wrapPdfText(block.text, 66).forEach(function (line, idx) {
+              pushLine(line, 'F2', 12, 16, idx === 0 ? 8 : 0);
+            });
+          } else if (block.kind === 'h2') {
+            wrapPdfText(block.text, 72).forEach(function (line, idx) {
+              pushLine(line, 'F2', 10.5, 14, idx === 0 ? 6 : 0);
+            });
+          } else {
+            wrapPdfText(block.text, 86).forEach(function (line) {
+              pushLine(line, 'F1', 9.5, 13, 0);
+            });
+            y -= 3;
+          }
         });
 
-        objects[catalogId - 1] = '<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>';
-        objects[pagesId - 1] = '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>';
+        const totalPages = pages.length;
+        const objects = [];
+        objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+        objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+        objects[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+
+        const pageObjIds = [];
+        let nextObjId = 5;
+
+        pages.forEach(function (pageLines, pageIndex) {
+          const pageId = nextObjId++;
+          const contentId = nextObjId++;
+          pageObjIds.push(pageId);
+
+          let stream = 'BT\n';
+          pageLines.forEach(function (item) {
+            const encoded = escapePdfBytes(encodeWinAnsi(item.text));
+            stream += '/' + item.font + ' ' + item.size + ' Tf\n';
+            stream += '1 0 0 1 ' + marginX + ' ' + item.y.toFixed(1) + ' Tm\n';
+            stream += '(' + encoded + ') Tj\n';
+          });
+          const footerText = escapePdfBytes(encodeWinAnsi('Enquête : IA ou IA pas ? — Page ' + (pageIndex + 1) + ' / ' + totalPages));
+          stream += '/F1 8 Tf\n1 0 0 1 ' + marginX + ' 32 Tm\n(' + footerText + ') Tj\n';
+          stream += 'ET';
+
+          const streamBytes = encodeWinAnsi(stream);
+          objects[contentId] = '<< /Length ' + streamBytes.length + ' >>\nstream\n' + stream + '\nendstream';
+          objects[pageId] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentId + ' 0 R >>';
+        });
+
+        objects[2] = '<< /Type /Pages /Kids [' + pageObjIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageObjIds.length + ' >>';
 
         let pdf = '%PDF-1.4\n';
         const offsets = [0];
-        for (let i = 0; i < objects.length; i++) {
-          offsets.push(pdf.length);
-          pdf += (i + 1) + ' 0 obj\n' + objects[i] + '\nendobj\n';
+        for (let i = 1; i < objects.length; i++) {
+          offsets[i] = pdf.length;
+          pdf += i + ' 0 obj\n' + objects[i] + '\nendobj\n';
         }
-        const xrefStart = pdf.length;
-        pdf += 'xref\n0 ' + (objects.length + 1) + '\n';
+        const xrefOffset = pdf.length;
+        pdf += 'xref\n0 ' + objects.length + '\n';
         pdf += '0000000000 65535 f \n';
-        for (let j = 1; j < offsets.length; j++) {
-          pdf += String(offsets[j]).padStart(10, '0') + ' 00000 n \n';
+        for (let i = 1; i < objects.length; i++) {
+          pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
         }
-        pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root ' + catalogId + ' 0 R >>\n';
-        pdf += 'startxref\n' + xrefStart + '\n%%EOF';
+        pdf += 'trailer\n<< /Size ' + objects.length + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
 
-        return new Blob([pdf], { type: 'application/pdf' });
+        return new Blob([encodeWinAnsi(pdf)], { type: 'application/pdf' });
       }
 
-      function downloadGeneratedPdf(key) {
-        const cfg = DOC_PREVIEW_CONFIG[key];
+      function downloadGeneratedPdf(docType) {
+        const cfg = DOC_CONFIG[docType];
         if (!cfg) return;
-        const sourceId = cfg.sheetId || cfg.sourceElId;
-        const sourceEl = sourceId ? document.getElementById(sourceId) : null;
-        const filename = (PRINT_TITLES[key] || 'Document_REFEMI') + '.pdf';
+        const sourceEl = document.getElementById(cfg.sourceId);
+        if (!sourceEl) return;
+
         const blob = buildPdfBlobFromElement(sourceEl, cfg.title);
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        showToast('PDF téléchargé : ' + filename);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = cfg.filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 4000);
+        showToast('PDF téléchargé : ' + cfg.filename);
       }
 
-      function openDocModal(key) {
-        const cfg = DOC_PREVIEW_CONFIG[key];
-        if (!cfg) return;
-        lastFocusedBeforeDocModal = document.activeElement;
-        currentDocModalKey = key;
-        currentDocModalPrintKind = cfg.printKind || key;
-        docModalTitle.textContent = cfg.title;
-        docModalBody.innerHTML = '';
+      function openDocModal(docType) {
+        const cfg = DOC_CONFIG[docType];
+        if (!cfg || !docModal || !docModalBody) return;
 
-        if (cfg.pdfUrl) {
-          btnDocModalDownload.style.display = 'none';
-          btnDocModalDownloadLink.style.display = 'inline-flex';
-          btnDocModalDownloadLink.setAttribute('href', cfg.pdfUrl);
-          btnDocModalDownloadLink.setAttribute('download', cfg.downloadName || 'document.pdf');
-          btnDocModalOpen.style.display = 'inline-flex';
-          btnDocModalOpen.setAttribute('href', cfg.pdfUrl);
+        lastFocusedElement = document.activeElement;
+        activeModalDocType = docType;
+        if (docModalTitle) docModalTitle.textContent = cfg.title;
 
-          const iframe = document.createElement('iframe');
-          iframe.className = 'doc-pdf-embed';
-          iframe.src = cfg.pdfUrl;
-          iframe.title = cfg.title;
-          docModalBody.appendChild(iframe);
+        if (cfg.pdfPath) {
+          if (btnDocModalDownload) btnDocModalDownload.style.display = 'none';
+          if (btnDocModalDownloadLink) {
+            btnDocModalDownloadLink.style.display = 'inline-flex';
+            btnDocModalDownloadLink.href = cfg.pdfPath;
+            btnDocModalDownloadLink.setAttribute('download', cfg.filename);
+          }
+          if (btnDocModalOpen) {
+            btnDocModalOpen.style.display = 'inline-flex';
+            btnDocModalOpen.href = cfg.pdfPath;
+          }
+          docModalBody.innerHTML =
+            '<iframe class="doc-pdf-embed" src="' + cfg.pdfPath + '" title="' + cfg.title + '"></iframe>' +
+            '<p class="mt-sm mb-0 text-xs text-muted">Si l’aperçu PDF intégré ne s’affiche pas sur votre navigateur, utilisez <strong>Télécharger le PDF</strong> ou <strong>Imprimer une version sobre A4</strong> ci-dessus.</p>';
         } else {
-          btnDocModalDownload.style.display = 'inline-flex';
-          btnDocModalDownloadLink.style.display = 'none';
-          btnDocModalOpen.style.display = 'none';
+          if (btnDocModalDownload) btnDocModalDownload.style.display = 'inline-flex';
+          if (btnDocModalDownloadLink) btnDocModalDownloadLink.style.display = 'none';
+          if (btnDocModalOpen) btnDocModalOpen.style.display = 'none';
 
-          const sourceId = cfg.sheetId || cfg.sourceElId;
-          const sourceEl = sourceId ? document.getElementById(sourceId) : null;
-          const paper = document.createElement('div');
-          paper.className = 'doc-preview-paper';
+          const sourceEl = document.getElementById(cfg.sourceId);
           if (sourceEl) {
             const clone = sourceEl.cloneNode(true);
-            clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
-            clone.querySelectorAll('.no-print').forEach(function (n) { n.remove(); });
-            paper.innerHTML = clone.innerHTML;
-          } else {
-            paper.innerHTML = '<p>Aperçu indisponible.</p>';
+            clone.removeAttribute('id');
+            clone.querySelectorAll('[id]').forEach(function (node) {
+              node.removeAttribute('id');
+            });
+            clone.querySelectorAll('.no-print').forEach(function (node) {
+              node.remove();
+            });
+            docModalBody.innerHTML = '<div class="doc-preview-paper">' + clone.innerHTML + '</div>';
           }
-          docModalBody.appendChild(paper);
         }
 
         docModal.classList.add('is-open');
         docModal.setAttribute('aria-hidden', 'false');
-        btnCloseDocModal.focus();
+        const closeBtn = document.getElementById('btn-close-doc-modal');
+        if (closeBtn) closeBtn.focus();
       }
 
       function closeDocModal() {
-        if (!docModal.classList.contains('is-open')) return;
+        if (!docModal) return;
         docModal.classList.remove('is-open');
         docModal.setAttribute('aria-hidden', 'true');
-        docModalBody.innerHTML = '';
-        if (lastFocusedBeforeDocModal && typeof lastFocusedBeforeDocModal.focus === 'function') {
-          lastFocusedBeforeDocModal.focus();
+        if (docModalBody) docModalBody.innerHTML = '';
+        activeModalDocType = null;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
         }
       }
 
-      function printTemplate(kind) {
-        closeDocModal();
-        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-sienna', 'print-article');
-        document.body.classList.add('print-' + kind);
-        if (PRINT_TITLES[kind]) document.title = PRINT_TITLES[kind];
-        window.print();
-      }
-
-      window.addEventListener('afterprint', function () {
-        document.body.classList.remove('print-prep', 'print-enquete', 'print-memo', 'print-corpus', 'print-sienna', 'print-article');
-        document.title = DEFAULT_DOC_TITLE;
-      });
-
-      // Téléchargement intelligent d'archives ZIP et de PDF statiques (gère file://, variantes de casse Linux et alerte si absent sur GitHub)
-      function triggerFileDownloadWithFallback(candidates, downloadFilename, labelForToast) {
+      function handleAssetDownload(anchorEl, candidates, fallbackMsg) {
         if (window.location.protocol === 'file:') {
-          showToast('Téléchargement lancé : ' + downloadFilename);
-          return false;
+          showToast('Téléchargement lancé : ' + (anchorEl.getAttribute('download') || 'fichier'));
+          return;
         }
-        (async function () {
-          for (let i = 0; i < candidates.length; i++) {
-            const candidate = candidates[i];
-            try {
-              const res = await fetch(candidate, { method: 'HEAD' });
-              if (res.ok) {
-                const a = document.createElement('a');
-                a.href = candidate;
-                a.setAttribute('download', downloadFilename);
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                showToast('Téléchargement lancé : ' + downloadFilename);
-                return;
-              }
-            } catch (err) { /* Tester le candidat suivant */ }
+
+        let index = 0;
+        function tryNext() {
+          if (index >= candidates.length) {
+            showToast(fallbackMsg);
+            return;
           }
-          showToast('Fichier introuvable sur le serveur (' + labelForToast + '). Vérifiez le dossier sur GitHub (limite 100 Mo).');
-        })();
-        return true;
+          const candidate = candidates[index++];
+          fetch(candidate, { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                const temp = document.createElement('a');
+                temp.href = candidate;
+                temp.download = anchorEl.getAttribute('download') || candidate.split('/').pop();
+                document.body.appendChild(temp);
+                temp.click();
+                document.body.removeChild(temp);
+                showToast('Téléchargement lancé : ' + temp.download);
+              } else {
+                tryNext();
+              }
+            })
+            .catch(function () {
+              tryNext();
+            });
+        }
+        tryNext();
       }
 
       /* ----------------------------------------------------------------------
-         11. ÉCOUTEURS D'ÉVÉNEMENTS & ACCESSIBILITÉ CLAVIER
+         10. DÉLÉGATION D'ÉVÉNEMENTS, CLAVIER & BALAYAGE TACTILE
          ---------------------------------------------------------------------- */
       document.addEventListener('click', function (e) {
-        // Téléchargement du kit hors-ligne (.zip)
-        const zipLink = e.target.closest('[data-download-zip]');
-        if (zipLink) {
-          const href = zipLink.getAttribute('href') || 'telechargements/kit-ia-ou-ia-pas.zip';
-          const fname = zipLink.getAttribute('download') || 'kit-ia-ou-ia-pas.zip';
-          const intercepted = triggerFileDownloadWithFallback(
-            [href, 'Telechargements/kit-ia-ou-ia-pas.zip', 'telechargements/Kit-ia-ou-ia-pas.zip'],
-            fname,
-            'telechargements/' + fname
-          );
-          if (intercepted) e.preventDefault();
-          return;
-        }
-
-        // Téléchargement direct des fiches PDF originales du dossier docs/
-        const directPdfLink = e.target.closest('[data-download-direct-pdf]');
-        if (directPdfLink) {
-          const href = directPdfLink.getAttribute('href') || '';
-          const fname = directPdfLink.getAttribute('download') || 'document.pdf';
-          const altHref = href.replace(/^docs\//, 'Docs/');
-          const intercepted = triggerFileDownloadWithFallback(
-            [href, altHref],
-            fname,
-            fname
-          );
-          if (intercepted) e.preventDefault();
-          return;
-        }
-
-        // Fermeture des popovers sur clic extérieur
-        if (timerPopover.classList.contains('is-open') &&
-            !timerPopover.contains(e.target) &&
-            !btnToggleTimer.contains(e.target) &&
-            !timerFloating.contains(e.target)) {
-          closeTimerPopover();
-        }
-        if (shortcutsPopover.classList.contains('is-open') &&
-            !shortcutsPopover.contains(e.target) &&
-            !btnToggleShortcuts.contains(e.target)) {
-          closeShortcutsPopover();
-        }
-
-        // Navigation entre vues
-        const navEl = e.target.closest('[data-nav]');
-        if (navEl) {
-          e.preventDefault();
-          showView(navEl.getAttribute('data-nav'));
-          return;
-        }
-
-        // Saut vers ancre interne inter-vues
-        const jumpEl = e.target.closest('[data-jump-anchor]');
-        if (jumpEl) {
-          e.preventDefault();
-          jumpToAnchor(jumpEl.getAttribute('data-jump-anchor'));
-          return;
-        }
-
-        // Liens internes de la barre d'ancres sticky
-        const anchorPill = e.target.closest('.anchor-nav a[href^="#"]');
-        if (anchorPill && !anchorPill.hasAttribute('data-jump-anchor')) {
-          const targetId = anchorPill.getAttribute('href').slice(1);
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            pushHistoryHash(targetId);
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Fermeture popovers minuteur / raccourcis au clic extérieur
+        if (timerPopover && timerPopover.classList.contains('is-open')) {
+          if (!timerPopover.contains(e.target) && !e.target.closest('#btn-toggle-timer') && !e.target.closest('#timer-floating')) {
+            closeTimerPopover();
           }
+        }
+        if (shortcutsPopover && shortcutsPopover.classList.contains('is-open')) {
+          if (!shortcutsPopover.contains(e.target) && !e.target.closest('#btn-toggle-shortcuts')) {
+            closeShortcutsPopover();
+          }
+        }
+
+        // Navigation principale entre vues
+        const navTrigger = e.target.closest('[data-nav]');
+        if (navTrigger) {
+          e.preventDefault();
+          showView(navTrigger.getAttribute('data-nav'));
           return;
         }
 
-        // Boutons lecture vidéo explicites
+        // Saut vers ancre interne (y compris inter-vues)
+        const jumpTrigger = e.target.closest('[data-jump-anchor]');
+        if (jumpTrigger) {
+          e.preventDefault();
+          jumpToAnchor(jumpTrigger.getAttribute('data-jump-anchor'));
+          return;
+        }
+
+        // Bouton lancer / pause vidéo
         const playVideoBtn = e.target.closest('[data-play-video]');
         if (playVideoBtn) {
-          const box = playVideoBtn.closest('[data-media-box]');
-          const video = box ? box.querySelector('video') : null;
-          if (video) {
-            if (video.paused || video.ended) {
-              pauseAllMedia();
-              video.play().catch(function () {
-                if (video.error) box.classList.add('is-missing');
-              });
-            } else {
-              video.pause();
+          toggleVideoPlayback(playVideoBtn);
+          return;
+        }
+
+        // Compteurs de spatialisation (étapes 1 à 4)
+        const voteBtn = e.target.closest('[data-vote-delta]');
+        if (voteBtn) {
+          const tracker = voteBtn.closest('[data-vote-media]');
+          if (tracker) {
+            const mediaKey = tracker.getAttribute('data-vote-media');
+            const side = voteBtn.getAttribute('data-vote-side');
+            const delta = Number(voteBtn.getAttribute('data-vote-delta')) || 0;
+            if (spatialVotes[mediaKey] && spatialVotes[mediaKey][side] !== undefined) {
+              spatialVotes[mediaKey][side] = Math.max(0, spatialVotes[mediaKey][side] + delta);
+              renderVotes();
             }
           }
           return;
         }
 
-        // Relevé de spatialisation (F3)
-        const voteBtn = e.target.closest('[data-vote-delta]');
-        if (voteBtn) {
-          const tracker = voteBtn.closest('[data-vote-media]');
-          if (!tracker) return;
-          const mediaKey = tracker.getAttribute('data-vote-media');
-          const side = voteBtn.getAttribute('data-vote-side');
-          const delta = Number(voteBtn.getAttribute('data-vote-delta')) || 0;
-          if (!spatialVotes[mediaKey]) spatialVotes[mediaKey] = { humain: 0, ia: 0 };
-          spatialVotes[mediaKey][side] = Math.max(0, (spatialVotes[mediaKey][side] || 0) + delta);
-          savePersistedState({ spatialVotes: spatialVotes });
-          renderVotes();
+        // Pastilles d'étape TBI
+        const dotBtn = e.target.closest('[data-go-step]');
+        if (dotBtn) {
+          goToStep(Number(dotBtn.getAttribute('data-go-step')));
           return;
         }
 
-        // Sous-onglets Étape 9 (F2)
+        // Sous-onglets de l'étape 9
         const step9TabBtn = e.target.closest('[data-step9-tab]');
         if (step9TabBtn) {
           selectStep9Tab(step9TabBtn.getAttribute('data-step9-tab'));
           return;
         }
 
-        // 6 leviers WAW Effect
+        // Les 6 leviers interactifs
         const leverBtn = e.target.closest('[data-lever]');
         if (leverBtn) {
-          selectLever(leverBtn.getAttribute('data-lever'));
+          const key = leverBtn.getAttribute('data-lever');
+          const alreadySelected = leverBtn.classList.contains('is-selected');
+          selectLever(alreadySelected ? null : key);
           return;
         }
 
-        // Zoom plein écran Lightbox
+        // Visionneuse plein écran (bouton ou clic direct sur image zoomable)
         const lbBtn = e.target.closest('[data-lightbox]');
         if (lbBtn) {
           openLightbox(lbBtn.getAttribute('data-lightbox'), lbBtn.getAttribute('data-lightbox-title'));
           return;
         }
+        const zoomImg = e.target.closest('[data-zoom-box] img');
+        if (zoomImg) {
+          const zoomBox = zoomImg.closest('[data-zoom-box]');
+          if (zoomBox && !zoomBox.classList.contains('is-fallback')) {
+            const btn = zoomBox.querySelector('[data-lightbox]');
+            openLightbox(zoomImg.getAttribute('src'), btn ? btn.getAttribute('data-lightbox-title') : zoomImg.getAttribute('alt'));
+          }
+          return;
+        }
 
-        // Consultation modale PDF / Document
+        // Ouvrir le PDF / aperçu documentaire
         const previewBtn = e.target.closest('[data-preview-doc]');
         if (previewBtn) {
           openDocModal(previewBtn.getAttribute('data-preview-doc'));
           return;
         }
 
-        // Téléchargement PDF généré nativement
-        const dlPdfBtn = e.target.closest('[data-download-pdf]');
-        if (dlPdfBtn) {
-          downloadGeneratedPdf(dlPdfBtn.getAttribute('data-download-pdf'));
+        // Télécharger le PDF généré nativement
+        const genPdfBtn = e.target.closest('[data-download-pdf]');
+        if (genPdfBtn) {
+          downloadGeneratedPdf(genPdfBtn.getAttribute('data-download-pdf'));
           return;
         }
 
-        // Impression sobre A4
+        // Télécharger un PDF statique du dossier docs/
+        const directPdfLink = e.target.closest('[data-download-direct-pdf]');
+        if (directPdfLink && window.location.protocol !== 'file:') {
+          e.preventDefault();
+          const href = directPdfLink.getAttribute('href');
+          handleAssetDownload(directPdfLink, [href], 'Fichier PDF introuvable sur le serveur (' + href + ').');
+          return;
+        }
+
+        // Télécharger le kit hors-ligne (.zip)
+        const zipLink = e.target.closest('[data-download-zip]');
+        if (zipLink && window.location.protocol !== 'file:') {
+          e.preventDefault();
+          handleAssetDownload(
+            zipLink,
+            [
+              'telechargements/kit-ia-ou-ia-pas.zip',
+              'Telechargements/kit-ia-ou-ia-pas.zip',
+              'telechargements/Kit-ia-ou-ia-pas.zip'
+            ],
+            'Archive ZIP absente sur le serveur (vérifiez telechargements/kit-ia-ou-ia-pas.zip < 100 Mo).'
+          );
+          return;
+        }
+
+        // Imprimer une version sobre A4
         const printBtn = e.target.closest('[data-print]');
         if (printBtn) {
-          printTemplate(printBtn.getAttribute('data-print'));
+          triggerPrint(printBtn.getAttribute('data-print'));
           return;
         }
 
@@ -3819,25 +4180,17 @@
         }
       });
 
-      // Boutons de lancement / reprise de la séquence
-      document.getElementById('btn-launch-seq-top').addEventListener('click', function () {
+      // Boutons de lancement de la séquence (nouvelle séance vierge à chaque démarrage)
+      function startFreshSequence() {
         currentStep = 1;
+        spatialVotes = createDefaultVotes();
+        renderVotes();
+        selectStep9Tab('correction');
+        selectLever(null);
         showView('sequence');
-      });
-      document.getElementById('btn-launch-seq-bottom').addEventListener('click', function () {
-        currentStep = 1;
-        showView('sequence');
-      });
-      btnResumeSeq.addEventListener('click', function () {
-        const targetStep = Number(btnResumeSeq.getAttribute('data-resume-step')) || 1;
-        currentStep = targetStep;
-        showView('sequence');
-      });
-      document.getElementById('btn-restart-seq').addEventListener('click', function () {
-        currentStep = 1;
-        savePersistedState({ currentStep: 1 });
-        showView('sequence');
-      });
+      }
+      document.getElementById('btn-launch-seq-top').addEventListener('click', startFreshSequence);
+      document.getElementById('btn-launch-seq-bottom').addEventListener('click', startFreshSequence);
 
       // Contrôles séquence TBI
       btnPrevStep.addEventListener('click', function () {
@@ -3847,83 +4200,93 @@
         if (currentStep < TOTAL_STEPS) {
           goToStep(currentStep + 1);
         } else {
-          showView('ressources');
+          showView('home');
+          showToast('Séquence terminée !');
         }
       });
-      btnFullscreen.addEventListener('click', toggleFullscreen);
 
-      // Tiroir Note formateur
-      btnToggleDrawer.addEventListener('click', toggleDrawer);
-      btnCloseDrawer.addEventListener('click', closeDrawer);
-      drawerBackdrop.addEventListener('click', closeDrawer);
-
-      // Minuteur & aide raccourcis
-      btnToggleTimer.addEventListener('click', function () {
-        closeShortcutsPopover();
-        updateLayoutOffsets();
-        const willOpen = !timerPopover.classList.contains('is-open');
-        timerPopover.classList.toggle('is-open', willOpen);
-        btnToggleTimer.setAttribute('aria-expanded', String(willOpen));
-        timerFloating.classList.toggle('is-hidden-by-popover', willOpen);
-      });
-      document.getElementById('btn-close-timer').addEventListener('click', closeTimerPopover);
-      timerFloating.addEventListener('click', function () {
-        closeShortcutsPopover();
-        updateLayoutOffsets();
-        timerPopover.classList.add('is-open');
-        btnToggleTimer.setAttribute('aria-expanded', 'true');
-        timerFloating.classList.add('is-hidden-by-popover');
-      });
-      btnTimerStart.addEventListener('click', toggleTimerRun);
-      document.getElementById('btn-timer-reset').addEventListener('click', function () {
-        setTimerSeconds(timerInitialSec);
-      });
-      document.getElementById('btn-launch-1min').addEventListener('click', function () {
-        setTimerSeconds(60);
-        toggleTimerRun();
-        showToast('⏱ Chrono 1 minute lancé !');
-      });
-      btnToggleTimerSound.addEventListener('click', function () {
-        timerSoundEnabled = !timerSoundEnabled;
-        savePersistedState({ timerSoundEnabled: timerSoundEnabled });
-        renderTimerSoundButton();
-      });
-
-      btnToggleShortcuts.addEventListener('click', function () {
-        closeTimerPopover();
-        updateLayoutOffsets();
-        const willOpen = !shortcutsPopover.classList.contains('is-open');
-        shortcutsPopover.classList.toggle('is-open', willOpen);
-        btnToggleShortcuts.setAttribute('aria-expanded', String(willOpen));
-      });
-      document.getElementById('btn-close-shortcuts').addEventListener('click', closeShortcutsPopover);
-
-      // Étape 9 : retour schéma leviers & réinitialisation votes
       document.getElementById('btn-back-schema').addEventListener('click', function () {
         selectLever(null);
       });
+
       document.getElementById('btn-reset-votes').addEventListener('click', function () {
         spatialVotes = createDefaultVotes();
-        savePersistedState({ spatialVotes: spatialVotes });
         renderVotes();
         showToast('Compteurs de spatialisation réinitialisés.');
       });
 
-      // Modales Lightbox & Document
-      btnCloseLightbox.addEventListener('click', closeLightbox);
+      // Minuteur & raccourcis
+      btnToggleTimer.addEventListener('click', function () {
+        if (timerPopover.classList.contains('is-open')) closeTimerPopover();
+        else openTimerPopover();
+      });
+      timerFloating.addEventListener('click', openTimerPopover);
+      document.getElementById('btn-close-timer').addEventListener('click', closeTimerPopover);
+
+      btnTimerStart.addEventListener('click', function () {
+        if (timerInterval) pauseTimer();
+        else startTimer();
+      });
+      document.getElementById('btn-timer-reset').addEventListener('click', function () {
+        setTimerSeconds(timerTotalSeconds || 60);
+      });
+      btnToggleTimerSound.addEventListener('click', function () {
+        timerSoundEnabled = !timerSoundEnabled;
+        btnToggleTimerSound.setAttribute('aria-pressed', timerSoundEnabled ? 'true' : 'false');
+        btnToggleTimerSound.textContent = timerSoundEnabled ? '🔊 Activé' : '🔇 Coupé';
+      });
+
+      document.getElementById('btn-launch-1min').addEventListener('click', function () {
+        setTimerSeconds(60);
+        startTimer();
+        showToast('Chronomètre 1 minute lancé !');
+      });
+
+      btnToggleShortcuts.addEventListener('click', function () {
+        if (shortcutsPopover.classList.contains('is-open')) closeShortcutsPopover();
+        else openShortcutsPopover();
+      });
+      document.getElementById('btn-close-shortcuts').addEventListener('click', closeShortcutsPopover);
+
+      // Tiroir Note formateur
+      btnToggleDrawer.addEventListener('click', function () {
+        if (trainerDrawer.classList.contains('is-open')) closeDrawer();
+        else openDrawer();
+      });
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+
+      // Plein écran
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', function () {
+        btnFullscreen.textContent = document.fullscreenElement ? '⤡ Quitter plein écran' : '⤢ Plein écran';
+      });
+
+      // Lightbox & Modale documentaire
+      document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', function (e) {
         if (e.target === lightbox) closeLightbox();
       });
 
-      btnCloseDocModal.addEventListener('click', closeDocModal);
+      document.getElementById('btn-close-doc-modal').addEventListener('click', closeDocModal);
       docModal.addEventListener('click', function (e) {
         if (e.target === docModal) closeDocModal();
       });
       btnDocModalDownload.addEventListener('click', function () {
-        if (currentDocModalKey) downloadGeneratedPdf(currentDocModalKey);
+        if (activeModalDocType) downloadGeneratedPdf(activeModalDocType);
       });
       btnDocModalPrint.addEventListener('click', function () {
-        if (currentDocModalPrintKind) printTemplate(currentDocModalPrintKind);
+        if (activeModalDocType) triggerPrint(activeModalDocType);
       });
 
       // Retour en haut & redimensionnement
@@ -3931,98 +4294,126 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
-      window.addEventListener('resize', updateLayoutOffsets);
+      window.addEventListener('resize', function () {
+        syncHeaderHeight();
+        positionSequencePopovers();
+      });
 
       // Historique navigateur
-      window.addEventListener('popstate', function () {
-        isHandlingPopState = true;
-        initFromLocation();
-        isHandlingPopState = false;
-      });
-      window.addEventListener('hashchange', function () {
-        isHandlingPopState = true;
-        initFromLocation();
-        isHandlingPopState = false;
+      window.addEventListener('popstate', function (e) {
+        const stateView = e.state && e.state.view ? e.state.view : window.location.hash.replace('#', '');
+        if (views[stateView]) {
+          showView(stateView, { fromPopstate: true });
+        } else if (stateView) {
+          jumpToAnchor(stateView);
+        } else {
+          showView('home', { fromPopstate: true });
+        }
       });
 
-      // Raccourcis clavier & pièges de focus modales
+      // Raccourcis clavier (avec protection des modales et lecteurs médias)
       document.addEventListener('keydown', function (e) {
-        if (lightbox.classList.contains('is-open')) {
-          if (e.key === 'Escape') { closeLightbox(); return; }
-          trapFocusInContainer(lightbox, e);
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        const isLightboxOpen = lightbox && lightbox.classList.contains('is-open');
+        const isDocModalOpen = docModal && docModal.classList.contains('is-open');
+        const isDrawerOpen = trainerDrawer && trainerDrawer.classList.contains('is-open');
+
+        if (isLightboxOpen) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox();
+          } else {
+            trapFocus(lightbox, e);
+          }
           return;
         }
-        if (docModal.classList.contains('is-open')) {
-          if (e.key === 'Escape') { closeDocModal(); return; }
-          trapFocusInContainer(docModal, e);
+
+        if (isDocModalOpen) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeDocModal();
+          } else {
+            trapFocus(docModal, e);
+          }
           return;
         }
-        if (drawer.classList.contains('is-open')) {
-          if (e.key === 'Escape') { closeDrawer(); return; }
-          trapFocusInContainer(drawer, e);
+
+        if (isDrawerOpen) {
+          if (e.key === 'Escape' || e.key === 'n' || e.key === 'N') {
+            e.preventDefault();
+            closeDrawer();
+          } else {
+            trapFocus(trainerDrawer, e);
+          }
           return;
         }
+
         if (e.key === 'Escape') {
-          if (timerPopover.classList.contains('is-open')) closeTimerPopover();
-          if (shortcutsPopover.classList.contains('is-open')) closeShortcutsPopover();
+          closeTimerPopover();
+          closeShortcutsPopover();
           return;
         }
 
         if (currentView !== 'sequence') return;
-        const activeTag = document.activeElement ? document.activeElement.tagName : '';
-        if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].indexOf(activeTag) !== -1) return;
 
-        if (e.key === 'ArrowRight') {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          if (tag === 'VIDEO' || tag === 'AUDIO' || (document.activeElement && document.activeElement.getAttribute('role') === 'tab')) {
+            return;
+          }
           e.preventDefault();
-          if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          if (currentStep > 1) goToStep(currentStep - 1);
+          if (e.key === 'ArrowLeft' && currentStep > 1) goToStep(currentStep - 1);
+          if (e.key === 'ArrowRight' && currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
         } else if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
-          toggleDrawer();
+          openDrawer();
+        } else if (e.key === 't' || e.key === 'T') {
+          e.preventDefault();
+          if (timerInterval) pauseTimer();
+          else startTimer();
         } else if (e.key === 'f' || e.key === 'F') {
           e.preventDefault();
           toggleFullscreen();
-        } else if (e.key === 't' || e.key === 'T') {
-          e.preventDefault();
-          toggleTimerRun();
         } else if (e.key === '?') {
           e.preventDefault();
-          btnToggleShortcuts.click();
+          if (shortcutsPopover.classList.contains('is-open')) closeShortcutsPopover();
+          else openShortcutsPopover();
         }
       });
 
-      // Balayage tactile (swipe) sur tablette / mobile en mode séquence
+      // Balayage tactile (swipe) en mode séquence
       let touchStartX = 0;
       let touchStartY = 0;
-      seqStage.addEventListener('touchstart', function (e) {
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        touchStartX = e.changedTouches[0].clientX;
-        touchStartY = e.changedTouches[0].clientY;
-      }, { passive: true });
+      const seqStage = document.getElementById('seq-stage');
+      if (seqStage) {
+        seqStage.addEventListener('touchstart', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
 
-      seqStage.addEventListener('touchend', function (e) {
-        if (currentView !== 'sequence' || !e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          if (dx < 0 && currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
-          else if (dx > 0 && currentStep > 1) goToStep(currentStep - 1);
-        }
-      }, { passive: true });
+        seqStage.addEventListener('touchend', function (e) {
+          if (currentView !== 'sequence' || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
+            if (dx > 0 && currentStep > 1) goToStep(currentStep - 1);
+          }
+        }, { passive: true });
+      }
 
       /* ----------------------------------------------------------------------
-         12. INITIALISATION
+         11. INITIALISATION AU CHARGEMENT
          ---------------------------------------------------------------------- */
+      syncHeaderHeight();
       buildProgressDots();
-      initMediaFallbacks();
-      initAnchorObserver();
-      renderTimer();
-      renderTimerSoundButton();
+      initMediaAndFallbacks();
+      initAnchorSpy();
       renderVotes();
-      updateLayoutOffsets();
-      initFromLocation();
+      renderTimer();
+      goToStep(1);
     })();
   </script>
 </body>
